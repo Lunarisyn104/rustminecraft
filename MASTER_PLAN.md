@@ -36,6 +36,8 @@ crates/
                 items, entities, … compact tables in .rodata, shared by all bots
   mc-world      (F3) shared world store: packed chunk sections, refcounted,
                 deduplicated across bots on the same server/dimension
+  mc-entity     (F4) shared entity store: one copy per server/dimension,
+                per-bot tracked-id sets, leader-applied updates
   mc-client     connection lifecycle, Bot state + control API, Handler hooks
   mc-physics    (F5) vanilla player physics port
   mc-path       (F6) pathfinding
@@ -162,11 +164,45 @@ Each feature ends with: unit tests, a run of `tools/test_all_versions.sh`
   counts and block entities; then a Nether round trip (other height).
 - **Measured:** see section 4.
 
-### F4 — Entities & players
-- Entity tracking (add/remove/move/sync/teleport/velocity), minimal typed
-  metadata (health, pose, flags, item for item entities), equipment.
-- Player list (`player_info_update/remove`), teams/scoreboard basics.
-- Shared per-world entity store keyed by entity id.
+### F4 — Entities & players ✅ (done)
+- `mc-data`: per-version entity types (registry order, class chain,
+  hitbox, eye height, category, tracking range), synced-data field layout
+  per class (`DATA_HEALTH_ID` → index + serializer), data serializer ids,
+  poses, equipment slots and item names. Extracted from the server's own
+  classes (`tools/extract/EntityExtract.java` + `tools/gen_entities.py`).
+- `mc-protocol`: `add_entity`, `add_experience_orb` (<1.21.5),
+  `remove_entities`, `move_entity_*` (26.3 stepped deltas), `teleport_entity`
+  (1.21.1 absolute form, 1.21.2+ `PositionMoveRotation` + relatives),
+  `entity_position_sync`, `set_entity_motion` (shorts → `LpVec3` in 1.21.9),
+  `move_minecart_along_track`, `rotate_head`, `set_entity_data` (every
+  serializer of every version), `set_equipment`, `set_passengers`,
+  `set_entity_link`, `take_item_entity`, `entity_event`, `animate`,
+  `swing_animation` (26.3), `hurt_animation`, `damage_event`;
+  `player_info_update/remove`, `set_player_team` (26.2 layout),
+  `set_objective`, `set_score`, `reset_score`, `set_display_objective`.
+- **Shared store** (`mc-entity`): `EntityHub` → `Entities` per (server,
+  dimension, hashed seed, version); bots hold an `EntityView` (the ids they
+  track); an entity is freed when its last tracker drops it. Every tracker
+  gets the same packets, so each entity's updates are applied by one bot,
+  its *leader*; when the leader stops tracking, the next bot to receive an
+  update takes over. A hand-over can drop at most the in-flight relative
+  moves; the next `entity_position_sync`/teleport corrects it.
+- Per bot: the bot's own velocity (`PlayerState.velocity`) and synced data,
+  the tab list (profiles and chat-session keys interned process-wide), the
+  scoreboard (teams, objectives, scores, display slots), since servers
+  personalise both.
+- **Known limit:** item stacks whose component patch *adds* components, and
+  particle / resolvable-profile values, cannot be sized without the data
+  component codecs (F7). Such a value is kept as `Undecoded` and the rest of
+  that `set_entity_data` / `set_equipment` packet is skipped.
+- **Tested:** `tools/test_entities.sh` on all 11 protocols: summoned husk
+  (health, glow flag, sword), invisible named armor stand with a helmet,
+  dropped item stack, pig with a chicken passenger, killed cow; the pig is
+  moved with small steps, turns and >8-block jumps; team (color, collision
+  rule), objective, sidebar, scores and a reset; tab-list join/leave. Two
+  bots share the store, one leaves mid-test (leader hand-over), then a
+  fresh bot with a private store must decode exactly the same entities.
+- **Measured:** see section 4.
 
 ### F5 — Physics & movement (1:1 with vanilla)
 - Port `LocalPlayer`/`LivingEntity` movement: gravity, drag, collisions
@@ -248,7 +284,7 @@ excluding shared world data.
 | Decompression | one inflate state per bot (~40 KiB); deflate state built on demand | ~40 KiB |
 | Registries | names only, interned across bots on the same server (F3 ✅) | shared |
 | World | packed sections, shared + deduplicated across bots (F3 ✅) | per-bot: set of loaded chunk keys |
-| Entities | shared store, minimal metadata | per-bot: id set |
+| Entities | shared store, typed synced data (F4 ✅) | per-bot: tracked id set |
 | Static data (blocks, items, shapes) | generated `static` tables in `.rodata` | shared by the process |
 | Plugins | trait objects / shared WASM engine | plugin-defined |
 
@@ -258,6 +294,8 @@ down from ~96 KiB before registries were shared).
 100 bots on a generated world at view distance 8 ≈ 19.5 MiB in total: the
 shared store holds the 368 visible chunks once (7.5 MiB), where private
 copies would need ~723 MiB.
+With F4, the same 100 bots track 174 entities in one shared store of ~83 KiB
+(private copies: ~7.9 MiB); process RSS 19.4 MiB, unchanged within noise.
 100 online-mode (encrypted) bots ≈ 13.4 MiB (~93 KiB per bot, measured
 before F3): encryption costs two AES key schedules per bot.
 Detailed, reproducible numbers are in [STATS.md](STATS.md).

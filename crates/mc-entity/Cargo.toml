@@ -1,0 +1,10 @@
+[package]
+name = "mc-entity"
+description = "Shared entity store for Minecraft bots: one copy of every tracked entity per server dimension"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+mc-protocol.workspace = true
+mc-data.workspace = true

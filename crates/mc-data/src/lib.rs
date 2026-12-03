@@ -8,6 +8,9 @@
 //!   the correct tool), fluids (water/lava amount, source).
 //! * Per-block physics numbers: hardness, explosion resistance, friction,
 //!   speed and jump factors.
+//! * Entity types (size, category, Java class chain), the synced-data
+//!   fields of every entity class, entity data serializer ids, poses,
+//!   equipment slots and item names ([`EntityTypes`]).
 //!
 //! No table is built at runtime: lookups are binary searches over sorted
 //! static arrays. Block definitions that are identical across versions are
@@ -23,8 +26,13 @@
 //! assert_eq!(blocks.state(s.id()).unwrap().name(), "minecraft:oak_stairs");
 //! ```
 
+mod entities;
 #[rustfmt::skip]
 mod generated;
+#[rustfmt::skip]
+mod generated_entities;
+
+pub use entities::{Category, EntityClass, EntityType, EntityTypes};
 
 use mc_protocol::ProtocolVersion;
 use std::fmt;

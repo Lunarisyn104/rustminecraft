@@ -1,7 +1,10 @@
 //! [`Bot`]: per-bot state plus the control API handed to handlers/plugins.
 
 use crate::config::BotConfig;
+use crate::players::{PlayerList, Scoreboard};
 use crate::registry::{DimensionType, Registries};
+use mc_entity::{EntitiesRead, Entity, EntityView};
+use mc_protocol::entity_data::DataEntry;
 use mc_protocol::frame::FrameEncoder;
 use mc_protocol::packets::{self, GameMode};
 use mc_protocol::{
@@ -58,6 +61,8 @@ pub struct PlayerState {
     pub yaw: f32,
     pub pitch: f32,
     pub on_ground: bool,
+    /// Last velocity the server set (`set_entity_motion` for our own id).
+    pub velocity: [f64; 3],
     pub health: f32,
     pub food: i32,
     pub saturation: f32,
@@ -75,6 +80,7 @@ impl Default for PlayerState {
             yaw: 0.0,
             pitch: 0.0,
             on_ground: true,
+            velocity: [0.0; 3],
             health: 20.0,
             food: 20,
             saturation: 5.0,
@@ -106,6 +112,12 @@ pub struct Bot {
     pub(crate) chat_session: Option<u128>,
     /// This bot's handle on the shared world of its current dimension.
     pub(crate) world: Option<WorldView>,
+    /// This bot's handle on the shared entities of its current dimension.
+    pub(crate) entities: Option<EntityView>,
+    /// Synced data of the bot's own player entity.
+    pub(crate) self_data: Vec<DataEntry>,
+    pub(crate) players: PlayerList,
+    pub(crate) scoreboard: Scoreboard,
 }
 
 /// Owned copy of the server's encryption request.
@@ -138,6 +150,10 @@ impl Bot {
             pending_encryption: None,
             chat_session: None,
             world: None,
+            entities: None,
+            self_data: Vec::new(),
+            players: PlayerList::default(),
+            scoreboard: Scoreboard::default(),
         }
     }
 
@@ -212,6 +228,50 @@ impl Bot {
     pub fn biome(&self, pos: BlockPos) -> Option<&str> {
         let id = self.world.as_ref()?.biome(pos)?;
         self.registries.name("minecraft:worldgen/biome", id as i32)
+    }
+
+    // ------------------------------------------------------------ entities
+
+    /// The entity type registry of the connected version.
+    pub fn entity_types(&self) -> mc_data::EntityTypes {
+        mc_data::EntityTypes::of(self.version)
+    }
+
+    /// The bot's handle on the shared entity store of its dimension. `None`
+    /// before joining or when entity tracking is disabled.
+    pub fn entity_view(&self) -> Option<&EntityView> {
+        self.entities.as_ref()
+    }
+
+    /// Read-locked access to the entities this bot tracks: use it for many
+    /// lookups at once. Do not hold it across `.await`s.
+    pub fn entities(&self) -> Option<EntitiesRead<'_>> {
+        Some(self.entities.as_ref()?.read())
+    }
+
+    /// Copy of a tracked entity.
+    pub fn entity(&self, id: i32) -> Option<Entity> {
+        self.entities.as_ref()?.get(id)
+    }
+
+    /// Copy of the tracked entity closest to the bot that matches `filter`.
+    pub fn nearest_entity(&self, filter: impl FnMut(&Entity) -> bool) -> Option<Entity> {
+        self.entities()?.nearest(self.player.pos, filter).cloned()
+    }
+
+    /// Synced data of the bot's own entity (flags, pose, absorption, ...).
+    pub fn self_data(&self) -> &[DataEntry] {
+        &self.self_data
+    }
+
+    /// The tab list.
+    pub fn players(&self) -> &PlayerList {
+        &self.players
+    }
+
+    /// Teams, objectives and scores.
+    pub fn scoreboard(&self) -> &Scoreboard {
+        &self.scoreboard
     }
 
     // ------------------------------------------------------------ actions

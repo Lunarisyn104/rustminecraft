@@ -7,15 +7,20 @@
 //! * [`generated`]: per-version packet id tables, generated from Mojang's own
 //!   data-generator reports by `tools/gen_packets.py`.
 //! * [`packets`]: typed, version-aware packet layouts.
+//! * [`entity`], [`entity_data`], [`players`]: entities, synced entity data,
+//!   item stacks, player list, teams and scoreboard.
 //! * [`nbt`], [`text`]: network NBT and text components.
 
 pub mod codec;
 pub mod crypt;
+pub mod entity;
+pub mod entity_data;
 pub mod frame;
 #[rustfmt::skip]
 pub mod generated;
 pub mod nbt;
 pub mod packets;
+pub mod players;
 pub mod text;
 
 pub use codec::{BlockPos, Error, Reader, Result, Writer};

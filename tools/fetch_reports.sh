@@ -5,14 +5,16 @@
 #   * tools/extract/BlockExtract.java: per-state collision/outline shapes,
 #     hardness, friction, fluids (asks the server's own classes via
 #     reflection; 1.21.x jars are resolved with Mojang's published mappings)
+#   * tools/extract/EntityExtract.java: entity types, sizes, synced-data
+#     fields and serializer ids
 #
-#   tools/fetch_reports.sh 26.3      # -> data/versions/26.3/{packets,blocks}.json
+#   tools/fetch_reports.sh 26.3      # -> data/versions/26.3/{packets,blocks,entities}.json
 #   WORK=/tmp/mc tools/fetch_reports.sh 26.3
 #
 # Needs: curl, python3, a JDK new enough for that version (21 for 1.21.x,
 # 25 for 26.x; override with JAVA=/path/to/java, JAVAC=/path/to/javac).
-# After running it for a new version, add the version to tools/gen_packets.py
-# and tools/gen_blocks.py and re-run both.
+# After running it for a new version, add the version to tools/gen_packets.py,
+# tools/gen_blocks.py and tools/gen_entities.py and re-run them.
 set -euo pipefail
 V=${1:?usage: fetch_reports.sh <minecraft version>}
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
@@ -38,11 +40,14 @@ if [ -n "$murl" ]; then
   mappings=(server.txt)
 fi
 mkdir -p "$WORK/extract-classes"
-"$JAVAC" --release 21 -d "$WORK/extract-classes" "$ROOT/tools/extract/BlockExtract.java"
+"$JAVAC" --release 21 -d "$WORK/extract-classes" "$ROOT/tools/extract/BlockExtract.java" "$ROOT/tools/extract/EntityExtract.java"
 rm -f out/physics.json
 CP=$(find versions libraries -name '*.jar' | sort | tr '\n' ':')
 "$JAVA" -cp "$CP$WORK/extract-classes" rustmc.BlockExtract out/physics.json "${mappings[@]}" 2>&1 | grep -a 'states ' || true
 [ -s out/physics.json ] || { echo "block extractor failed" >&2; exit 1; }
+rm -f out/entities.json
+"$JAVA" -cp "$CP$WORK/extract-classes" rustmc.EntityExtract out/entities.json "${mappings[@]}" 2>&1 | grep -a 'entity types ' || true
+[ -s out/entities.json ] || { echo "entity extractor failed" >&2; exit 1; }
 
 mkdir -p "$ROOT/data/versions/$V"
 python3 - "$WORK/$V/out/reports/packets.json" "$ROOT/data/versions/$V/packets.json" <<'PY'
@@ -52,5 +57,6 @@ out = {s: {dr: {n: v["protocol_id"] for n, v in sorted(d[s][dr].items(), key=lam
            for dr in d[s]} for s in d}
 json.dump(out, open(sys.argv[2], "w"), indent=1)
 PY
+python3 "$ROOT/tools/gen_entities.py" vendor out/entities.json out/reports/registries.json "$ROOT/data/versions/$V/entities.json"
 python3 "$ROOT/tools/gen_blocks.py" vendor out/reports/blocks.json out/physics.json "$ROOT/data/versions/$V/blocks.json"
 unzip -p server.jar version.json | python3 -c "import json,sys;d=json.load(sys.stdin);print('$V protocol', d['protocol_version'])"

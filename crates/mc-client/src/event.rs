@@ -1,3 +1,4 @@
+use mc_data::EntityType;
 use mc_protocol::packets::GameMode;
 use mc_protocol::{BlockPos, ProtocolVersion, State};
 
@@ -77,6 +78,99 @@ pub enum Event<'a> {
         entity_id: i32,
         pos: BlockPos,
         stage: u8,
+    },
+    /// An entity started being tracked (`add_entity`, `add_experience_orb`).
+    /// Its state is in [`crate::Bot::entity`].
+    EntitySpawned {
+        id: i32,
+        kind: EntityType,
+    },
+    /// An entity is no longer tracked (`remove_entities`).
+    EntityRemoved {
+        id: i32,
+    },
+    /// A tracked entity moved, turned or teleported. With several bots
+    /// sharing the store, the position is updated by one of them (the
+    /// entity's leader), so it can lag this event by the time other bots
+    /// take to read the same packet.
+    EntityMoved {
+        id: i32,
+    },
+    /// Velocity of a tracked entity (`set_entity_motion`).
+    EntityVelocity {
+        id: i32,
+        velocity: [f64; 3],
+    },
+    /// Synced data changed (`set_entity_data`): health, pose, flags, item...
+    EntityDataChanged {
+        id: i32,
+    },
+    /// Equipment changed (`set_equipment`).
+    EntityEquipmentChanged {
+        id: i32,
+    },
+    /// Vanilla entity status byte (`entity_event`: 2 hurt, 3 death, ...).
+    EntityStatus {
+        id: i32,
+        status: i8,
+    },
+    /// `animate` (0 swing main hand, 2 wake up, 3 swing off hand, 4 critical
+    /// hit, 5 magic critical hit) and 26.3 `swing_animation` (0 or 3).
+    EntityAnimation {
+        id: i32,
+        action: u8,
+    },
+    /// Hurt animation (`hurt_animation`); `yaw` is the hit direction.
+    EntityHurt {
+        id: i32,
+        yaw: f32,
+    },
+    /// An entity took damage (`damage_event`). `damage_type` is a
+    /// `minecraft:damage_type` registry id.
+    EntityDamaged {
+        id: i32,
+        damage_type: i32,
+        cause: Option<i32>,
+        direct: Option<i32>,
+    },
+    /// `collector` picked up `item` (`take_item_entity`).
+    ItemPickedUp {
+        item: i32,
+        collector: i32,
+        count: i32,
+    },
+    /// Riders of `vehicle` changed (`set_passengers`).
+    PassengersChanged {
+        vehicle: i32,
+    },
+    /// The bot's own velocity was set (knockback, explosions, launches).
+    VelocityChanged {
+        velocity: [f64; 3],
+    },
+    /// A player was added to the tab list.
+    PlayerAdded {
+        uuid: u128,
+        name: &'a str,
+    },
+    /// A tab-list entry changed (game mode, latency, display name...).
+    PlayerUpdated {
+        uuid: u128,
+    },
+    PlayerRemoved {
+        uuid: u128,
+    },
+    /// A team was created, changed, removed or its members changed.
+    TeamChanged {
+        name: &'a str,
+    },
+    /// An objective was created, changed, removed or (re)displayed.
+    ObjectiveChanged {
+        name: &'a str,
+    },
+    /// A score was set or reset (`objective` `None`: every objective).
+    ScoreChanged {
+        owner: &'a str,
+        objective: Option<&'a str>,
     },
 }
 

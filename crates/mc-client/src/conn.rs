@@ -442,6 +442,10 @@ fn play<H: Handler + ?Sized>(bot: &mut Bot, h: &mut H, k: PlayCb, r: &mut Reader
             bot.player.entity_id = j.entity_id;
             apply_spawn(bot, &j.spawn);
             open_world(bot, &j.spawn, j.view_distance);
+            // A new play session (vanilla: a fresh packet listener).
+            bot.players.clear();
+            bot.scoreboard.clear();
+            open_entities(bot, &j.spawn);
             send_chat_session(bot)?;
             h.on_event(
                 bot,
@@ -457,6 +461,7 @@ fn play<H: Handler + ?Sized>(bot: &mut Bot, h: &mut H, k: PlayCb, r: &mut Reader
             apply_spawn(bot, &rs.spawn);
             let radius = bot.world.as_ref().map_or(0, |w| w.radius());
             open_world(bot, &rs.spawn, radius);
+            open_entities(bot, &rs.spawn);
             bot.dead = false;
             h.on_event(
                 bot,
@@ -488,6 +493,8 @@ fn play<H: Handler + ?Sized>(bot: &mut Bot, h: &mut H, k: PlayCb, r: &mut Reader
             bot.state = State::Configuration;
             bot.spawned = false;
             bot.world = None;
+            bot.entities = None;
+            bot.self_data = Vec::new();
             h.on_event(bot, &Event::Reconfiguring);
         }
         PlayCb::SetHealth => {
@@ -554,9 +561,313 @@ fn play<H: Handler + ?Sized>(bot: &mut Bot, h: &mut H, k: PlayCb, r: &mut Reader
                 },
             );
         }
-        k => world_packet(bot, h, k, r)?,
+        k => {
+            if !entity_packet(bot, h, k, r)? && !player_packet(bot, h, k, r)? {
+                world_packet(bot, h, k, r)?;
+            }
+        }
     }
     Ok(())
+}
+
+/// Entity packets: kept in the shared entity store. Returns whether `k` is
+/// one.
+fn entity_packet<H: Handler + ?Sized>(
+    bot: &mut Bot,
+    h: &mut H,
+    k: PlayCb,
+    r: &mut Reader,
+) -> Res<bool> {
+    use mc_protocol::entity as e;
+    let v = bot.version;
+    let me = bot.player.entity_id;
+    // Whether this bot tracks `id` (events fire for tracked entities only,
+    // or for every id when tracking is off).
+    let tracked = |bot: &Bot, id: i32| bot.entities.as_ref().is_none_or(|w| w.is_tracked(id));
+    match k {
+        PlayCb::AddEntity => {
+            let a = e::AddEntity::decode(r, v)?;
+            spawn_entity(bot, h, &a);
+        }
+        PlayCb::AddExperienceOrb => {
+            let o = e::AddExperienceOrb::decode(r, v)?;
+            let Some(kind) = bot.entity_types().by_name("minecraft:experience_orb") else {
+                return Ok(true);
+            };
+            let a = e::AddEntity {
+                id: o.id,
+                uuid: 0,
+                kind: kind.id(),
+                pos: o.pos,
+                velocity: [0.0; 3],
+                pitch: 0.0,
+                yaw: 0.0,
+                head_yaw: 0.0,
+                data: o.value as i32,
+            };
+            spawn_entity(bot, h, &a);
+        }
+        PlayCb::RemoveEntities => {
+            let mut ids = Vec::new();
+            e::decode_remove_entities(r, |id| ids.push(id))?;
+            for id in ids {
+                let was = match bot.entities.as_mut() {
+                    Some(w) => w.remove(id),
+                    None => true,
+                };
+                if was {
+                    h.on_event(bot, &Event::EntityRemoved { id });
+                }
+            }
+        }
+        PlayCb::MoveEntityPos | PlayCb::MoveEntityPosRot | PlayCb::MoveEntityRot => {
+            let m = e::MoveEntity::decode(
+                r,
+                v,
+                k != PlayCb::MoveEntityRot,
+                k != PlayCb::MoveEntityPos,
+            )?;
+            if let Some(w) = bot.entities.as_mut() {
+                w.move_entity(&m);
+            }
+            if tracked(bot, m.id) {
+                h.on_event(bot, &Event::EntityMoved { id: m.id });
+            }
+        }
+        PlayCb::TeleportEntity => {
+            let t = e::TeleportEntity::decode(r, v)?;
+            if let Some(w) = bot.entities.as_mut() {
+                w.teleport(&t);
+            }
+            if tracked(bot, t.id) {
+                h.on_event(bot, &Event::EntityMoved { id: t.id });
+            }
+        }
+        PlayCb::EntityPositionSync => {
+            let p = e::EntityPositionSync::decode(r, v)?;
+            if let Some(w) = bot.entities.as_mut() {
+                w.sync(&p);
+            }
+            if tracked(bot, p.id) {
+                h.on_event(bot, &Event::EntityMoved { id: p.id });
+            }
+        }
+        PlayCb::MoveMinecartAlongTrack => {
+            let (id, step) = e::decode_move_minecart(r)?;
+            if let (Some(w), Some(step)) = (bot.entities.as_mut(), step) {
+                w.minecart(id, &step);
+            }
+            if tracked(bot, id) {
+                h.on_event(bot, &Event::EntityMoved { id });
+            }
+        }
+        PlayCb::RotateHead => {
+            let (id, yaw) = e::decode_rotate_head(r)?;
+            if let Some(w) = bot.entities.as_mut() {
+                w.head(id, yaw);
+            }
+        }
+        PlayCb::SetEntityMotion => {
+            let (id, velocity) = e::decode_set_entity_motion(r, v)?;
+            if id == me {
+                bot.player.velocity = velocity;
+                h.on_event(bot, &Event::VelocityChanged { velocity });
+            } else {
+                if let Some(w) = bot.entities.as_mut() {
+                    w.motion(id, velocity);
+                }
+                if tracked(bot, id) {
+                    h.on_event(bot, &Event::EntityVelocity { id, velocity });
+                }
+            }
+        }
+        PlayCb::SetEntityData => {
+            let id = r.var_i32()?;
+            let kinds = bot.entity_types().data_serializers();
+            let entries = mc_protocol::entity_data::decode_entries(r, kinds, v)?;
+            if id == me {
+                for e in entries {
+                    match bot.self_data.binary_search_by_key(&e.index, |d| d.index) {
+                        Ok(i) => bot.self_data[i] = e,
+                        Err(i) => bot.self_data.insert(i, e),
+                    }
+                }
+            } else if let Some(w) = bot.entities.as_mut() {
+                w.data(id, entries);
+            }
+            if id == me || tracked(bot, id) {
+                h.on_event(bot, &Event::EntityDataChanged { id });
+            }
+        }
+        PlayCb::SetEquipment => {
+            let (id, slots) = mc_protocol::entity_data::decode_set_equipment(r)?;
+            if let Some(w) = bot.entities.as_mut() {
+                w.equipment(id, slots);
+            }
+            if tracked(bot, id) {
+                h.on_event(bot, &Event::EntityEquipmentChanged { id });
+            }
+        }
+        PlayCb::SetPassengers => {
+            let (vehicle, riders) = e::decode_set_passengers(r)?;
+            if let Some(w) = bot.entities.as_mut() {
+                w.passengers(vehicle, &riders);
+            }
+            if tracked(bot, vehicle) {
+                h.on_event(bot, &Event::PassengersChanged { vehicle });
+            }
+        }
+        PlayCb::SetEntityLink => {
+            let id = r.i32()?;
+            let holder = r.i32()?;
+            if let Some(w) = bot.entities.as_mut() {
+                w.link(id, holder);
+            }
+        }
+        PlayCb::TakeItemEntity => {
+            let item = r.var_i32()?;
+            let collector = r.var_i32()?;
+            let count = r.var_i32()?;
+            h.on_event(
+                bot,
+                &Event::ItemPickedUp {
+                    item,
+                    collector,
+                    count,
+                },
+            );
+        }
+        PlayCb::EntityEvent => {
+            let id = r.i32()?;
+            let status = r.i8()?;
+            h.on_event(bot, &Event::EntityStatus { id, status });
+        }
+        PlayCb::Animate => {
+            let id = r.var_i32()?;
+            let action = r.u8()?;
+            h.on_event(bot, &Event::EntityAnimation { id, action });
+        }
+        PlayCb::SwingAnimation => {
+            let id = r.var_i32()?;
+            let hand = r.var_i32()?;
+            let action = if hand == 0 { 0 } else { 3 };
+            h.on_event(bot, &Event::EntityAnimation { id, action });
+        }
+        PlayCb::HurtAnimation => {
+            let id = r.var_i32()?;
+            let yaw = r.f32()?;
+            h.on_event(bot, &Event::EntityHurt { id, yaw });
+        }
+        PlayCb::DamageEvent => {
+            let d = e::DamageEvent::decode(r, v)?;
+            h.on_event(
+                bot,
+                &Event::EntityDamaged {
+                    id: d.id,
+                    damage_type: d.damage_type,
+                    cause: d.cause,
+                    direct: d.direct,
+                },
+            );
+        }
+        _ => return Ok(false),
+    }
+    Ok(true)
+}
+
+fn spawn_entity<H: Handler + ?Sized>(bot: &mut Bot, h: &mut H, a: &mc_protocol::entity::AddEntity) {
+    let Some(kind) = bot.entity_types().get(a.kind) else {
+        return;
+    };
+    if let Some(w) = bot.entities.as_mut() {
+        if !w.add(a) {
+            return;
+        }
+    }
+    h.on_event(bot, &Event::EntitySpawned { id: a.id, kind });
+}
+
+/// Tab list and scoreboard packets. Returns whether `k` is one.
+fn player_packet<H: Handler + ?Sized>(
+    bot: &mut Bot,
+    h: &mut H,
+    k: PlayCb,
+    r: &mut Reader,
+) -> Res<bool> {
+    use mc_protocol::players as pl;
+    let v = bot.version;
+    match k {
+        PlayCb::PlayerInfoUpdate => {
+            let mut entries = Vec::new();
+            pl::decode_player_info_update(r, v, |e| entries.push(e))?;
+            for e in entries {
+                let uuid = e.uuid;
+                match bot.players.apply(e) {
+                    Some(true) => {
+                        let name = bot.players.get(uuid).map(|p| p.profile.clone());
+                        if let Some(p) = name {
+                            h.on_event(
+                                bot,
+                                &Event::PlayerAdded {
+                                    uuid,
+                                    name: &p.name,
+                                },
+                            );
+                        }
+                    }
+                    Some(false) => h.on_event(bot, &Event::PlayerUpdated { uuid }),
+                    None => {}
+                }
+            }
+        }
+        PlayCb::PlayerInfoRemove => {
+            for uuid in pl::decode_player_info_remove(r)? {
+                if bot.players.remove(uuid) {
+                    h.on_event(bot, &Event::PlayerRemoved { uuid });
+                }
+            }
+        }
+        PlayCb::SetPlayerTeam => {
+            let (name, u) = pl::decode_set_player_team(r, v)?;
+            bot.scoreboard.team_update(name.clone(), u);
+            h.on_event(bot, &Event::TeamChanged { name: &name });
+        }
+        PlayCb::SetObjective => {
+            let (name, u) = pl::decode_set_objective(r)?;
+            bot.scoreboard.objective_update(name.clone(), u);
+            h.on_event(bot, &Event::ObjectiveChanged { name: &name });
+        }
+        PlayCb::SetDisplayObjective => {
+            let (slot, name) = pl::decode_set_display_objective(r)?;
+            bot.scoreboard.set_display(slot, name.clone());
+            h.on_event(bot, &Event::ObjectiveChanged { name: &name });
+        }
+        PlayCb::SetScore => {
+            let s = pl::SetScore::decode(r)?;
+            let (owner, objective) = (s.owner.clone(), s.objective.clone());
+            bot.scoreboard.set_score(s);
+            h.on_event(
+                bot,
+                &Event::ScoreChanged {
+                    owner: &owner,
+                    objective: Some(&objective),
+                },
+            );
+        }
+        PlayCb::ResetScore => {
+            let (owner, objective) = pl::decode_reset_score(r)?;
+            bot.scoreboard.reset_score(&owner, objective.as_deref());
+            h.on_event(
+                bot,
+                &Event::ScoreChanged {
+                    owner: &owner,
+                    objective: objective.as_deref(),
+                },
+            );
+        }
+        _ => return Ok(false),
+    }
+    Ok(true)
 }
 
 /// Chunk and block packets: kept in the shared world store.
@@ -654,6 +965,28 @@ fn open_world(bot: &mut Bot, s: &p::SpawnInfo, view_distance: i32) {
     let mut view = mc_world::WorldView::open(&hub, key, wc.light);
     view.set_radius(view_distance);
     bot.world = Some(view);
+}
+
+/// Join the shared entity store of the dimension we just entered (vanilla
+/// starts every new client level empty; the server re-sends what we see).
+fn open_entities(bot: &mut Bot, s: &p::SpawnInfo) {
+    bot.entities = None;
+    bot.self_data = Vec::new();
+    let ec = &bot.cfg.entities;
+    if !ec.enabled {
+        return;
+    }
+    let key = mc_entity::EntityKey {
+        server: format!("{}:{}", bot.cfg.host, bot.cfg.port),
+        dimension: s.dimension.clone(),
+        hashed_seed: s.hashed_seed,
+        version: bot.version,
+    };
+    let hub = ec
+        .hub
+        .clone()
+        .unwrap_or_else(|| mc_entity::EntityHub::global().clone());
+    bot.entities = Some(mc_entity::EntityView::open(&hub, key));
 }
 
 fn apply_spawn(bot: &mut Bot, s: &p::SpawnInfo) {

@@ -6,11 +6,12 @@ protocol 1:1 with the vanilla client, across **1.21 → 26.3**, at under 10 MB
 of RAM per bot. See [MASTER_PLAN.md](MASTER_PLAN.md) for the full roadmap.
 
 **Status:** F1 (protocol core + connection lifecycle), F2 (Microsoft
-authentication + encryption) and F3 (shared world store + block data) are
-done. All are tested against real vanilla servers for all 11 protocol
+authentication + encryption), F3 (shared world store + block data) and F4
+(shared entity store, tab list, scoreboard) are done. All are tested against real vanilla servers for all 11 protocol
 versions (767–777). Bots on the same server share one copy of the world:
 100 bots at view distance 8 on a generated world use ~22 MiB RSS in total,
-where private copies would need ~740 MiB. Full numbers: [STATS.md](STATS.md).
+where private copies would need ~740 MiB; the ~170 entities they see are
+stored once too (~83 KiB instead of ~8 MiB). Full numbers: [STATS.md](STATS.md).
 
 ## Quick start
 
@@ -24,8 +25,9 @@ cargo build --release
 `mcbot run` flags: `--name`, `--count`, `--account a[,b,...]`,
 `--version 1.21.4` (default: auto-detect), `--view-distance 2`,
 `--join-delay-ms 250`, `--on-spawn "<command>"`, `--stay-secs N`, `--quiet`,
-`--stats-secs 10`, `--no-world` (drop chunks), `--private-worlds` (one store
-per bot, for comparison), `--light` (also keep light).
+`--stats-secs 10`, `--no-world` (drop chunks), `--no-entities`,
+`--private-worlds` (one world and entity store per bot, for comparison),
+`--light` (also keep light).
 
 ### Online-mode servers (Microsoft accounts)
 
@@ -93,18 +95,35 @@ properties, collision/outline shapes, hardness, friction, fluids. Bots
 share worlds through `WorldHub::global()` unless `cfg.world.hub` names
 another hub.
 
+Entities: `bot.entity(id)`, `bot.nearest_entity(|e| ...)`, or
+`bot.entities()` for many lookups under one lock (`get`, `iter`, `by_uuid`,
+`nearest`). An `Entity` has type (`mc_data::EntityType`: name, class
+chain, hitbox), position, velocity, rotation, passengers/vehicle, synced
+data by vanilla field name (`e.field("DATA_HEALTH_ID")`) with helpers
+(`health`, `pose`, `flags`, `custom_name`, `item`), and equipment by slot
+name. `bot.players()` is the tab list, `bot.scoreboard()` the teams,
+objectives and scores. Events: `EntitySpawned`, `EntityRemoved`,
+`EntityMoved`, `EntityVelocity`, `EntityDataChanged`,
+`EntityEquipmentChanged`, `EntityStatus`, `EntityAnimation`, `EntityHurt`,
+`EntityDamaged`, `ItemPickedUp`, `PassengersChanged`, `VelocityChanged`,
+`PlayerAdded/Updated/Removed`, `TeamChanged`, `ObjectiveChanged`,
+`ScoreChanged`. Entities are shared through `EntityHub::global()` unless
+`cfg.entities.hub` names another hub.
+
 ## Layout
 
 | Path | What |
 |---|---|
 | `crates/mc-protocol` | sans-IO codecs, framing/compression, NBT, generated packet tables, typed packets |
-| `crates/mc-data` | static per-version block states, properties, shapes, physics numbers (generated) |
+| `crates/mc-data` | static per-version block states, shapes, physics numbers, entity types and data layouts, item names (generated) |
 | `crates/mc-world` | shared, deduplicated chunk store: packed paletted sections, copy-on-write updates |
+| `crates/mc-entity` | shared entity store: one copy per server/dimension, per-bot tracked sets |
 | `crates/mc-auth` | Microsoft/Xbox/Minecraft auth, account cache, session join, profile keys; `examples/auth_stub.rs` fakes all of them for tests |
 | `crates/mc-client` | connection state machine, `Bot` API, `Handler` hooks, server ping |
 | `crates/mcbot` | bare-bones CLI |
 | `data/versions/*/packets.json` | packet ids from Mojang's data generator |
 | `data/versions/*/blocks.json` | block states + per-state shapes/physics from the server jar |
+| `data/versions/*/entities.json` | entity types, synced-data layouts, serializers, item names from the server jar |
 | `tools/` | data fetch/codegen scripts and the real-server test harness |
 
 ## Development
@@ -113,10 +132,12 @@ another hub.
 cargo test --workspace
 python3 tools/gen_packets.py               # after changing data/versions
 python3 tools/gen_blocks.py                # -> crates/mc-data/src/generated.rs
+python3 tools/gen_entities.py              # -> crates/mc-data/src/generated_entities.rs
 tools/fetch_reports.sh 26.3                # regenerate data for a version (needs a JDK)
 tools/test_server.sh 26.3 25565            # run a vanilla offline test server
 tools/test_all_versions.sh                 # join every supported version with a bot
 tools/test_world.sh                        # world store check on every version (see STATS.md)
+tools/test_entities.sh                     # entity/tab list/scoreboard check on every version
 ```
 
 Online mode without touching Mojang (everything local):

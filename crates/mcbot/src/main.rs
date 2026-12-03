@@ -4,7 +4,7 @@
 //!   mcbot run  <host[:port]> [--name Bot] [--count 1] [--account a[,b,..]] [--version 26.3]
 //!              [--view-distance 2] [--join-delay-ms 250] [--on-spawn "say hi"]
 //!              [--stay-secs N] [--quiet] [--stats-secs 10]
-//!              [--no-world] [--private-worlds] [--light]
+//!              [--no-world] [--no-entities] [--private-worlds] [--light]
 //!   mcbot login <account> [--azure-client-id ID]
 //!   mcbot accounts
 //!   mcbot logout <account>
@@ -14,6 +14,7 @@
 //! every auth request to one test server (see mc-auth's auth_stub example).
 
 use mc_auth::{AccountStore, Endpoints, MsaConfig, MsaFlow};
+use mc_client::entity::EntityHub;
 use mc_client::protocol::ProtocolVersion;
 use mc_client::world::WorldHub;
 use mc_client::{Bot, BotConfig, Event, Handler};
@@ -26,7 +27,7 @@ fn usage() -> ! {
     eprintln!(
         "usage:\n  mcbot ping <host[:port]>\n  mcbot run <host[:port]> [--name Bot] [--count 1] [--account a[,b,..]] [--version 26.3]\n             \
          [--view-distance 2] [--join-delay-ms 250] [--on-spawn \"say hi\"] [--stay-secs N]\n             \
-         [--quiet] [--stats-secs 10] [--no-world] [--private-worlds] [--light]\n  mcbot login <account> [--azure-client-id ID]\n  mcbot accounts\n  mcbot logout <account>\n\n\
+         [--quiet] [--stats-secs 10] [--no-world] [--no-entities] [--private-worlds] [--light]\n  mcbot login <account> [--azure-client-id ID]\n  mcbot accounts\n  mcbot logout <account>\n\n\
          supported versions: {}",
         ProtocolVersion::ALL.iter().map(|v| v.name()).collect::<Vec<_>>().join(", ")
     );
@@ -61,8 +62,10 @@ struct Opts {
     stats: Duration,
     /// World storage: off, shared (default) or one private store per bot.
     world: bool,
+    /// Also private entity stores.
     private_worlds: bool,
     light: bool,
+    entities: bool,
 }
 
 /// Prints events; runs `--on-spawn` once.
@@ -247,6 +250,7 @@ fn parse_opts(flags: &[String]) -> Opts {
         world: true,
         private_worlds: false,
         light: false,
+        entities: true,
     };
     let mut it = flags.iter();
     while let Some(f) = it.next() {
@@ -282,6 +286,7 @@ fn parse_opts(flags: &[String]) -> Opts {
             "--no-world" => o.world = false,
             "--private-worlds" => o.private_worlds = true,
             "--light" => o.light = true,
+            "--no-entities" => o.entities = false,
             _ => usage(),
         }
     }
@@ -331,6 +336,7 @@ async fn run_bots(host: String, port: u16, o: Opts) {
 
     let mut tasks = Vec::new();
     let mut hubs = vec![WorldHub::global().clone()];
+    let mut entity_hubs = vec![EntityHub::global().clone()];
     for i in 0..o.count {
         let mut cfg = match sessions.get(i) {
             Some(s) => BotConfig::online(host.clone(), port, s.clone()),
@@ -346,7 +352,11 @@ async fn run_bots(host: String, port: u16, o: Opts) {
             let hub = Arc::new(WorldHub::new());
             hubs.push(hub.clone());
             cfg.world.hub = Some(hub);
+            let ehub = Arc::new(EntityHub::new());
+            entity_hubs.push(ehub.clone());
+            cfg.entities.hub = Some(ehub);
         }
+        cfg.entities.enabled = o.entities;
         let mut h = Logger {
             on_spawn: o.on_spawn.clone(),
             quiet: o.quiet,
@@ -370,7 +380,7 @@ async fn run_bots(host: String, port: u16, o: Opts) {
 
     let stats = {
         let (spawned, alive) = (spawned.clone(), alive.clone());
-        let world = o.world;
+        let (world, entities) = (o.world, o.entities);
         tokio::task::spawn_local(async move {
             let mut iv = tokio::time::interval(o.stats);
             iv.tick().await;
@@ -405,6 +415,20 @@ async fn run_bots(host: String, port: u16, o: Opts) {
                         w.unique_sections,
                         w.stored_bytes as f64 / 1048576.0,
                         w.unshared_bytes as f64 / 1048576.0
+                    );
+                }
+                if entities {
+                    let mut e = mc_client::entity::EntityStats::default();
+                    for h in &entity_hubs {
+                        e += h.stats();
+                    }
+                    println!(
+                        "[stats] entities: {} store(s), {} entities ({} bot views) | stored {:.1} KiB (unshared would be {:.1} KiB)",
+                        e.stores,
+                        e.entities,
+                        e.views,
+                        e.stored_bytes as f64 / 1024.0,
+                        e.unshared_bytes as f64 / 1024.0
                     );
                 }
             }

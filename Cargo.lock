@@ -239,6 +239,7 @@ version = "0.1.0"
 dependencies = [
  "mc-auth",
  "mc-data",
+ "mc-entity",
  "mc-protocol",
  "mc-world",
  "serde_json",
@@ -249,6 +250,14 @@ dependencies = [
 name = "mc-data"
 version = "0.1.0"
 dependencies = [
+ "mc-protocol",
+]
+
+[[package]]
+name = "mc-entity"
+version = "0.1.0"
+dependencies = [
+ "mc-data",
  "mc-protocol",
 ]
 

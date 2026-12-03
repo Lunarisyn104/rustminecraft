@@ -1,4 +1,5 @@
 use mc_auth::Session;
+use mc_entity::EntityHub;
 use mc_protocol::packets::ClientInformation;
 use mc_protocol::ProtocolVersion;
 use mc_world::WorldHub;
@@ -47,6 +48,33 @@ impl std::fmt::Debug for WorldConfig {
     }
 }
 
+/// Entity tracking settings.
+#[derive(Clone)]
+pub struct EntityConfig {
+    /// Track entities at all. Off: entity packets only raise events.
+    pub enabled: bool,
+    /// Where entity stores are shared. `None`: [`EntityHub::global`].
+    pub hub: Option<Arc<EntityHub>>,
+}
+
+impl Default for EntityConfig {
+    fn default() -> Self {
+        Self {
+            enabled: true,
+            hub: None,
+        }
+    }
+}
+
+impl std::fmt::Debug for EntityConfig {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("EntityConfig")
+            .field("enabled", &self.enabled)
+            .field("private_hub", &self.hub.is_some())
+            .finish()
+    }
+}
+
 #[derive(Debug, Clone)]
 pub struct BotConfig {
     /// Host name sent in the handshake (and used to connect).
@@ -71,6 +99,7 @@ pub struct BotConfig {
     pub read_timeout: Duration,
     pub connect_timeout: Duration,
     pub world: WorldConfig,
+    pub entities: EntityConfig,
 }
 
 impl BotConfig {
@@ -89,6 +118,7 @@ impl BotConfig {
             read_timeout: Duration::from_secs(30),
             connect_timeout: Duration::from_secs(10),
             world: WorldConfig::default(),
+            entities: EntityConfig::default(),
         }
     }
 
