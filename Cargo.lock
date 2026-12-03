@@ -240,6 +240,7 @@ dependencies = [
  "mc-auth",
  "mc-data",
  "mc-entity",
+ "mc-physics",
  "mc-protocol",
  "mc-world",
  "serde_json",
@@ -255,6 +256,14 @@ dependencies = [
 
 [[package]]
 name = "mc-entity"
+version = "0.1.0"
+dependencies = [
+ "mc-data",
+ "mc-protocol",
+]
+
+[[package]]
+name = "mc-physics"
 version = "0.1.0"
 dependencies = [
  "mc-data",

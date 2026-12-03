@@ -473,7 +473,15 @@ fn play<H: Handler + ?Sized>(bot: &mut Bot, h: &mut H, k: PlayCb, r: &mut Reader
         PlayCb::PlayerPosition => {
             let pp = p::PlayerPosition::decode(r, v)?;
             let pl = &mut bot.player;
+            let old_rot = (pl.yaw, pl.pitch);
             pp.apply(&mut pl.pos, &mut pl.yaw, &mut pl.pitch);
+            let mut vel = bot.phys.velocity;
+            pp.apply_velocity(v, &mut vel, old_rot, (pl.yaw, pl.pitch));
+            pl.velocity = vel;
+            bot.phys.velocity = vel;
+            bot.phys.set_position(pl.pos);
+            bot.phys.yaw = pl.yaw;
+            bot.phys.pitch = pl.pitch;
             // Answered on the next client tick, like vanilla (which handles
             // packets on its main loop). Answering instantly races the 26.3
             // server: its accept path checks movement against a baseline only
@@ -501,6 +509,7 @@ fn play<H: Handler + ?Sized>(bot: &mut Bot, h: &mut H, k: PlayCb, r: &mut Reader
             let hp = p::SetHealth::decode(r, v)?;
             bot.player.health = hp.health;
             bot.player.food = hp.food;
+            bot.phys.food = hp.food;
             bot.player.saturation = hp.saturation;
             h.on_event(
                 bot,
@@ -562,7 +571,10 @@ fn play<H: Handler + ?Sized>(bot: &mut Bot, h: &mut H, k: PlayCb, r: &mut Reader
             );
         }
         k => {
-            if !entity_packet(bot, h, k, r)? && !player_packet(bot, h, k, r)? {
+            if !entity_packet(bot, h, k, r)?
+                && !player_packet(bot, h, k, r)?
+                && !movement_packet(bot, h, k, r)?
+            {
                 world_packet(bot, h, k, r)?;
             }
         }
@@ -671,6 +683,7 @@ fn entity_packet<H: Handler + ?Sized>(
             let (id, velocity) = e::decode_set_entity_motion(r, v)?;
             if id == me {
                 bot.player.velocity = velocity;
+                bot.phys.velocity = velocity;
                 h.on_event(bot, &Event::VelocityChanged { velocity });
             } else {
                 if let Some(w) = bot.entities.as_mut() {
@@ -990,6 +1003,16 @@ fn open_entities(bot: &mut Bot, s: &p::SpawnInfo) {
 }
 
 fn apply_spawn(bot: &mut Bot, s: &p::SpawnInfo) {
+    // A new LocalPlayer: fresh movement state; the server re-sends
+    // abilities, attributes and effects.
+    let abilities = bot.phys.abilities;
+    let input = bot.phys.input;
+    bot.phys = mc_physics::PlayerPhysics::new(bot.version);
+    bot.phys.abilities = abilities;
+    bot.phys.input = input;
+    bot.phys.food = bot.player.food;
+    bot.phys.spectator = s.game_mode == p::GameMode::Spectator;
+    bot.sync = crate::bot::MoveSync::default();
     bot.player.dimension.clear();
     bot.player.dimension.push_str(&s.dimension);
     bot.player.game_mode = s.game_mode;
@@ -997,6 +1020,8 @@ fn apply_spawn(bot: &mut Bot, s: &p::SpawnInfo) {
         .registries
         .dimension_type(s.dimension_type)
         .unwrap_or_else(|| crate::registry::DimensionType::vanilla(&s.dimension));
+    bot.phys.fast_lava = bot.player.dimension_type.fast_lava;
+    bot.phys.min_y = bot.player.dimension_type.min_y;
     bot.awaiting_spawn = true;
     bot.spawned = false;
     bot.ticks_since_join = 0;
@@ -1052,12 +1077,251 @@ fn handle_teleports<H: Handler + ?Sized>(bot: &mut Bot, h: &mut H) -> Res<()> {
 
 /// One client tick (every 50 ms while spawned), mirroring the vanilla order:
 /// plugin logic, movement packets, then `client_tick_end`.
+/// Packets that change the local player's movement: abilities, attributes,
+/// effects, explosion knockback, game mode.
+fn movement_packet<H: Handler + ?Sized>(
+    bot: &mut Bot,
+    _h: &mut H,
+    k: PlayCb,
+    r: &mut Reader,
+) -> Res<bool> {
+    use mc_protocol::movement as mv;
+    let v = bot.version;
+    let me = bot.player.entity_id;
+    match k {
+        PlayCb::PlayerAbilities => {
+            let a = mv::PlayerAbilities::decode(r)?;
+            let ab = &mut bot.phys.abilities;
+            ab.invulnerable = a.flags & 1 != 0;
+            ab.flying = a.flags & 2 != 0;
+            ab.may_fly = a.flags & 4 != 0;
+            ab.instabuild = a.flags & 8 != 0;
+            ab.fly_speed = a.fly_speed;
+            ab.walk_speed = a.walk_speed;
+        }
+        PlayCb::UpdateAttributes => {
+            let u = mv::UpdateAttributes::decode(r)?;
+            if u.entity_id == me {
+                let data = mc_data::PhysicsData::of(v);
+                for a in u.attributes {
+                    let Some(name) = data.attribute_name(a.attribute) else {
+                        continue;
+                    };
+                    if let Some(at) = bot.phys.attributes.get_mut(name) {
+                        at.base = a.base;
+                        at.modifiers.clear();
+                        at.modifiers.extend(a.modifiers.into_iter().map(|m| {
+                            mc_physics::Modifier {
+                                id: m.id,
+                                amount: m.amount,
+                                operation: m.operation,
+                            }
+                        }));
+                    }
+                }
+            }
+        }
+        PlayCb::UpdateMobEffect => {
+            let e = mv::UpdateMobEffect::decode(r)?;
+            if e.entity_id == me {
+                let name = mc_data::PhysicsData::of(v).effect_name(e.effect);
+                if let Some(eff) = name.and_then(mc_physics::MoveEffect::from_name) {
+                    bot.phys.effects.set(eff, Some(e.amplifier));
+                }
+            }
+        }
+        PlayCb::RemoveMobEffect => {
+            let (id, effect) = mv::decode_remove_mob_effect(r)?;
+            if id == me {
+                let name = mc_data::PhysicsData::of(v).effect_name(effect);
+                if let Some(eff) = name.and_then(mc_physics::MoveEffect::from_name) {
+                    bot.phys.effects.set(eff, None);
+                }
+            }
+        }
+        PlayCb::Explode => {
+            if let Some(k) = mv::decode_explode_knockback(r, v)? {
+                for (a, d) in bot.phys.velocity.iter_mut().zip(k) {
+                    *a += d;
+                }
+                bot.player.velocity = bot.phys.velocity;
+            }
+        }
+        PlayCb::GameEvent => {
+            let (event, param) = mv::decode_game_event(r)?;
+            if event == mv::GAME_EVENT_CHANGE_GAME_MODE {
+                let mode = p::GameMode::from_id(param as i8).unwrap_or(p::GameMode::Survival);
+                bot.player.game_mode = mode;
+                bot.phys.spectator = mode == p::GameMode::Spectator;
+            }
+        }
+        _ => return Ok(false),
+    }
+    Ok(true)
+}
+
+/// The bot's world as the physics sees it: unloaded chunks are `None`,
+/// blocks above/below the world are air.
+struct PhysWorld<'a> {
+    view: &'a mc_world::WorldView,
+    world: &'a mc_world::World,
+}
+
+impl mc_physics::BlockGetter for PhysWorld<'_> {
+    #[inline]
+    fn block_state(&self, x: i32, y: i32, z: i32) -> Option<u32> {
+        if !self.view.is_loaded(x >> 4, z >> 4) {
+            return None;
+        }
+        Some(
+            self.world
+                .block_state(mc_protocol::BlockPos { x, y, z })
+                .unwrap_or(0),
+        )
+    }
+    #[inline]
+    fn is_loaded(&self, x: i32, z: i32) -> bool {
+        self.view.is_loaded(x >> 4, z >> 4)
+    }
+}
+
+/// `LocalPlayer.tick`: run the movement physics, then tell the server what
+/// changed, in vanilla's order and cadence.
+fn tick_local_player(bot: &mut Bot) -> Res<()> {
+    use mc_protocol::movement::{self as mv, PlayerAction};
+    let v = bot.version;
+    if !bot.spawned {
+        return Ok(());
+    }
+    let Some(view) = bot.world.as_ref() else {
+        return Ok(());
+    };
+    let (bx, bz) = (
+        bot.phys.pos[0].floor() as i32,
+        bot.phys.pos[2].floor() as i32,
+    );
+    // 1.21.1 skips the whole tick while the player's chunk is missing.
+    if v == ProtocolVersion::V1_21_1 && !view.is_loaded(bx >> 4, bz >> 4) {
+        return Ok(());
+    }
+    let out = {
+        let world = view.read();
+        bot.phys.tick(&PhysWorld {
+            view,
+            world: &world,
+        })
+    };
+    let eid = bot.player.entity_id;
+    if out.abilities_changed {
+        let flying = bot.phys.abilities.flying;
+        bot.out.send(v, PlaySb::PlayerAbilities, |w| {
+            mv::encode_abilities(w, flying)
+        })?;
+    }
+    let keys = bot.phys.key_presses;
+    let send_shift = |bot: &mut Bot| -> Res<()> {
+        if keys.shift != bot.sync.shift {
+            let a = if keys.shift {
+                PlayerAction::PressShiftKey
+            } else {
+                PlayerAction::ReleaseShiftKey
+            };
+            if let Some(id) = a.id(v) {
+                bot.out.send(v, PlaySb::PlayerCommand, |w| {
+                    mv::encode_player_command(w, eid, id)
+                })?;
+            }
+            bot.sync.shift = keys.shift;
+        }
+        Ok(())
+    };
+    // 1.21.3-1.21.5: sendShiftKeyState right after the physics.
+    if v > ProtocolVersion::V1_21_1 {
+        send_shift(bot)?;
+        if keys != bot.sync.input {
+            bot.out.send(v, PlaySb::PlayerInput, |w| {
+                w.u8(keys.flags());
+            })?;
+            bot.sync.input = keys;
+        }
+    }
+    // sendPosition: sprint state first.
+    let sprinting = bot.phys.sprinting;
+    if sprinting != bot.sync.sprinting {
+        let a = if sprinting {
+            PlayerAction::StartSprinting
+        } else {
+            PlayerAction::StopSprinting
+        };
+        if let Some(id) = a.id(v) {
+            bot.out.send(v, PlaySb::PlayerCommand, |w| {
+                mv::encode_player_command(w, eid, id)
+            })?;
+        }
+        bot.sync.sprinting = sprinting;
+    }
+    if v == ProtocolVersion::V1_21_1 {
+        send_shift(bot)?;
+    }
+    let ph = &bot.phys;
+    let (pos, yaw, pitch) = (ph.pos, ph.yaw, ph.pitch);
+    let (on_ground, hc) = (ph.on_ground, ph.horizontal_collision);
+    let s = &mut bot.sync;
+    let d = [pos[0] - s.pos[0], pos[1] - s.pos[1], pos[2] - s.pos[2]];
+    s.position_reminder += 1;
+    let moved =
+        d[0] * d[0] + d[1] * d[1] + d[2] * d[2] > 2.0e-4 * 2.0e-4 || s.position_reminder >= 20;
+    let rotated = yaw as f64 - s.yaw as f64 != 0.0 || pitch as f64 - s.pitch as f64 != 0.0;
+    let status_changed =
+        s.on_ground != on_ground || (v > ProtocolVersion::V1_21_1 && s.horizontal_collision != hc);
+    if moved {
+        s.pos = pos;
+        s.position_reminder = 0;
+    }
+    if rotated {
+        s.yaw = yaw;
+        s.pitch = pitch;
+    }
+    s.on_ground = on_ground;
+    s.horizontal_collision = hc;
+    let kind = match (moved, rotated) {
+        (true, true) => Some(PlaySb::MovePlayerPosRot),
+        (true, false) => Some(PlaySb::MovePlayerPos),
+        (false, true) => Some(PlaySb::MovePlayerRot),
+        (false, false) if status_changed => Some(PlaySb::MovePlayerStatusOnly),
+        _ => None,
+    };
+    if let Some(kind) = kind {
+        bot.out.send(v, kind, |w| {
+            if moved {
+                w.f64(pos[0]).f64(pos[1]).f64(pos[2]);
+            }
+            if rotated {
+                w.f32(yaw).f32(pitch);
+            }
+            p::encode_move_flags(w, v, on_ground, hc);
+        })?;
+    }
+    // Mirror into the public player state.
+    let pl = &mut bot.player;
+    pl.pos = pos;
+    pl.yaw = yaw;
+    pl.pitch = pitch;
+    pl.on_ground = on_ground;
+    pl.velocity = bot.phys.velocity;
+    Ok(())
+}
+
 fn client_tick<H: Handler + ?Sized>(bot: &mut Bot, h: &mut H) -> Res<()> {
     bot.tick_count += 1;
     h.on_tick(bot);
-    bot.ticks_since_move += 1;
-    if bot.ticks_since_move >= 20 {
-        bot.send_position(false)?; // vanilla "position reminder"
+    if bot.physics_active() {
+        tick_local_player(bot)?;
+    } else {
+        bot.ticks_since_move += 1;
+        if bot.ticks_since_move >= 20 {
+            bot.send_position(false)?; // vanilla "position reminder"
+        }
     }
     if PlaySb::ClientTickEnd.id(bot.version).is_some() {
         bot.out.send(bot.version, PlaySb::ClientTickEnd, |_| {})?;

@@ -204,13 +204,59 @@ Each feature ends with: unit tests, a run of `tools/test_all_versions.sh`
   fresh bot with a private store must decode exactly the same entities.
 - **Measured:** see section 4.
 
-### F5 — Physics & movement (1:1 with vanilla)
-- Port `LocalPlayer`/`LivingEntity` movement: gravity, drag, collisions
-  against block shapes, step-up, jumping, sprinting, sneaking, swimming,
-  ladders/vines, slow blocks, effects (speed, jump boost, slow falling).
-- `player_input` packet (1.21.2+), sprint/sneak commands, exact vanilla
-  movement-packet cadence (pos / rot / pos_rot / status_only).
-- Elytra and vehicles later.
+### F5 — Physics & movement (1:1 with vanilla) ✅ (done)
+- `mc-physics` (pure, no I/O): a port of `LocalPlayer` / `Player` /
+  `LivingEntity` / `Entity` movement for every supported version, gated per
+  version where vanilla changed: `Mth.sin/cos` (float until 1.21.10, double
+  from 1.21.11), input handling (per-axis 0.003 deadzone and 0.98 impulse
+  scaling until 1.21.4; normalized move vector, `modifyInput` and sneak
+  attribute from 1.21.5), jump (`y = power` in 1.21.1, `max(power, y)`
+  later), gravity order in `travelInAir`, inside-block effects (inside `move`
+  in 1.21.1, `applyEffectsFromBlocks` after travel later), float vs double
+  fall distance, 1.21.x vs 26.x fluid interaction, sprint rules (three
+  generations), 26.2 friction / air-drag attributes and collision
+  restitution (slime, beds, 26.3 shelf mushroom, `suppresses_bounce`).
+  Covered: gravity, drag, block collisions with vanilla's iteration order
+  and epsilons (scaffolding and powder snow context shapes), step-up,
+  jumping, sprinting, sneaking with edge back-off, crouch/swim poses and
+  `moveTowardsClosestSpace`, swimming, water/lava currents and buoyancy,
+  ladders/vines/scaffolding, ice, soul sand, honey, slime, beds, cobwebs,
+  berry bushes, powder snow, bubble columns, creative/spectator flight
+  (double-tap jump), attributes (speed, jump strength, gravity, step
+  height, scale, sneaking speed, movement efficiency, …) and effects (jump
+  boost, slow falling, levitation, dolphin's grace, blindness, weaving).
+- `mc-data`: attribute and mob-effect registries and the movement block
+  tags (climbable, fences, walls, ice, beds, …) per version
+  (`tools/gen_physics.py` from the server jar's registries + tags).
+- `mc-protocol` / `mc-client`: `player_abilities`, `update_attributes`,
+  `update_mob_effect` / `remove_mob_effect`, explosion knockback, game-mode
+  changes, own `set_entity_motion`, teleport velocity (1.21.2+ relative
+  deltas). Serverbound in vanilla's order and cadence: `player_abilities`
+  on flight toggle, sneak `player_command` (until 1.21.5; 1.21.1 inside
+  `sendPosition`), `player_input` (1.21.2+) when keys change, sprint
+  `player_command`, then `move_player_pos_rot / pos / rot / status_only`
+  (2e-4 threshold, 20-tick reminder, horizontal-collision flag 1.21.2+).
+  1.21.1 skips the tick while the player's chunk is missing; 1.21.4+ tick
+  only after the client is loaded.
+- `Bot` API: `set_controls(Input)`, `controls_mut()`, `stop_moving()`,
+  `look` / `look_at`, `physics()`; `cfg.physics = false` falls back to
+  position reminders. `mcbot --wander` / `--no-physics`.
+- **Not yet:** entity collisions (pushing, boats, shulkers), world border,
+  elytra, riptide, vehicles, item-use slowdown, auto-jump. Enchantments
+  that move you (depth strider, soul speed, swift sneak) arrive as
+  attribute modifiers and are applied. Approximations are listed in
+  `crates/mc-physics/src/lib.rs`.
+- **Tested:** unit tests replay vanilla's numbers on all 11 versions (walk
+  4.317 m/s, sprint 5.612, sneak 1.295, jump apex 1.2522 in 12 ticks,
+  terminal fall 3.92 b/t, wall/edge stops, ice, soul sand, ladders, water,
+  creative flight). `tools/test_physics.sh` runs 17 courses on real servers
+  for all 11 protocols — walk, sprint-jump, sneak edge, slabs + wall, ice,
+  soul sand, water pool, ladder, slime, 10-block fall (exactly 7 damage,
+  computed by the server from our packets), jump boost, speed, creative
+  flight — and after each one the server's `/data get entity … Pos` must
+  equal the bot's position exactly, with no correction teleport and no
+  "moved wrongly / too quickly" in the server log.
+- **Measured:** see section 4.
 
 ### F6 — Pathfinding & navigation
 - A* over the shared world with vanilla-feasible moves: walk, jump, fall,

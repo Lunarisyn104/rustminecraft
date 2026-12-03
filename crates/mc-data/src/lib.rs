@@ -11,6 +11,8 @@
 //! * Entity types (size, category, Java class chain), the synced-data
 //!   fields of every entity class, entity data serializer ids, poses,
 //!   equipment slots and item names ([`EntityTypes`]).
+//! * Attribute and mob effect registries and the vanilla block tags the
+//!   movement code reads ([`PhysicsData`]).
 //!
 //! No table is built at runtime: lookups are binary searches over sorted
 //! static arrays. Block definitions that are identical across versions are
@@ -31,8 +33,12 @@ mod entities;
 mod generated;
 #[rustfmt::skip]
 mod generated_entities;
+#[rustfmt::skip]
+mod generated_physics;
+mod physics;
 
 pub use entities::{Category, EntityClass, EntityType, EntityTypes};
+pub use physics::PhysicsData;
 
 use mc_protocol::ProtocolVersion;
 use std::fmt;

@@ -18,6 +18,7 @@ pub mod entity_data;
 pub mod frame;
 #[rustfmt::skip]
 pub mod generated;
+pub mod movement;
 pub mod nbt;
 pub mod packets;
 pub mod players;

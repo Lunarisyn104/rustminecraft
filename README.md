@@ -6,8 +6,9 @@ protocol 1:1 with the vanilla client, across **1.21 → 26.3**, at under 10 MB
 of RAM per bot. See [MASTER_PLAN.md](MASTER_PLAN.md) for the full roadmap.
 
 **Status:** F1 (protocol core + connection lifecycle), F2 (Microsoft
-authentication + encryption), F3 (shared world store + block data) and F4
-(shared entity store, tab list, scoreboard) are done. All are tested against real vanilla servers for all 11 protocol
+authentication + encryption), F3 (shared world store + block data), F4
+(shared entity store, tab list, scoreboard) and F5 (vanilla player physics
+and movement packets) are done. All are tested against real vanilla servers for all 11 protocol
 versions (767–777). Bots on the same server share one copy of the world:
 100 bots at view distance 8 on a generated world use ~22 MiB RSS in total,
 where private copies would need ~740 MiB; the ~170 entities they see are
@@ -27,7 +28,9 @@ cargo build --release
 `--join-delay-ms 250`, `--on-spawn "<command>"`, `--stay-secs N`, `--quiet`,
 `--stats-secs 10`, `--no-world` (drop chunks), `--no-entities`,
 `--private-worlds` (one world and entity store per bot, for comparison),
-`--light` (also keep light).
+`--light` (also keep light), `--no-physics` (stand still, F1-style position
+reminders only), `--wander` (walk around: new direction every 2 s, jump
+when blocked).
 
 ### Online-mode servers (Microsoft accounts)
 
@@ -66,6 +69,9 @@ impl Handler for Greeter {
         if bot.ticks() % 40 == 0 {
             let yaw = bot.player().yaw + 45.0;
             let _ = bot.look(yaw, 0.0);
+            // Movement: hold keys, the physics does the rest each tick.
+            bot.controls_mut().forward = true;
+            bot.controls_mut().jump = bot.physics().horizontal_collision;
             // The world: shared with every other bot in this dimension.
             let p = bot.position();
             let below = BlockPos::new(p[0].floor() as i32, p[1].floor() as i32 - 1, p[2].floor() as i32);
@@ -110,6 +116,20 @@ objectives and scores. Events: `EntitySpawned`, `EntityRemoved`,
 `ScoreChanged`. Entities are shared through `EntityHub::global()` unless
 `cfg.entities.hub` names another hub.
 
+Movement (`mc-physics`): the bot runs vanilla's `LocalPlayer` movement every
+tick from held keys: `bot.set_controls(Input { forward, backward, left,
+right, jump, shift, sprint })`, `bot.controls_mut()`, `bot.stop_moving()`,
+`bot.look(yaw, pitch)` / `bot.look_at(pos)`. Gravity, drag, block
+collisions, step-up, jumping, sprinting, sneaking (edge back-off),
+swimming, lava, ladders/vines/scaffolding, ice/soul sand/honey/slime/beds,
+cobwebs, powder snow, berry bushes, bubble columns, creative/spectator
+flight (double-tap jump), attributes and movement effects all follow the
+connected version's code. It sends exactly what vanilla sends:
+`move_player_*` with the 2e-4 / 20-tick reminder rules, `player_command`
+sprint/sneak, `player_input` (1.21.2+), `player_abilities`.
+`bot.physics()` exposes velocity, collisions, pose, abilities, attributes
+and effects. `cfg.physics = false` turns it off.
+
 ## Layout
 
 | Path | What |
@@ -118,12 +138,14 @@ objectives and scores. Events: `EntitySpawned`, `EntityRemoved`,
 | `crates/mc-data` | static per-version block states, shapes, physics numbers, entity types and data layouts, item names (generated) |
 | `crates/mc-world` | shared, deduplicated chunk store: packed paletted sections, copy-on-write updates |
 | `crates/mc-entity` | shared entity store: one copy per server/dimension, per-bot tracked sets |
+| `crates/mc-physics` | vanilla player movement physics per version (pure, no I/O) |
 | `crates/mc-auth` | Microsoft/Xbox/Minecraft auth, account cache, session join, profile keys; `examples/auth_stub.rs` fakes all of them for tests |
 | `crates/mc-client` | connection state machine, `Bot` API, `Handler` hooks, server ping |
 | `crates/mcbot` | bare-bones CLI |
 | `data/versions/*/packets.json` | packet ids from Mojang's data generator |
 | `data/versions/*/blocks.json` | block states + per-state shapes/physics from the server jar |
 | `data/versions/*/entities.json` | entity types, synced-data layouts, serializers, item names from the server jar |
+| `data/versions/*/physics.json` | attribute and mob-effect registries, movement block tags from the server jar |
 | `tools/` | data fetch/codegen scripts and the real-server test harness |
 
 ## Development
@@ -133,11 +155,13 @@ cargo test --workspace
 python3 tools/gen_packets.py               # after changing data/versions
 python3 tools/gen_blocks.py                # -> crates/mc-data/src/generated.rs
 python3 tools/gen_entities.py              # -> crates/mc-data/src/generated_entities.rs
+python3 tools/gen_physics.py               # -> crates/mc-data/src/generated_physics.rs
 tools/fetch_reports.sh 26.3                # regenerate data for a version (needs a JDK)
 tools/test_server.sh 26.3 25565            # run a vanilla offline test server
 tools/test_all_versions.sh                 # join every supported version with a bot
 tools/test_world.sh                        # world store check on every version (see STATS.md)
 tools/test_entities.sh                     # entity/tab list/scoreboard check on every version
+tools/test_physics.sh                      # movement courses vs vanilla numbers + server on every version
 ```
 
 Online mode without touching Mojang (everything local):

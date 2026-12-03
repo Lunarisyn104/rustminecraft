@@ -35,6 +35,8 @@ pub use event::{Event, RawPacket};
 pub use handler::Handler;
 pub use mc_data as data;
 pub use mc_entity as entity;
+pub use mc_physics as physics;
+pub use mc_physics::Input;
 pub use mc_protocol as protocol;
 pub use mc_world as world;
 pub use players::{Objective, PlayerInfo, PlayerList, Profile, Score, Scoreboard, Team};

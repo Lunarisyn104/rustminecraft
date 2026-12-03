@@ -528,6 +528,46 @@ impl PlayerPosition {
         };
         *pitch = pitch.clamp(-90.0, 90.0);
     }
+
+    /// The velocity after the teleport. `old_rot` is (yaw, pitch) before
+    /// [`apply`](Self::apply), `new_rot` after it. 1.21.1 keeps the
+    /// velocity of relative position axes and zeroes the others; 1.21.2+
+    /// carries a delta with its own relative flags (and may rotate the
+    /// current velocity along with the view).
+    pub fn apply_velocity(
+        &self,
+        v: ProtocolVersion,
+        vel: &mut [f64; 3],
+        old_rot: (f32, f32),
+        new_rot: (f32, f32),
+    ) {
+        use relative::*;
+        if v == V1_21_1 {
+            for (i, bit) in [X, Y, Z].into_iter().enumerate() {
+                if self.relatives & bit == 0 {
+                    vel[i] = 0.0;
+                }
+            }
+            return;
+        }
+        let mut cur = *vel;
+        if self.relatives & ROTATE_DELTA != 0 {
+            let (dy, dx) = (old_rot.0 - new_rot.0, old_rot.1 - new_rot.1);
+            let a = (dx as f64).to_radians() as f32;
+            let (c, s) = (a.cos() as f64, a.sin() as f64);
+            cur = [cur[0], cur[1] * c + cur[2] * s, cur[2] * c - cur[1] * s];
+            let a = (dy as f64).to_radians() as f32;
+            let (c, s) = (a.cos() as f64, a.sin() as f64);
+            cur = [cur[0] * c + cur[2] * s, cur[1], cur[2] * c - cur[0] * s];
+        }
+        for (i, bit) in [DELTA_X, DELTA_Y, DELTA_Z].into_iter().enumerate() {
+            vel[i] = if self.relatives & bit != 0 {
+                cur[i] + self.delta[i]
+            } else {
+                self.delta[i]
+            };
+        }
+    }
 }
 
 /// Serverbound `minecraft:accept_teleportation`.

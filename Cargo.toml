@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["crates/mc-protocol", "crates/mc-data", "crates/mc-world", "crates/mc-entity", "crates/mc-auth", "crates/mc-client", "crates/mcbot"]
+members = ["crates/mc-protocol", "crates/mc-data", "crates/mc-world", "crates/mc-entity", "crates/mc-physics", "crates/mc-auth", "crates/mc-client", "crates/mcbot"]
 
 [workspace.package]
 version = "0.1.0"
@@ -13,6 +13,7 @@ mc-protocol = { path = "crates/mc-protocol" }
 mc-data = { path = "crates/mc-data" }
 mc-world = { path = "crates/mc-world" }
 mc-entity = { path = "crates/mc-entity" }
+mc-physics = { path = "crates/mc-physics" }
 mc-client = { path = "crates/mc-client" }
 mc-auth = { path = "crates/mc-auth" }
 tokio = { version = "1", default-features = false }

@@ -100,6 +100,10 @@ pub struct BotConfig {
     pub connect_timeout: Duration,
     pub world: WorldConfig,
     pub entities: EntityConfig,
+    /// Simulate vanilla player movement (gravity, collisions, walking).
+    /// Needs world storage. Off: the bot stands still where the server put
+    /// it and only sends the position reminder.
+    pub physics: bool,
 }
 
 impl BotConfig {
@@ -119,6 +123,7 @@ impl BotConfig {
             connect_timeout: Duration::from_secs(10),
             world: WorldConfig::default(),
             entities: EntityConfig::default(),
+            physics: true,
         }
     }
 

@@ -183,6 +183,45 @@ was removed in 1.21.5; `set_player_team` reordered its fields in 26.2 and
 team visibility/collision became enums in 1.21.5; 26.3 adds
 `swing_animation`.
 
+## Physics & movement (F5)
+
+`tools/test_physics.sh` boots each server on a fresh flat world and runs
+`physics_check` (crates/mc-client/examples/physics_check.rs): one bot runs
+17 courses with plain key presses and checks the outcome against vanilla
+numbers; after each course the server's `/data get entity … Pos` must equal
+the bot's position exactly, with no correction teleport and no "moved
+wrongly / too quickly" in the server log.
+
+| Course | Result (same on every version) |
+|---|---|
+| walk 40 ticks | 8.6306 blocks |
+| sprint-jump 40 ticks | 14.7641 blocks, apex 1.2522 |
+| sneak off a ledge | stops 0.003 before the edge |
+| slabs + wall | steps up 0.5, stops at the wall face |
+| ice / soul sand | 1.97-block glide / 5.01 blocks in 40 ticks |
+| water, ladder | swims up, dives; climbs 0.1176 b/t (2.35 m/s), holds when sneaking |
+| slime, 10-block fall | bounces 6.3–6.5 up, no damage / exactly 7 damage |
+| jump boost II, speed II | apex 2.5168 / 12.08 blocks in 40 ticks |
+| creative flight | double-tap jump, fly, land |
+
+**11 / 11 protocols pass.** Physics state: 904 bytes per bot.
+
+100 bots, 26.3, generated world, view distance 8, ~65 s each:
+
+| Setup | Process RSS | Per bot | CPU (user + sys) |
+|---|---|---|---|
+| `--no-physics` | 19.9 MiB | ~166 KiB | 7.5 s |
+| physics on, standing | 20.8 MiB | ~174 KiB | 9.6 s |
+| physics on, `--wander` (all walking) | 25.4 MiB | ~221 KiB | 21.1 s |
+
+100 walking bots use about a third of one core. The wander run's server log
+had one warning line that was not kept (the log was overwritten before it
+was read). The 300-bot flat-world run was not finished.
+
+```sh
+cargo build --release --examples -p mc-client && tools/test_physics.sh
+```
+
 ## Memory (RSS of the whole bot process)
 
 All bots run on one OS thread (tokio current-thread runtime) and connect to a

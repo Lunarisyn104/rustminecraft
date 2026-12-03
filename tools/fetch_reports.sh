@@ -59,4 +59,5 @@ json.dump(out, open(sys.argv[2], "w"), indent=1)
 PY
 python3 "$ROOT/tools/gen_entities.py" vendor out/entities.json out/reports/registries.json "$ROOT/data/versions/$V/entities.json"
 python3 "$ROOT/tools/gen_blocks.py" vendor out/reports/blocks.json out/physics.json "$ROOT/data/versions/$V/blocks.json"
+python3 "$ROOT/tools/gen_physics.py" vendor "versions/$V/server-$V.jar" out/reports/registries.json "$ROOT/data/versions/$V/physics.json"
 unzip -p server.jar version.json | python3 -c "import json,sys;d=json.load(sys.stdin);print('$V protocol', d['protocol_version'])"

@@ -1,0 +1,10 @@
+[package]
+name = "mc-physics"
+description = "Sans-IO port of the vanilla local player's movement physics (1.21 – 26.3)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+mc-protocol.workspace = true
+mc-data.workspace = true

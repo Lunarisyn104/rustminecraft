@@ -5,6 +5,7 @@
 //!              [--view-distance 2] [--join-delay-ms 250] [--on-spawn "say hi"]
 //!              [--stay-secs N] [--quiet] [--stats-secs 10]
 //!              [--no-world] [--no-entities] [--private-worlds] [--light]
+//!              [--no-physics] [--wander]
 //!   mcbot login <account> [--azure-client-id ID]
 //!   mcbot accounts
 //!   mcbot logout <account>
@@ -27,7 +28,7 @@ fn usage() -> ! {
     eprintln!(
         "usage:\n  mcbot ping <host[:port]>\n  mcbot run <host[:port]> [--name Bot] [--count 1] [--account a[,b,..]] [--version 26.3]\n             \
          [--view-distance 2] [--join-delay-ms 250] [--on-spawn \"say hi\"] [--stay-secs N]\n             \
-         [--quiet] [--stats-secs 10] [--no-world] [--no-entities] [--private-worlds] [--light]\n  mcbot login <account> [--azure-client-id ID]\n  mcbot accounts\n  mcbot logout <account>\n\n\
+         [--quiet] [--stats-secs 10] [--no-world] [--no-entities] [--private-worlds] [--light]\n             [--no-physics] [--wander]\n  mcbot login <account> [--azure-client-id ID]\n  mcbot accounts\n  mcbot logout <account>\n\n\
          supported versions: {}",
         ProtocolVersion::ALL.iter().map(|v| v.name()).collect::<Vec<_>>().join(", ")
     );
@@ -66,6 +67,9 @@ struct Opts {
     private_worlds: bool,
     light: bool,
     entities: bool,
+    physics: bool,
+    /// Walk around: a new direction every 2 s, jump when blocked.
+    wander: bool,
 }
 
 /// Prints events; runs `--on-spawn` once.
@@ -74,6 +78,7 @@ struct Logger {
     quiet: bool,
     spawned: Rc<Cell<usize>>,
     stay_ticks: Option<u64>,
+    wander: bool,
 }
 
 impl Handler for Logger {
@@ -108,6 +113,21 @@ impl Handler for Logger {
     fn on_tick(&mut self, bot: &mut Bot) {
         if self.stay_ticks.is_some_and(|t| bot.ticks() >= t) {
             bot.disconnect();
+        }
+        if self.wander && bot.is_spawned() {
+            let t = bot.ticks();
+            if t.is_multiple_of(40) {
+                // Cheap per-bot pseudo-random direction.
+                let mut h = t.wrapping_mul(0x9e37_79b9_7f4a_7c15);
+                for b in bot.username().bytes() {
+                    h = (h ^ b as u64).wrapping_mul(0x100_0000_01b3);
+                }
+                let _ = bot.look((h % 360) as f32 - 180.0, 0.0);
+                bot.controls_mut().forward = true;
+                bot.controls_mut().sprint = h & 0x400 != 0;
+            }
+            let blocked = bot.physics().horizontal_collision;
+            bot.controls_mut().jump = blocked || bot.physics().in_water;
         }
     }
 }
@@ -251,6 +271,8 @@ fn parse_opts(flags: &[String]) -> Opts {
         private_worlds: false,
         light: false,
         entities: true,
+        physics: true,
+        wander: false,
     };
     let mut it = flags.iter();
     while let Some(f) = it.next() {
@@ -287,6 +309,8 @@ fn parse_opts(flags: &[String]) -> Opts {
             "--private-worlds" => o.private_worlds = true,
             "--light" => o.light = true,
             "--no-entities" => o.entities = false,
+            "--no-physics" => o.physics = false,
+            "--wander" => o.wander = true,
             _ => usage(),
         }
     }
@@ -357,11 +381,13 @@ async fn run_bots(host: String, port: u16, o: Opts) {
             cfg.entities.hub = Some(ehub);
         }
         cfg.entities.enabled = o.entities;
+        cfg.physics = o.physics;
         let mut h = Logger {
             on_spawn: o.on_spawn.clone(),
             quiet: o.quiet,
             spawned: spawned.clone(),
             stay_ticks: o.stay.map(|d| d.as_millis() as u64 / 50),
+            wander: o.wander,
         };
         let alive = alive.clone();
         alive.set(alive.get() + 1);

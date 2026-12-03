@@ -4,6 +4,7 @@ use crate::config::BotConfig;
 use crate::players::{PlayerList, Scoreboard};
 use crate::registry::{DimensionType, Registries};
 use mc_entity::{EntitiesRead, Entity, EntityView};
+use mc_physics::{Input, PlayerPhysics};
 use mc_protocol::entity_data::DataEntry;
 use mc_protocol::frame::FrameEncoder;
 use mc_protocol::packets::{self, GameMode};
@@ -118,6 +119,25 @@ pub struct Bot {
     pub(crate) self_data: Vec<DataEntry>,
     pub(crate) players: PlayerList,
     pub(crate) scoreboard: Scoreboard,
+    /// Vanilla player movement (F5).
+    pub(crate) phys: PlayerPhysics,
+    /// What the server last heard about our movement.
+    pub(crate) sync: MoveSync,
+}
+
+/// `LocalPlayer`'s "last sent" fields: what decides which movement packets
+/// a tick sends.
+#[derive(Debug, Clone, Default)]
+pub(crate) struct MoveSync {
+    pub pos: [f64; 3],
+    pub yaw: f32,
+    pub pitch: f32,
+    pub on_ground: bool,
+    pub horizontal_collision: bool,
+    pub position_reminder: u32,
+    pub sprinting: bool,
+    pub shift: bool,
+    pub input: Input,
 }
 
 /// Owned copy of the server's encryption request.
@@ -154,6 +174,8 @@ impl Bot {
             self_data: Vec::new(),
             players: PlayerList::default(),
             scoreboard: Scoreboard::default(),
+            phys: PlayerPhysics::new(version),
+            sync: MoveSync::default(),
         }
     }
 
@@ -311,15 +333,67 @@ impl Bot {
         })
     }
 
-    /// Turn the head. Sends a rotation packet immediately.
+    /// Turn the head. With physics on, the rotation goes out with the next
+    /// tick's movement packet (like vanilla); without, a rotation packet is
+    /// sent right away.
     pub fn look(&mut self, yaw: f32, pitch: f32) -> Result<(), UnsupportedPacket> {
         self.player.yaw = yaw;
         self.player.pitch = pitch.clamp(-90.0, 90.0);
+        self.phys.yaw = self.player.yaw;
+        self.phys.pitch = self.player.pitch;
+        if self.physics_active() {
+            return Ok(());
+        }
         let (v, p) = (self.version, self.player.clone());
         self.out.send(v, PlaySb::MovePlayerRot, |w| {
             w.f32(p.yaw).f32(p.pitch);
             packets::encode_move_flags(w, v, p.on_ground, false);
         })
+    }
+
+    /// Turn to look at a point (eye height taken into account).
+    pub fn look_at(&mut self, target: [f64; 3]) -> Result<(), UnsupportedPacket> {
+        let eye = self.phys.eye_y();
+        let p = self.player.pos;
+        let (dx, dy, dz) = (target[0] - p[0], target[1] - eye, target[2] - p[2]);
+        let h = (dx * dx + dz * dz).sqrt();
+        let yaw = (dz.atan2(dx).to_degrees() - 90.0) as f32;
+        let pitch = (-(dy.atan2(h).to_degrees())) as f32;
+        self.look(yaw, pitch)
+    }
+
+    // ------------------------------------------------------------ movement
+
+    /// Movement keys held from the next tick on (forward, jump, sneak, ...).
+    /// They stay held until changed.
+    pub fn controls(&self) -> Input {
+        self.phys.input
+    }
+
+    pub fn set_controls(&mut self, input: Input) {
+        self.phys.input = input;
+    }
+
+    /// Change held keys in place: `bot.controls_mut().forward = true`.
+    pub fn controls_mut(&mut self) -> &mut Input {
+        &mut self.phys.input
+    }
+
+    /// Release every movement key.
+    pub fn stop_moving(&mut self) {
+        self.phys.input = Input::default();
+    }
+
+    /// The bot's movement state (velocity, collisions, pose, abilities,
+    /// attributes, effects).
+    pub fn physics(&self) -> &PlayerPhysics {
+        &self.phys
+    }
+
+    /// Whether this bot simulates its own movement: physics enabled in the
+    /// config and a world to collide with.
+    pub fn physics_active(&self) -> bool {
+        self.cfg.physics && self.world.is_some()
     }
 
     /// Close the connection after flushing queued packets.

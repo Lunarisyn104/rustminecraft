@@ -16,6 +16,9 @@ use std::sync::{Arc, Mutex, OnceLock, Weak};
 pub struct DimensionType {
     pub min_y: i32,
     pub height: i32,
+    /// Lava flows and pushes faster (`ultrawarm`, from 26.1 the
+    /// `minecraft:gameplay/fast_lava` attribute): the Nether.
+    pub fast_lava: bool,
 }
 
 impl DimensionType {
@@ -26,10 +29,12 @@ impl DimensionType {
             "minecraft:overworld" | "minecraft:overworld_caves" => Self {
                 min_y: -64,
                 height: 384,
+                fast_lava: false,
             },
             _ => Self {
                 min_y: 0,
                 height: 256,
+                fast_lava: name == "minecraft:the_nether",
             },
         }
     }
@@ -92,6 +97,11 @@ impl Registries {
                     Some(t) => DimensionType {
                         min_y: t.get("min_y").and_then(Tag::as_i64).unwrap_or(0) as i32,
                         height: t.get("height").and_then(Tag::as_i64).unwrap_or(256) as i32,
+                        fast_lava: t
+                            .get("ultrawarm")
+                            .or_else(|| t.get("attributes")?.get("minecraft:gameplay/fast_lava"))
+                            .and_then(Tag::as_i64)
+                            .is_some_and(|b| b != 0),
                     },
                     None => DimensionType::vanilla(name),
                 };
