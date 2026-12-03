@@ -246,16 +246,20 @@ excluding shared world data.
 |---|---|---|
 | Tokio task + socket + buffers | 1 task, reused read/write buffers, shrink after spikes | ~20–60 KiB |
 | Decompression | one inflate state per bot (~40 KiB); deflate state built on demand | ~40 KiB |
-| Registries | names only, shared across bots on the same server (F3) | ~10 KiB → shared |
-| World | packed sections, shared + deduplicated across bots (F3) | per-bot: bitmap |
+| Registries | names only, interned across bots on the same server (F3 ✅) | shared |
+| World | packed sections, shared + deduplicated across bots (F3 ✅) | per-bot: set of loaded chunk keys |
 | Entities | shared store, minimal metadata | per-bot: id set |
 | Static data (blocks, items, shapes) | generated `static` tables in `.rodata` | shared by the process |
 | Plugins | trait objects / shared WASM engine | plugin-defined |
 
-Measured so far (26.3 server, flat world, view distance 2):
-1 bot ≈ 3.3 MiB process RSS. 300 bots ≈ 30.6 MiB process RSS (~96 KiB per bot).
-100 online-mode (encrypted) bots ≈ 13.4 MiB (~93 KiB per bot): encryption
-costs two AES key schedules per bot.
+Measured so far (26.3 server):
+300 bots, flat world, view distance 2 ≈ 25.0 MiB process RSS (~73 KiB per bot,
+down from ~96 KiB before registries were shared).
+100 bots on a generated world at view distance 8 ≈ 19.5 MiB in total: the
+shared store holds the 368 visible chunks once (7.5 MiB), where private
+copies would need ~723 MiB.
+100 online-mode (encrypted) bots ≈ 13.4 MiB (~93 KiB per bot, measured
+before F3): encryption costs two AES key schedules per bot.
 Detailed, reproducible numbers are in [STATS.md](STATS.md).
 
 Further knobs: small view distance by default, `--profile small` build,

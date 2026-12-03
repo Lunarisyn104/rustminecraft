@@ -148,29 +148,73 @@ Encryption costs two AES-128 key schedules per bot and decrypts in place in
 the existing read buffer, so per-bot memory is unchanged. The process baseline
 grew by ~0.6 MiB (rustls, ring, RSA code in the binary).
 
-**Target: < 10 MB per bot. Current: ~0.1 MB per bot (~100× under budget).**
-The world, entities and inventory are not stored yet (F3/F4/F7). The plan is to
-keep those shared between bots so per-bot cost stays small. See
+With F3 (shared world store, shared registries), same binary, sampled after
+50 s with all bots spawned:
+
+| Setup | Bots | Process RSS | Per bot | Shared world store | If every bot kept its own copy |
+|---|---|---|---|---|---|
+| flat, view distance 2, world off | 300 | 24.8 MiB | ~73 KiB | — | — |
+| flat, view distance 2 | 300 | 25.0 MiB | ~73 KiB | 64 chunks, 6 unique sections, < 0.1 MiB | 72.7 MiB |
+| generated world, view distance 8, world off | 100 | 10.2 MiB | ~68 KiB | — | — |
+| generated world, view distance 8 | 1 | 11.0 MiB | — | 329 chunks, 3,062 unique sections, 6.8 MiB | 7.3 MiB |
+| generated world, view distance 8 | 100 | 19.5 MiB | ~160 KiB incl. world | 368 chunks (32,900 bot views), 3,396 unique sections, 7.5 MiB | 723 MiB |
+| generated world, view distance 8, `--private-worlds` (before registry sharing) | 10 | 74.3 MiB | ~7.1 MiB | 10 stores, 67.3 MiB | 72.3 MiB |
+
+- 100 bots that each see 329 chunks keep one copy of the area: 7.5 MiB
+  instead of ~723 MiB. The last row measures private stores for real and
+  shows that the accounting matches RSS.
+- Per-bot overhead without the world dropped from ~93–96 KiB to ~68–73 KiB:
+  the synced registries (entry names) are now shared by all bots on a server.
+- Per-bot cost of the world itself is the set of loaded chunk keys (~1–3 KiB).
+- 300 bots: zero server warnings.
+
+**Target: < 10 MB per bot. Current: ~0.07 MB per bot plus a share of one world copy.**
+Entities and inventory are not stored yet (F4/F7). See
 [MASTER_PLAN.md §4](MASTER_PLAN.md#4-memory-budget).
 
 ```sh
 tools/test_server.sh 26.3 25565 &
 ./target/release/mcbot run 127.0.0.1:25565 --name L --count 300 \
     --join-delay-ms 30 --stay-secs 30 --quiet --stats-secs 5
+# generated world, view distance 8 (delete run/26.3/world first)
+LEVEL_TYPE=minecraft:normal VIEW_DISTANCE=8 tools/test_server.sh 26.3 25565 &
+./target/release/mcbot run 127.0.0.1:25565 --name N --count 100 --view-distance 8 \
+    --join-delay-ms 50 --stay-secs 60 --quiet --stats-secs 10   # add --private-worlds / --no-world
 ```
 
 ## Build & code
 
 | Metric | Value |
 |---|---|
-| `mcbot` release binary | 3.0 MB (1.0 MB before F2: TLS + RSA) |
-| Hand-written Rust | ~5,500 lines (+ ~500-line auth stub) |
-| Generated packet tables | ~1,400 lines (11 versions, 9 state/direction tables) |
-| Unit tests | 22 (+ the 11-version real-server matrix, offline and online) |
-| Crates in the dependency tree | 72 |
+| `mcbot` release binary | 3.6 MB (3.0 MB before F3: block tables; 1.0 MB before F2: TLS + RSA) |
+| Hand-written Rust | ~8,100 lines (+ ~500-line auth stub, ~560-line world check) |
+| Generated tables | packets ~1,400 lines; blocks ~4,400 lines (11 versions) |
+| Vendored data | `data/versions/*/blocks.json`, 4.0 MB for 11 versions |
+| Unit tests | 29 (+ the 11-version real-server matrices: join offline/online, world) |
+| Crates in the dependency tree | 72 + mc-data, mc-world (no new external dependencies) |
 | Runtime dependencies (direct) | tokio, flate2 (pure-Rust backend), md-5, serde_json, aes, sha1, sha2, rsa, rand_core, base64, rustls + tokio-rustls (ring), webpki-roots |
 
 ## Protocol details verified against Mojang source
+
+Chunk format facts (F3), found against real servers of every version:
+
+- 26.1 (775): each chunk section gains a second short after the non-air
+  block count: the number of blocks whose fluid state is not empty (water,
+  lava, flowing or source, waterlogged blocks).
+- 1.21.5 (770): heightmaps change from an NBT compound to a list of
+  (type id, long array); paletted containers drop the long-array length
+  prefix (implied by the bits per entry). 1.21.5 alone still sizes the chunk
+  buffer with the old prefixes and pads it with zero bytes (49 bytes for a
+  24-section chunk); 1.21.6+ send it exactly.
+- Block entities of blocks placed after the chunk was sent are created by
+  the client (vanilla `LevelChunk.setBlockState`); the server sends
+  `block_entity_data` only for some types. Beds stop being block entities
+  in 26.2.
+- Block-state property order: the data generator report lists properties
+  alphabetically, but state ids enumerate them in the block's own order
+  (e.g. `piston_head`): mc-data derives the order from the ids.
+
+Earlier (F1/F2):
 
 Found by decompiling the 26.x jars and diffing them between versions:
 
