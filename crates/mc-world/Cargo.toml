@@ -1,0 +1,10 @@
+[package]
+name = "mc-world"
+description = "Shared, deduplicated chunk store for Minecraft bots: packed paletted sections, copy-on-write updates"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+mc-protocol.workspace = true
+mc-data.workspace = true

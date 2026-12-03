@@ -4,6 +4,7 @@
 //!   mcbot run  <host[:port]> [--name Bot] [--count 1] [--account a[,b,..]] [--version 26.3]
 //!              [--view-distance 2] [--join-delay-ms 250] [--on-spawn "say hi"]
 //!              [--stay-secs N] [--quiet] [--stats-secs 10]
+//!              [--no-world] [--private-worlds] [--light]
 //!   mcbot login <account> [--azure-client-id ID]
 //!   mcbot accounts
 //!   mcbot logout <account>
@@ -14,6 +15,7 @@
 
 use mc_auth::{AccountStore, Endpoints, MsaConfig, MsaFlow};
 use mc_client::protocol::ProtocolVersion;
+use mc_client::world::WorldHub;
 use mc_client::{Bot, BotConfig, Event, Handler};
 use std::cell::Cell;
 use std::rc::Rc;
@@ -24,7 +26,7 @@ fn usage() -> ! {
     eprintln!(
         "usage:\n  mcbot ping <host[:port]>\n  mcbot run <host[:port]> [--name Bot] [--count 1] [--account a[,b,..]] [--version 26.3]\n             \
          [--view-distance 2] [--join-delay-ms 250] [--on-spawn \"say hi\"] [--stay-secs N]\n             \
-         [--quiet] [--stats-secs 10]\n  mcbot login <account> [--azure-client-id ID]\n  mcbot accounts\n  mcbot logout <account>\n\n\
+         [--quiet] [--stats-secs 10] [--no-world] [--private-worlds] [--light]\n  mcbot login <account> [--azure-client-id ID]\n  mcbot accounts\n  mcbot logout <account>\n\n\
          supported versions: {}",
         ProtocolVersion::ALL.iter().map(|v| v.name()).collect::<Vec<_>>().join(", ")
     );
@@ -57,6 +59,10 @@ struct Opts {
     stay: Option<Duration>,
     quiet: bool,
     stats: Duration,
+    /// World storage: off, shared (default) or one private store per bot.
+    world: bool,
+    private_worlds: bool,
+    light: bool,
 }
 
 /// Prints events; runs `--on-spawn` once.
@@ -238,6 +244,9 @@ fn parse_opts(flags: &[String]) -> Opts {
         stay: None,
         quiet: false,
         stats: Duration::from_secs(10),
+        world: true,
+        private_worlds: false,
+        light: false,
     };
     let mut it = flags.iter();
     while let Some(f) = it.next() {
@@ -270,6 +279,9 @@ fn parse_opts(flags: &[String]) -> Opts {
                 o.stats = Duration::from_secs(val().parse().unwrap_or_else(|_| usage()))
             }
             "--quiet" => o.quiet = true,
+            "--no-world" => o.world = false,
+            "--private-worlds" => o.private_worlds = true,
+            "--light" => o.light = true,
             _ => usage(),
         }
     }
@@ -318,6 +330,7 @@ async fn run_bots(host: String, port: u16, o: Opts) {
     let alive = Rc::new(Cell::new(0usize));
 
     let mut tasks = Vec::new();
+    let mut hubs = vec![WorldHub::global().clone()];
     for i in 0..o.count {
         let mut cfg = match sessions.get(i) {
             Some(s) => BotConfig::online(host.clone(), port, s.clone()),
@@ -327,6 +340,13 @@ async fn run_bots(host: String, port: u16, o: Opts) {
         let name = cfg.username.clone();
         cfg.version = Some(version);
         cfg.client_info.view_distance = o.view_distance;
+        cfg.world.enabled = o.world;
+        cfg.world.light = o.light;
+        if o.private_worlds {
+            let hub = Arc::new(WorldHub::new());
+            hubs.push(hub.clone());
+            cfg.world.hub = Some(hub);
+        }
         let mut h = Logger {
             on_spawn: o.on_spawn.clone(),
             quiet: o.quiet,
@@ -350,6 +370,7 @@ async fn run_bots(host: String, port: u16, o: Opts) {
 
     let stats = {
         let (spawned, alive) = (spawned.clone(), alive.clone());
+        let world = o.world;
         tokio::task::spawn_local(async move {
             let mut iv = tokio::time::interval(o.stats);
             iv.tick().await;
@@ -369,6 +390,23 @@ async fn run_bots(host: String, port: u16, o: Opts) {
                     baseline as f64 / 1024.0,
                     per
                 );
+                if world {
+                    let mut w = mc_client::world::WorldStats::default();
+                    for h in &hubs {
+                        w += h.stats();
+                    }
+                    println!(
+                        "[stats] world: {} store(s), {} chunks ({} bot views), {} section slots as {} unique sections | \
+                         stored {:.1} MiB (unshared would be {:.1} MiB)",
+                        w.worlds,
+                        w.chunks,
+                        w.chunk_views,
+                        w.section_refs,
+                        w.unique_sections,
+                        w.stored_bytes as f64 / 1048576.0,
+                        w.unshared_bytes as f64 / 1048576.0
+                    );
+                }
             }
         })
     };

@@ -10,6 +10,9 @@
 #
 # Uses the server jar fetched by tools/fetch_reports.sh (or downloads it),
 # a flat world and online-mode=false. Server files live in run/<version>/.
+# OPS="a b" makes those offline players operators; LEVEL_TYPE (default
+# minecraft:flat, e.g. minecraft:normal) and VIEW_DISTANCE (default 4) tune
+# the world. Delete run/<version>/world to regenerate it.
 # JAVA21/JAVA25 select the runtime (1.21.x need >= 21, 26.x need >= 25).
 set -euo pipefail
 V=${1:?usage: test_server.sh <version> [port]}
@@ -37,14 +40,26 @@ if [ -n "$AUTH_BASE" ]; then
 fi
 
 echo "eula=true" > eula.txt
+# OPS="name1 name2": make these offline players operators (level 4).
+python3 - "${OPS:-}" > ops.json <<'PY'
+import hashlib, json, sys
+def offline_uuid(name):
+    h = bytearray(hashlib.md5(("OfflinePlayer:" + name).encode()).digest())
+    h[6] = h[6] & 0x0F | 0x30
+    h[8] = h[8] & 0x3F | 0x80
+    s = h.hex()
+    return f"{s[:8]}-{s[8:12]}-{s[12:16]}-{s[16:20]}-{s[20:]}"
+print(json.dumps([{"uuid": offline_uuid(n), "name": n, "level": 4, "bypassesPlayerLimit": False}
+                  for n in sys.argv[1].split()], indent=2))
+PY
 cat > server.properties <<EOF
 online-mode=$ONLINE
 server-port=$PORT
-level-type=minecraft\:flat
+level-type=${LEVEL_TYPE:-minecraft\:flat}
 generate-structures=false
 spawn-protection=0
 difficulty=peaceful
-view-distance=4
+view-distance=${VIEW_DISTANCE:-4}
 simulation-distance=4
 max-players=500
 enforce-secure-profile=$SECURE

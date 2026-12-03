@@ -238,9 +238,18 @@ name = "mc-client"
 version = "0.1.0"
 dependencies = [
  "mc-auth",
+ "mc-data",
  "mc-protocol",
+ "mc-world",
  "serde_json",
  "tokio",
+]
+
+[[package]]
+name = "mc-data"
+version = "0.1.0"
+dependencies = [
+ "mc-protocol",
 ]
 
 [[package]]
@@ -251,6 +260,14 @@ dependencies = [
  "flate2",
  "md-5",
  "sha1",
+]
+
+[[package]]
+name = "mc-world"
+version = "0.1.0"
+dependencies = [
+ "mc-data",
+ "mc-protocol",
 ]
 
 [[package]]

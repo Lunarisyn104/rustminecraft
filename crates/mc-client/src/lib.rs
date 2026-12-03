@@ -27,10 +27,12 @@ mod handler;
 mod registry;
 
 pub use bot::{Bot, PlayerState};
-pub use config::{BotConfig, ResourcePackPolicy};
+pub use config::{BotConfig, ResourcePackPolicy, WorldConfig};
 pub use conn::{run, status, Command, ServerStatus};
 pub use error::ClientError;
 pub use event::{Event, RawPacket};
 pub use handler::Handler;
+pub use mc_data as data;
 pub use mc_protocol as protocol;
+pub use mc_world as world;
 pub use registry::{DimensionType, Registries, Registry};

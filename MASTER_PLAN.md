@@ -123,23 +123,44 @@ Each feature ends with: unit tests, a run of `tools/test_all_versions.sh`
   from the build container). That needs a manual run with a real account:
   `mcbot login main`, then `mcbot run <online server> --account main`.
 
-### F3 — World: shared chunk store (the big RAM feature)
-- `mc-data`: per-version block-state table (state id → block + properties),
-  collision shapes, biome ids, generated from the data generator
-  (`--server --reports`) into compact static tables.
-- Chunk parsing (`level_chunk_with_light`): keep paletted containers **packed
-  as sent** (bits-per-entry storage), decode on access. Light data off by
-  default (opt-in).
-- Block updates (`block_update`, `section_blocks_update`, `block_destruction`),
-  `forget_level_chunk`, block entities (lazy NBT).
-- **Shared cache:** `WorldStore` per (server address, dimension). Bots hold
-  `Arc` handles to sections. Sections are content-hashed so identical data
-  sent to N bots is stored once. Updates apply copy-on-write. A chunk is freed
-  when the last bot that sees it forgets it.
-- Bundled vanilla registry data so the bot claims known packs and never
-  stores registry NBT.
-- Target: 100 bots in the same area store the area once. Per-bot overhead is
-  only its view-set bitmap.
+### F3 — World: shared chunk store (the big RAM feature) ✅ (done)
+- `mc-data`: per-version block-state registry (state id ↔ block +
+  properties), per-state collision and outline shapes, air/replaceable/
+  needs-tool flags, fluids (water/lava, amount, source), per-block hardness,
+  explosion resistance, friction, speed/jump factors and block-entity type.
+  Generated from Mojang's server jar: the data generator's block report plus
+  `tools/extract/BlockExtract.java`, which asks the server's own classes via
+  reflection (1.21.x jars resolved with Mojang's published mappings). Block
+  definitions identical across versions are stored once; lookups are binary
+  searches over `static` tables (no runtime tables, nothing per bot).
+- `mc-world`: paletted containers kept **packed as sent** (vanilla
+  `Strategy` rules: single / indirect / global palette, decoded on access,
+  palette growth on writes). Light is opt-in and interned per 2 KiB layer.
+- Packets: `level_chunk_with_light`, `forget_level_chunk`, `block_update`,
+  `section_blocks_update`, `block_entity_data` (lazy NBT), `chunks_biomes`,
+  `light_update`, `set_chunk_cache_center/radius`, `block_destruction`
+  (event). Block entities are created client-side when such a block appears,
+  like the vanilla client level.
+- **Shared store:** `WorldHub` → `World` per (server, dimension, hashed
+  seed, height). Bots hold a `WorldView` (their set of loaded chunks); a chunk
+  is freed when the last bot forgets it. Sections are interned by content, so
+  terrain sent to N bots, and identical sections within one world (air,
+  flat-world layers), are stored once. Updates are copy-on-write (one copy per
+  `section_blocks_update` batch).
+- Synced registries (entry names) are interned too: identical sets are shared
+  by every bot on the server.
+- Layout facts found against real servers: 26.1 added a per-section fluid
+  count after the block count; 1.21.5 dropped the long-array length prefix and
+  sends the chunk buffer padded with zeros (sized as if the prefix were still
+  there); heightmaps are NBT up to 1.21.4, a typed long-array map since.
+- **Tested:** `tools/test_world.sh` on all 11 protocols: a bot builds a test
+  site (300 distinct states in one section → global palette, filled and
+  edited sections → `section_blocks_update`, water/waterlogged fluid counts,
+  `/fillbiome`, a sign), checks every live update, then a second bot with a
+  private store decodes the same area from fresh chunk data and the two
+  worlds are compared block by block, biome by biome, plus non-air/fluid
+  counts and block entities; then a Nether round trip (other height).
+- **Measured:** see section 4.
 
 ### F4 — Entities & players
 - Entity tracking (add/remove/move/sync/teleport/velocity), minimal typed

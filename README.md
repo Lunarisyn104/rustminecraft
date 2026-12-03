@@ -5,11 +5,12 @@ anything a vanilla player can, controlled by code and plugins, speaking the
 protocol 1:1 with the vanilla client, across **1.21 → 26.3**, at under 10 MB
 of RAM per bot. See [MASTER_PLAN.md](MASTER_PLAN.md) for the full roadmap.
 
-**Status:** F1 (protocol core + connection lifecycle) and F2 (Microsoft
-authentication + encryption) are done. Both are tested against real vanilla
-servers for all 11 protocol versions (767–777), offline and online mode.
-300 bots in one process use ~31 MiB RSS (~96 KiB per bot).
-Full numbers: [STATS.md](STATS.md).
+**Status:** F1 (protocol core + connection lifecycle), F2 (Microsoft
+authentication + encryption) and F3 (shared world store + block data) are
+done. All are tested against real vanilla servers for all 11 protocol
+versions (767–777). Bots on the same server share one copy of the world:
+100 bots at view distance 8 on a generated world use ~22 MiB RSS in total,
+where private copies would need ~740 MiB. Full numbers: [STATS.md](STATS.md).
 
 ## Quick start
 
@@ -23,7 +24,8 @@ cargo build --release
 `mcbot run` flags: `--name`, `--count`, `--account a[,b,...]`,
 `--version 1.21.4` (default: auto-detect), `--view-distance 2`,
 `--join-delay-ms 250`, `--on-spawn "<command>"`, `--stay-secs N`, `--quiet`,
-`--stats-secs 10`.
+`--stats-secs 10`, `--no-world` (drop chunks), `--private-worlds` (one store
+per bot, for comparison), `--light` (also keep light).
 
 ### Online-mode servers (Microsoft accounts)
 
@@ -44,6 +46,7 @@ login uses the Minecraft launcher's `login.live.com` client id;
 
 ```rust
 use mc_client::{Bot, BotConfig, Event, Handler};
+use mc_client::protocol::BlockPos;
 // Online accounts: BotConfig::online(host, port, Arc::new(session)) with a
 // session from mc_auth::AccountStore::session("main").
 
@@ -61,6 +64,12 @@ impl Handler for Greeter {
         if bot.ticks() % 40 == 0 {
             let yaw = bot.player().yaw + 45.0;
             let _ = bot.look(yaw, 0.0);
+            // The world: shared with every other bot in this dimension.
+            let p = bot.position();
+            let below = BlockPos::new(p[0].floor() as i32, p[1].floor() as i32 - 1, p[2].floor() as i32);
+            if let Some(b) = bot.block(below) {
+                println!("standing on {b} (hardness {}, solid {})", b.hardness(), b.is_full_cube());
+            }
         }
     }
 }
@@ -74,15 +83,28 @@ async fn demo() {
 `Bot::send_play` can send any serverbound packet. Together they cover
 anything without a typed API yet.
 
+World access: `bot.block(pos)` / `bot.block_state(pos)` / `bot.biome(pos)`,
+or `bot.world().unwrap().read()` for many lookups under one lock (block
+entities with lazy NBT, light when `cfg.world.light` is on, chunk lists,
+memory stats). Events: `ChunkLoaded`, `ChunkUnloaded`, `BlockChanged`,
+`BlockEntityChanged`, `BlockBreakProgress`. `bot.blocks()` is the static
+block-state registry of the connected version (`mc_data`): names,
+properties, collision/outline shapes, hardness, friction, fluids. Bots
+share worlds through `WorldHub::global()` unless `cfg.world.hub` names
+another hub.
+
 ## Layout
 
 | Path | What |
 |---|---|
 | `crates/mc-protocol` | sans-IO codecs, framing/compression, NBT, generated packet tables, typed packets |
+| `crates/mc-data` | static per-version block states, properties, shapes, physics numbers (generated) |
+| `crates/mc-world` | shared, deduplicated chunk store: packed paletted sections, copy-on-write updates |
 | `crates/mc-auth` | Microsoft/Xbox/Minecraft auth, account cache, session join, profile keys; `examples/auth_stub.rs` fakes all of them for tests |
 | `crates/mc-client` | connection state machine, `Bot` API, `Handler` hooks, server ping |
 | `crates/mcbot` | bare-bones CLI |
 | `data/versions/*/packets.json` | packet ids from Mojang's data generator |
+| `data/versions/*/blocks.json` | block states + per-state shapes/physics from the server jar |
 | `tools/` | data fetch/codegen scripts and the real-server test harness |
 
 ## Development
@@ -90,9 +112,11 @@ anything without a typed API yet.
 ```sh
 cargo test --workspace
 python3 tools/gen_packets.py               # after changing data/versions
-tools/fetch_reports.sh 26.3                # regenerate data for a version (needs Java)
+python3 tools/gen_blocks.py                # -> crates/mc-data/src/generated.rs
+tools/fetch_reports.sh 26.3                # regenerate data for a version (needs a JDK)
 tools/test_server.sh 26.3 25565            # run a vanilla offline test server
 tools/test_all_versions.sh                 # join every supported version with a bot
+tools/test_world.sh                        # world store check on every version (see STATS.md)
 ```
 
 Online mode without touching Mojang (everything local):

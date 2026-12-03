@@ -4,6 +4,11 @@ use std::fmt;
 pub enum ClientError {
     Io(std::io::Error),
     Protocol(mc_protocol::Error),
+    /// A received packet could not be decoded.
+    BadPacket {
+        packet: &'static str,
+        error: mc_protocol::Error,
+    },
     UnsupportedPacket(mc_protocol::UnsupportedPacket),
     /// Server sent a disconnect; plain-text reason.
     Kicked(String),
@@ -34,6 +39,7 @@ impl fmt::Display for ClientError {
         match self {
             ClientError::Io(e) => write!(f, "io: {e}"),
             ClientError::Protocol(e) => write!(f, "protocol: {e}"),
+            ClientError::BadPacket { packet, error } => write!(f, "bad {packet} packet: {error}"),
             ClientError::UnsupportedPacket(e) => write!(f, "{e}"),
             ClientError::Kicked(r) => write!(f, "kicked: {r}"),
             ClientError::Transfer { host, port } => {

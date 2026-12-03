@@ -1,6 +1,7 @@
 use mc_auth::Session;
 use mc_protocol::packets::ClientInformation;
 use mc_protocol::ProtocolVersion;
+use mc_world::WorldHub;
 use std::sync::Arc;
 use std::time::Duration;
 
@@ -11,6 +12,39 @@ pub enum ResourcePackPolicy {
     Pretend,
     /// Decline (servers that require the pack will kick).
     Decline,
+}
+
+/// World (chunk) storage settings.
+#[derive(Clone)]
+pub struct WorldConfig {
+    /// Keep chunks at all. Off: chunk packets are acknowledged and dropped.
+    pub enabled: bool,
+    /// Also keep sky/block light (2 KiB per lit section, shared when equal).
+    pub light: bool,
+    /// Where worlds are shared. `None`: the process-wide
+    /// [`WorldHub::global`], so every bot on the same server and dimension
+    /// shares one store.
+    pub hub: Option<Arc<WorldHub>>,
+}
+
+impl Default for WorldConfig {
+    fn default() -> Self {
+        Self {
+            enabled: true,
+            light: false,
+            hub: None,
+        }
+    }
+}
+
+impl std::fmt::Debug for WorldConfig {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("WorldConfig")
+            .field("enabled", &self.enabled)
+            .field("light", &self.light)
+            .field("private_hub", &self.hub.is_some())
+            .finish()
+    }
 }
 
 #[derive(Debug, Clone)]
@@ -36,6 +70,7 @@ pub struct BotConfig {
     /// Disconnect if the server is silent for this long (vanilla: 30s).
     pub read_timeout: Duration,
     pub connect_timeout: Duration,
+    pub world: WorldConfig,
 }
 
 impl BotConfig {
@@ -53,6 +88,7 @@ impl BotConfig {
             chunks_per_tick: 10.0,
             read_timeout: Duration::from_secs(30),
             connect_timeout: Duration::from_secs(10),
+            world: WorldConfig::default(),
         }
     }
 

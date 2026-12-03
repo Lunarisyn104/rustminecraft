@@ -169,17 +169,18 @@ fn handle_packet<H: Handler + ?Sized>(bot: &mut Bot, h: &mut H, body: &[u8]) -> 
         State::Configuration => ConfigCb::from_id(v, id).map(PacketKind::name),
         State::Play => PlayCb::from_id(v, id).map(PacketKind::name),
         _ => None,
-    };
+    }
+    .unwrap_or("unknown");
     h.on_packet(
         bot,
         &RawPacket {
             state: bot.state,
             id,
-            name: name.unwrap_or("unknown"),
+            name,
             payload: r.rest(),
         },
     );
-    match bot.state {
+    let res = match bot.state {
         State::Login => match LoginCb::from_id(v, id) {
             Some(k) => login(bot, h, k, &mut r),
             None => Err(mc_protocol::Error::Invalid("unknown login packet").into()),
@@ -193,7 +194,14 @@ fn handle_packet<H: Handler + ?Sized>(bot: &mut Bot, h: &mut H, body: &[u8]) -> 
             None => Ok(()),
         },
         _ => Ok(()),
-    }
+    };
+    res.map_err(|e| match e {
+        ClientError::Protocol(error) => ClientError::BadPacket {
+            packet: name,
+            error,
+        },
+        e => e,
+    })
 }
 
 fn login<H: Handler + ?Sized>(bot: &mut Bot, h: &mut H, k: LoginCb, r: &mut Reader) -> Res<()> {
@@ -355,6 +363,7 @@ fn config<H: Handler + ?Sized>(bot: &mut Bot, h: &mut H, k: ConfigCb, r: &mut Re
             })?;
         }
         ConfigCb::FinishConfiguration => {
+            bot.registries.share();
             bot.out.send(v, ConfigSb::FinishConfiguration, |_| {})?;
             bot.state = State::Play;
             h.on_event(bot, &Event::Configured);
@@ -432,6 +441,7 @@ fn play<H: Handler + ?Sized>(bot: &mut Bot, h: &mut H, k: PlayCb, r: &mut Reader
             let j = p::JoinGame::decode(r, v)?;
             bot.player.entity_id = j.entity_id;
             apply_spawn(bot, &j.spawn);
+            open_world(bot, &j.spawn, j.view_distance);
             send_chat_session(bot)?;
             h.on_event(
                 bot,
@@ -445,6 +455,8 @@ fn play<H: Handler + ?Sized>(bot: &mut Bot, h: &mut H, k: PlayCb, r: &mut Reader
         PlayCb::Respawn => {
             let rs = p::Respawn::decode(r, v)?;
             apply_spawn(bot, &rs.spawn);
+            let radius = bot.world.as_ref().map_or(0, |w| w.radius());
+            open_world(bot, &rs.spawn, radius);
             bot.dead = false;
             h.on_event(
                 bot,
@@ -475,6 +487,7 @@ fn play<H: Handler + ?Sized>(bot: &mut Bot, h: &mut H, k: PlayCb, r: &mut Reader
             bot.out.send(v, PlaySb::ConfigurationAcknowledged, |_| {})?;
             bot.state = State::Configuration;
             bot.spawned = false;
+            bot.world = None;
             h.on_event(bot, &Event::Reconfiguring);
         }
         PlayCb::SetHealth => {
@@ -528,9 +541,119 @@ fn play<H: Handler + ?Sized>(bot: &mut Bot, h: &mut H, k: PlayCb, r: &mut Reader
             let port = r.var_i32()? as u16;
             return Err(ClientError::Transfer { host, port });
         }
+        PlayCb::BlockDestruction => {
+            let entity_id = r.var_i32()?;
+            let pos = r.position()?;
+            let stage = r.u8()?;
+            h.on_event(
+                bot,
+                &Event::BlockBreakProgress {
+                    entity_id,
+                    pos,
+                    stage,
+                },
+            );
+        }
+        k => world_packet(bot, h, k, r)?,
+    }
+    Ok(())
+}
+
+/// Chunk and block packets: kept in the shared world store.
+fn world_packet<H: Handler + ?Sized>(
+    bot: &mut Bot,
+    h: &mut H,
+    k: PlayCb,
+    r: &mut Reader,
+) -> Res<()> {
+    let Some(world) = bot.world.as_mut() else {
+        return Ok(());
+    };
+    match k {
+        PlayCb::LevelChunkWithLight => {
+            let (x, z) = world.load_chunk(r)?;
+            h.on_event(bot, &Event::ChunkLoaded { x, z });
+        }
+        PlayCb::ForgetLevelChunk => {
+            let (x, z) = mc_world::wire::read_chunk_pos(r)?;
+            if world.forget_chunk(x, z) {
+                h.on_event(bot, &Event::ChunkUnloaded { x, z });
+            }
+        }
+        PlayCb::BlockUpdate => {
+            let pos = r.position()?;
+            let state = r.var_i32()? as u32;
+            if let Some(c) = world.block_update(pos, state) {
+                h.on_event(
+                    bot,
+                    &Event::BlockChanged {
+                        pos: c.pos,
+                        old: c.old,
+                        new: c.new,
+                    },
+                );
+            }
+        }
+        PlayCb::SectionBlocksUpdate => {
+            let mut changes = Vec::new();
+            world.section_update(r, |c| changes.push(c))?;
+            for c in changes {
+                h.on_event(
+                    bot,
+                    &Event::BlockChanged {
+                        pos: c.pos,
+                        old: c.old,
+                        new: c.new,
+                    },
+                );
+            }
+        }
+        PlayCb::BlockEntityData => {
+            if let Some(pos) = world.block_entity_update(r)? {
+                h.on_event(bot, &Event::BlockEntityChanged { pos });
+            }
+        }
+        PlayCb::ChunksBiomes => world.biomes_update(r)?,
+        PlayCb::LightUpdate => world.light_update(r)?,
+        PlayCb::SetChunkCacheCenter => {
+            let x = r.var_i32()?;
+            let z = r.var_i32()?;
+            world.set_center(x, z);
+        }
+        PlayCb::SetChunkCacheRadius => world.set_radius(r.var_i32()?),
         _ => {}
     }
     Ok(())
+}
+
+/// Join the shared world of the dimension we just entered (vanilla creates a
+/// fresh client level on join and respawn; the server resends every chunk).
+fn open_world(bot: &mut Bot, s: &p::SpawnInfo, view_distance: i32) {
+    bot.world = None; // release the old dimension first
+    let wc = &bot.cfg.world;
+    if !wc.enabled {
+        return;
+    }
+    let dim = bot.player.dimension_type;
+    let biomes = bot
+        .registries
+        .get("minecraft:worldgen/biome")
+        .map_or(64, |r| r.entries.len() as u32);
+    let key = mc_world::WorldKey {
+        server: format!("{}:{}", bot.cfg.host, bot.cfg.port),
+        dimension: s.dimension.clone(),
+        hashed_seed: s.hashed_seed,
+        min_y: dim.min_y,
+        height: dim.height.max(0) as u32,
+        codec: mc_world::Codec::new(bot.version, biomes),
+    };
+    let hub = wc
+        .hub
+        .clone()
+        .unwrap_or_else(|| mc_world::WorldHub::global().clone());
+    let mut view = mc_world::WorldView::open(&hub, key, wc.light);
+    view.set_radius(view_distance);
+    bot.world = Some(view);
 }
 
 fn apply_spawn(bot: &mut Bot, s: &p::SpawnInfo) {

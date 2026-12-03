@@ -5,8 +5,10 @@ use crate::registry::{DimensionType, Registries};
 use mc_protocol::frame::FrameEncoder;
 use mc_protocol::packets::{self, GameMode};
 use mc_protocol::{
-    write_body, ConfigSb, PacketKind, PlaySb, ProtocolVersion, State, UnsupportedPacket, Writer,
+    write_body, BlockPos, ConfigSb, PacketKind, PlaySb, ProtocolVersion, State, UnsupportedPacket,
+    Writer,
 };
+use mc_world::WorldView;
 
 /// Outgoing packet path: one reusable body buffer + the wire buffer that the
 /// connection flushes after every event-loop iteration.
@@ -102,6 +104,8 @@ pub struct Bot {
     pub(crate) pending_encryption: Option<EncryptionRequest>,
     /// Chat session announced with `chat_session_update` (F9 signs with it).
     pub(crate) chat_session: Option<u128>,
+    /// This bot's handle on the shared world of its current dimension.
+    pub(crate) world: Option<WorldView>,
 }
 
 /// Owned copy of the server's encryption request.
@@ -133,6 +137,7 @@ impl Bot {
             pending_compression: None,
             pending_encryption: None,
             chat_session: None,
+            world: None,
         }
     }
 
@@ -178,6 +183,35 @@ impl Bot {
     /// Client ticks since joining (20 per second).
     pub fn ticks(&self) -> u64 {
         self.tick_count
+    }
+
+    // ------------------------------------------------------------ world
+
+    /// The block-state registry of the connected version.
+    pub fn blocks(&self) -> mc_data::Blocks {
+        mc_data::Blocks::of(self.version)
+    }
+
+    /// The bot's view of the (shared) world of its current dimension.
+    /// `None` before joining or when world storage is disabled.
+    pub fn world(&self) -> Option<&WorldView> {
+        self.world.as_ref()
+    }
+
+    /// Block state id at a position, if that chunk is loaded.
+    pub fn block_state(&self, pos: BlockPos) -> Option<u32> {
+        self.world.as_ref()?.block_state(pos)
+    }
+
+    /// Block state (name, properties, shapes, ...) at a position.
+    pub fn block(&self, pos: BlockPos) -> Option<mc_data::BlockState> {
+        self.blocks().state(self.block_state(pos)?)
+    }
+
+    /// Biome name at a position, if that chunk is loaded.
+    pub fn biome(&self, pos: BlockPos) -> Option<&str> {
+        let id = self.world.as_ref()?.biome(pos)?;
+        self.registries.name("minecraft:worldgen/biome", id as i32)
     }
 
     // ------------------------------------------------------------ actions

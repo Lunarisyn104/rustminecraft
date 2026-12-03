@@ -1,0 +1,9 @@
+[package]
+name = "mc-data"
+description = "Static per-version Minecraft data (block states, properties, shapes, physics) generated from Mojang's server"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+mc-protocol.workspace = true

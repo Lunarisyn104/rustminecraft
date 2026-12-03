@@ -1,10 +1,18 @@
 //! Synced registries (from `registry_data`). We keep only entry names, plus the
 //! dimension-type numbers needed to interpret chunks. NBT bodies are skipped.
+//!
+//! Every bot on a server receives the same registries, so after the
+//! configuration phase they are interned: identical sets are stored once per
+//! process and shared by `Arc`.
 
 use mc_protocol::nbt::Tag;
 use mc_protocol::packets::RegistryData;
+use std::collections::hash_map::DefaultHasher;
+use std::collections::HashMap;
+use std::hash::{Hash, Hasher};
+use std::sync::{Arc, Mutex, OnceLock, Weak};
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub struct DimensionType {
     pub min_y: i32,
     pub height: i32,
@@ -27,20 +35,54 @@ impl DimensionType {
     }
 }
 
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct Registry {
     pub id: Box<str>,
     pub entries: Vec<Box<str>>,
 }
 
-#[derive(Debug, Default, Clone)]
-pub struct Registries {
+#[derive(Debug, Default, Clone, PartialEq, Eq, Hash)]
+struct Inner {
     regs: Vec<Registry>,
     dimension_types: Vec<DimensionType>,
 }
 
+/// The registries a server synced (entry names in network-id order).
+/// Cheap to clone: the data is shared.
+#[derive(Debug, Default, Clone)]
+pub struct Registries {
+    inner: Arc<Inner>,
+}
+
 impl Registries {
+    /// Replace our copy with an identical one another bot already holds, if
+    /// any (called when the configuration phase ends).
+    pub(crate) fn share(&mut self) {
+        static POOL: OnceLock<Mutex<HashMap<u64, Weak<Inner>>>> = OnceLock::new();
+        let mut h = DefaultHasher::new();
+        self.inner.hash(&mut h);
+        let key = h.finish();
+        let mut pool = POOL
+            .get_or_init(Default::default)
+            .lock()
+            .unwrap_or_else(|e| e.into_inner());
+        if let Some(other) = pool.get(&key).and_then(Weak::upgrade) {
+            if *other == *self.inner {
+                self.inner = other;
+                return;
+            }
+        }
+        pool.retain(|_, w| w.strong_count() > 0);
+        pool.insert(key, Arc::downgrade(&self.inner));
+    }
+
+    /// Whether another bot shares this exact set (for tests and stats).
+    pub fn is_shared(&self) -> bool {
+        Arc::strong_count(&self.inner) > 1
+    }
+
     pub(crate) fn ingest(&mut self, data: RegistryData) -> mc_protocol::Result<()> {
+        let this = Arc::make_mut(&mut self.inner);
         let id: Box<str> = data.registry.into();
         let mut entries = Vec::with_capacity(data.count);
         if &*id == "minecraft:dimension_type" {
@@ -56,24 +98,24 @@ impl Registries {
                 dims.push(dim);
                 entries.push(name.into());
             })?;
-            self.dimension_types = dims;
+            this.dimension_types = dims;
         } else {
             data.for_each_id(|name| entries.push(name.into()))?;
         }
         entries.shrink_to_fit();
-        match self.regs.iter_mut().find(|r| r.id == id) {
+        match this.regs.iter_mut().find(|r| r.id == id) {
             Some(r) => r.entries = entries,
-            None => self.regs.push(Registry { id, entries }),
+            None => this.regs.push(Registry { id, entries }),
         }
         Ok(())
     }
 
     pub fn get(&self, registry: &str) -> Option<&Registry> {
-        self.regs.iter().find(|r| &*r.id == registry)
+        self.inner.regs.iter().find(|r| &*r.id == registry)
     }
 
     pub fn all(&self) -> &[Registry] {
-        &self.regs
+        &self.inner.regs
     }
 
     /// Entry name for a network id in a registry.
@@ -85,6 +127,9 @@ impl Registries {
     }
 
     pub fn dimension_type(&self, id: i32) -> Option<DimensionType> {
-        self.dimension_types.get(usize::try_from(id).ok()?).copied()
+        self.inner
+            .dimension_types
+            .get(usize::try_from(id).ok()?)
+            .copied()
     }
 }

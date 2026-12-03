@@ -2,3 +2,4 @@
 *.jar
 /run
 *.bundle
+tools/__pycache__/
