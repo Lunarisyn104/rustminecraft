@@ -11,6 +11,8 @@
 //! * Entity types (size, category, Java class chain), the synced-data
 //!   fields of every entity class, entity data serializer ids, poses,
 //!   equipment slots and item names ([`EntityTypes`]).
+//! * Items (default max stack size and durability) and menu types
+//!   ([`Items`]).
 //! * Attribute and mob effect registries and the vanilla block tags the
 //!   movement code reads ([`PhysicsData`]).
 //!
@@ -35,9 +37,13 @@ mod generated;
 mod generated_entities;
 #[rustfmt::skip]
 mod generated_physics;
+#[rustfmt::skip]
+mod generated_items;
+mod items;
 mod physics;
 
 pub use entities::{Category, EntityClass, EntityType, EntityTypes};
+pub use items::{EquipSlot, Items};
 pub use physics::PhysicsData;
 
 use mc_protocol::ProtocolVersion;

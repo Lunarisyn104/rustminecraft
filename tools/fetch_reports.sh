@@ -7,14 +7,19 @@
 #     reflection; 1.21.x jars are resolved with Mojang's published mappings)
 #   * tools/extract/EntityExtract.java: entity types, sizes, synced-data
 #     fields and serializer ids
+#   * tools/extract/ItemExtract.java (+ Golden.java): per-item data and the
+#     network layout of every data component / particle / slot display;
+#     needs a fully remapped jar on 1.21.x (tools/extract/Remap.java, which
+#     uses the JDK's internal copy of ASM)
 #
-#   tools/fetch_reports.sh 26.3      # -> data/versions/26.3/{packets,blocks,entities}.json
+#   tools/fetch_reports.sh 26.3      # -> data/versions/26.3/{packets,blocks,entities,items}.json
 #   WORK=/tmp/mc tools/fetch_reports.sh 26.3
 #
 # Needs: curl, python3, a JDK new enough for that version (21 for 1.21.x,
 # 25 for 26.x; override with JAVA=/path/to/java, JAVAC=/path/to/javac).
 # After running it for a new version, add the version to tools/gen_packets.py,
-# tools/gen_blocks.py and tools/gen_entities.py and re-run them.
+# tools/gen_blocks.py and tools/gen_entities.py and re-run them (and
+# tools/gen_items.py).
 set -euo pipefail
 V=${1:?usage: fetch_reports.sh <minecraft version>}
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
@@ -49,7 +54,22 @@ rm -f out/entities.json
 "$JAVA" -cp "$CP$WORK/extract-classes" rustmc.EntityExtract out/entities.json "${mappings[@]}" 2>&1 | grep -a 'entity types ' || true
 [ -s out/entities.json ] || { echo "entity extractor failed" >&2; exit 1; }
 
+# Item/component extractor: wants a jar whose names all resolve, so the
+# obfuscated 1.21.x jars are remapped first.
+ASM=(--add-exports java.base/jdk.internal.org.objectweb.asm=ALL-UNNAMED --add-exports java.base/jdk.internal.org.objectweb.asm.commons=ALL-UNNAMED)
+JAR=versions/$V/server-$V.jar
+if [ -n "$murl" ]; then
+  "$JAVAC" "${ASM[@]}" -d "$WORK/extract-classes" "$ROOT/tools/extract/Remap.java" 2>&1 | grep -v '^Note' || true
+  [ -f mapped.jar ] || "$JAVA" "${ASM[@]}" -cp "$WORK/extract-classes" Remap "$JAR" server.txt mapped.jar
+  JAR=mapped.jar
+fi
+"$JAVAC" --release 21 -d "$WORK/extract-classes" "$ROOT/tools/extract/ItemExtract.java" "$ROOT/tools/extract/Golden.java" 2>&1 | grep -v '^Note' || true
+LIBS=$(find libraries -name '*.jar' | sort | tr '\n' ':')
+rm -f out/items.json out/golden.bin
+"$JAVA" -cp "$LIBS$JAR:$WORK/extract-classes" rustmc.ItemExtract out/items.json out/golden.bin > items.log 2>&1 || { tail -20 items.log >&2; exit 1; }
+
 mkdir -p "$ROOT/data/versions/$V"
+python3 "$ROOT/tools/gen_items.py" vendor out/items.json out/golden.bin out/reports/registries.json "$ROOT/data/versions/$V"
 python3 - "$WORK/$V/out/reports/packets.json" "$ROOT/data/versions/$V/packets.json" <<'PY'
 import json, sys
 d = json.load(open(sys.argv[1]))

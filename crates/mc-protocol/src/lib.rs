@@ -10,6 +10,9 @@
 //! * [`entity`], [`entity_data`], [`players`]: entities, synced entity data,
 //!   item stacks, player list, teams and scoreboard.
 //! * [`nbt`], [`text`]: network NBT and text components.
+//! * [`item`], [`schema`]: item stacks and the per-version network layout
+//!   of every data component (and particle options, slot displays, ...),
+//!   extracted from the server jar by `tools/extract/ItemExtract.java`.
 
 pub mod codec;
 pub mod crypt;
@@ -18,10 +21,15 @@ pub mod entity_data;
 pub mod frame;
 #[rustfmt::skip]
 pub mod generated;
+#[rustfmt::skip]
+#[doc(hidden)]
+pub mod generated_schema;
+pub mod item;
 pub mod movement;
 pub mod nbt;
 pub mod packets;
 pub mod players;
+pub mod schema;
 pub mod text;
 
 pub use codec::{BlockPos, Error, Reader, Result, Writer};

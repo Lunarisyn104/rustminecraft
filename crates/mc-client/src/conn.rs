@@ -716,7 +716,7 @@ fn entity_packet<H: Handler + ?Sized>(
             }
         }
         PlayCb::SetEquipment => {
-            let (id, slots) = mc_protocol::entity_data::decode_set_equipment(r)?;
+            let (id, slots) = mc_protocol::entity_data::decode_set_equipment(r, v)?;
             if let Some(w) = bot.entities.as_mut() {
                 w.equipment(id, slots);
             }

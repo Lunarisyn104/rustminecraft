@@ -94,17 +94,7 @@ fn data_equipment_and_passengers() {
         ],
     );
     let sword = t.item_id("minecraft:diamond_sword").unwrap();
-    a.equipment(
-        1,
-        vec![(
-            0,
-            ItemStack {
-                item: sword,
-                count: 1,
-                ..Default::default()
-            },
-        )],
-    );
+    a.equipment(1, vec![(0, ItemStack::new(sword, 1))]);
     a.passengers(2, &[1]);
     let r = a.read();
     let z = r.get(1).unwrap();
