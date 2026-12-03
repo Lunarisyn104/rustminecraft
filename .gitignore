@@ -3,3 +3,4 @@
 /run
 *.bundle
 tools/__pycache__/
+/logs
