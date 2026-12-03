@@ -1,0 +1,10 @@
+[package]
+name = "mcbot"
+description = "Bare-bones CLI for running headless Minecraft bots"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+mc-client.workspace = true
+tokio = { workspace = true, features = ["rt", "macros", "time", "sync"] }

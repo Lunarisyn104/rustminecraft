@@ -1,0 +1,628 @@
+//! Connection lifecycle: handshake -> login -> configuration <-> play.
+//!
+//! One bot = one tokio task running [`run`]. Everything (socket reads,
+//! ticks, external commands, handler callbacks) happens on that task, so
+//! there are no locks and no per-packet allocations on the hot path.
+
+use crate::bot::Bot;
+use crate::config::{BotConfig, ResourcePackPolicy};
+use crate::error::ClientError;
+use crate::event::{Event, RawPacket};
+use crate::handler::Handler;
+use mc_protocol::frame::{FrameDecoder, FrameEncoder};
+use mc_protocol::packets::{self as p, ResourcePackStatus as Rps};
+use mc_protocol::{
+    nbt, text, write_body, ConfigCb, ConfigSb, HandshakeSb, LoginCb, LoginSb, PacketKind, PlayCb,
+    PlaySb, ProtocolVersion, Reader, State, StatusCb, StatusSb,
+};
+use std::time::{Duration, Instant};
+use tokio::io::{AsyncReadExt, AsyncWriteExt};
+use tokio::net::TcpStream;
+use tokio::sync::mpsc;
+use tokio::time::{interval, timeout, MissedTickBehavior};
+
+const TICK: Duration = Duration::from_millis(50);
+
+/// Commands that can be sent to a running bot from other tasks.
+#[derive(Debug)]
+pub enum Command {
+    Disconnect,
+    /// Run a command (without leading slash).
+    Command(String),
+    /// Raw play packet: kind + payload bytes (after the id).
+    RawPlay(PlaySb, Vec<u8>),
+}
+
+type Res<T> = Result<T, ClientError>;
+
+/// Connect and run the bot until it disconnects. Returns `Ok(())` when the
+/// bot quit on request, otherwise the reason the connection ended.
+pub async fn run<H: Handler + ?Sized>(
+    cfg: BotConfig,
+    handler: &mut H,
+    mut commands: Option<mpsc::Receiver<Command>>,
+) -> Res<()> {
+    let version = match cfg.version {
+        Some(v) => v,
+        None => {
+            let s = status(&cfg.host, cfg.port, cfg.connect_timeout).await?;
+            ProtocolVersion::from_protocol(s.protocol).ok_or(ClientError::UnsupportedVersion {
+                protocol: s.protocol,
+                name: s.version_name,
+            })?
+        }
+    };
+
+    let mut stream = connect(&cfg).await?;
+    let read_timeout = cfg.read_timeout;
+    let mut bot = Bot::new(cfg, version);
+    let mut dec = FrameDecoder::new();
+
+    // Handshake + Login Start.
+    let (host, port, name) = (bot.cfg.host.clone(), bot.cfg.port, bot.cfg.username.clone());
+    bot.out.send(version, HandshakeSb::Intention, |w| {
+        p::Intention {
+            protocol: version.protocol(),
+            host: &host,
+            port,
+            intent: p::INTENT_LOGIN,
+        }
+        .encode(w)
+    })?;
+    bot.state = State::Login;
+    let uuid = mc_protocol::codec::offline_uuid(&name);
+    bot.out.send(version, LoginSb::Hello, |w| {
+        p::LoginHello { name: &name, uuid }.encode(w)
+    })?;
+    flush(&mut stream, &mut bot).await?;
+
+    let mut tick = interval(TICK);
+    tick.set_missed_tick_behavior(MissedTickBehavior::Skip);
+    let mut last_rx = Instant::now();
+
+    loop {
+        tokio::select! {
+            r = stream.read_buf(dec.read_buffer()) => {
+                if r? == 0 {
+                    return Err(ClientError::Closed);
+                }
+                last_rx = Instant::now();
+                while let Some(body) = dec.next_packet()? {
+                    handle_packet(&mut bot, handler, body)?;
+                    if let Some(t) = bot.pending_compression.take() {
+                        dec.set_compression(t);
+                    }
+                }
+            }
+            _ = tick.tick() => {
+                if last_rx.elapsed() > read_timeout {
+                    return Err(ClientError::Timeout);
+                }
+                if bot.state == State::Play {
+                    handle_teleports(&mut bot, handler)?;
+                    if bot.spawned {
+                        client_tick(&mut bot, handler)?;
+                    }
+                }
+            }
+            Some(cmd) = recv(&mut commands) => match cmd {
+                Command::Disconnect => bot.quit = true,
+                Command::Command(c) => bot.command(&c)?,
+                Command::RawPlay(kind, payload) => bot.send_play(kind, |w| { w.bytes(&payload); })?,
+            },
+        }
+        flush(&mut stream, &mut bot).await?;
+        if bot.quit {
+            let _ = stream.shutdown().await;
+            return Ok(());
+        }
+    }
+}
+
+async fn recv(rx: &mut Option<mpsc::Receiver<Command>>) -> Option<Command> {
+    match rx {
+        Some(rx) => rx.recv().await,
+        None => std::future::pending().await,
+    }
+}
+
+async fn connect(cfg: &BotConfig) -> Res<TcpStream> {
+    let s = timeout(
+        cfg.connect_timeout,
+        TcpStream::connect((cfg.host.as_str(), cfg.port)),
+    )
+    .await
+    .map_err(|_| ClientError::Timeout)??;
+    s.set_nodelay(true)?;
+    Ok(s)
+}
+
+async fn flush(stream: &mut TcpStream, bot: &mut Bot) -> Res<()> {
+    if !bot.out.wire.is_empty() {
+        stream.write_all(&bot.out.wire).await?;
+        bot.out.wire.clear();
+        if bot.out.wire.capacity() > 16 * 1024 {
+            bot.out.wire = Vec::with_capacity(512);
+        }
+    }
+    Ok(())
+}
+
+// ------------------------------------------------------------------ dispatch
+
+fn handle_packet<H: Handler + ?Sized>(bot: &mut Bot, h: &mut H, body: &[u8]) -> Res<()> {
+    let mut r = Reader::new(body);
+    let id = r.var_i32()?;
+    let v = bot.version;
+    let name = match bot.state {
+        State::Login => LoginCb::from_id(v, id).map(PacketKind::name),
+        State::Configuration => ConfigCb::from_id(v, id).map(PacketKind::name),
+        State::Play => PlayCb::from_id(v, id).map(PacketKind::name),
+        _ => None,
+    };
+    h.on_packet(
+        bot,
+        &RawPacket {
+            state: bot.state,
+            id,
+            name: name.unwrap_or("unknown"),
+            payload: r.rest(),
+        },
+    );
+    match bot.state {
+        State::Login => match LoginCb::from_id(v, id) {
+            Some(k) => login(bot, h, k, &mut r),
+            None => Err(mc_protocol::Error::Invalid("unknown login packet").into()),
+        },
+        State::Configuration => match ConfigCb::from_id(v, id) {
+            Some(k) => config(bot, h, k, &mut r),
+            None => Ok(()),
+        },
+        State::Play => match PlayCb::from_id(v, id) {
+            Some(k) => play(bot, h, k, &mut r),
+            None => Ok(()),
+        },
+        _ => Ok(()),
+    }
+}
+
+fn login<H: Handler + ?Sized>(bot: &mut Bot, h: &mut H, k: LoginCb, r: &mut Reader) -> Res<()> {
+    let v = bot.version;
+    match k {
+        LoginCb::LoginDisconnect => Err(ClientError::Kicked(text::json_to_plain(r.str()?))),
+        LoginCb::Hello => Err(ClientError::OnlineMode),
+        LoginCb::LoginCompression => {
+            let t = r.var_i32()?;
+            bot.out.enc.set_compression(t);
+            bot.pending_compression = Some(t);
+            Ok(())
+        }
+        LoginCb::GameProfile | LoginCb::LoginFinished => {
+            let fin = p::LoginFinished::decode(r, v)?;
+            bot.player.uuid = fin.profile.uuid;
+            bot.out.send(v, LoginSb::LoginAcknowledged, |_| {})?;
+            bot.state = State::Configuration;
+            h.on_event(
+                bot,
+                &Event::LoggedIn {
+                    version: v,
+                    uuid: fin.profile.uuid,
+                    name: &fin.profile.name,
+                },
+            );
+            begin_configuration(bot)
+        }
+        LoginCb::CustomQuery => {
+            let q = p::CustomQuery::decode(r, v)?;
+            bot.out.send(v, LoginSb::CustomQueryAnswer, |w| {
+                w.var_i32(q.transaction_id).bool(false);
+            })?;
+            Ok(())
+        }
+        LoginCb::CookieRequest => {
+            let key = r.str()?;
+            bot.out.send(v, LoginSb::CookieResponse, |w| {
+                w.str(key).bool(false);
+            })?;
+            Ok(())
+        }
+    }
+}
+
+/// What a vanilla client sends on entering configuration.
+fn begin_configuration(bot: &mut Bot) -> Res<()> {
+    let v = bot.version;
+    let info = bot.cfg.client_info.clone();
+    bot.out
+        .send(v, ConfigSb::ClientInformation, |w| info.encode(w, v))?;
+    if let Some(brand) = bot.cfg.brand.clone() {
+        bot.out.send(v, ConfigSb::CustomPayload, |w| {
+            w.str("minecraft:brand").str(&brand);
+        })?;
+    }
+    Ok(())
+}
+
+fn config<H: Handler + ?Sized>(bot: &mut Bot, h: &mut H, k: ConfigCb, r: &mut Reader) -> Res<()> {
+    let v = bot.version;
+    match k {
+        ConfigCb::KeepAlive => {
+            let id = r.i64()?;
+            bot.out.send(v, ConfigSb::KeepAlive, |w| {
+                w.i64(id);
+            })?;
+        }
+        ConfigCb::Ping => {
+            let id = r.i32()?;
+            bot.out.send(v, ConfigSb::Pong, |w| {
+                w.i32(id);
+            })?;
+        }
+        ConfigCb::Disconnect => return Err(kicked_nbt(r)),
+        ConfigCb::RegistryData => bot.registries.ingest(p::RegistryData::decode(r, v)?)?,
+        ConfigCb::SelectKnownPacks => {
+            // Like vanilla: claim the vanilla packs we "have", so the server
+            // omits registry bodies we would only throw away.
+            let packs = p::decode_known_packs(r)?;
+            let known: Vec<_> = packs
+                .into_iter()
+                .filter(|p| p.namespace == "minecraft")
+                .collect();
+            bot.out.send(v, ConfigSb::SelectKnownPacks, |w| {
+                p::encode_known_packs(w, &known)
+            })?;
+        }
+        ConfigCb::FinishConfiguration => {
+            bot.out.send(v, ConfigSb::FinishConfiguration, |_| {})?;
+            bot.state = State::Play;
+            h.on_event(bot, &Event::Configured);
+        }
+        ConfigCb::ResourcePackPush => {
+            let pack = p::ResourcePackPush::decode(r, v)?;
+            resource_pack(bot, pack.uuid)?;
+        }
+        ConfigCb::CookieRequest => {
+            let key = r.str()?;
+            bot.out.send(v, ConfigSb::CookieResponse, |w| {
+                w.str(key).bool(false);
+            })?;
+        }
+        ConfigCb::CodeOfConduct => {
+            bot.out.send(v, ConfigSb::AcceptCodeOfConduct, |_| {})?;
+        }
+        ConfigCb::Transfer => {
+            let host = r.string()?;
+            let port = r.var_i32()? as u16;
+            return Err(ClientError::Transfer { host, port });
+        }
+        // Not needed by a headless bot (or exposed via the raw packet hook):
+        // custom_payload, reset_chat, resource_pack_pop, store_cookie,
+        // update_enabled_features, update_tags, custom_report_details,
+        // server_links, show_dialog, clear_dialog, post_effects.
+        _ => {}
+    }
+    Ok(())
+}
+
+fn resource_pack(bot: &mut Bot, uuid: u128) -> Res<()> {
+    let v = bot.version;
+    let statuses: &[Rps] = match bot.cfg.resource_packs {
+        ResourcePackPolicy::Pretend => &[Rps::Accepted, Rps::Downloaded, Rps::SuccessfullyLoaded],
+        ResourcePackPolicy::Decline => &[Rps::Declined],
+    };
+    for &s in statuses {
+        match bot.state {
+            State::Configuration => bot.out.send(v, ConfigSb::ResourcePack, |w| {
+                w.uuid(uuid).var_i32(s as i32);
+            })?,
+            _ => bot.out.send(v, PlaySb::ResourcePack, |w| {
+                w.uuid(uuid).var_i32(s as i32);
+            })?,
+        }
+    }
+    Ok(())
+}
+
+fn kicked_nbt(r: &mut Reader) -> ClientError {
+    match nbt::read(r) {
+        Ok(Some(t)) => ClientError::Kicked(text::nbt_to_plain(&t)),
+        _ => ClientError::Kicked(String::from("(unreadable reason)")),
+    }
+}
+
+fn play<H: Handler + ?Sized>(bot: &mut Bot, h: &mut H, k: PlayCb, r: &mut Reader) -> Res<()> {
+    let v = bot.version;
+    match k {
+        PlayCb::KeepAlive => {
+            let id = r.i64()?;
+            bot.out.send(v, PlaySb::KeepAlive, |w| {
+                w.i64(id);
+            })?;
+        }
+        PlayCb::Ping => {
+            let id = r.i32()?;
+            bot.out.send(v, PlaySb::Pong, |w| {
+                w.i32(id);
+            })?;
+        }
+        PlayCb::Disconnect => return Err(kicked_nbt(r)),
+        PlayCb::Login => {
+            let j = p::JoinGame::decode(r, v)?;
+            bot.player.entity_id = j.entity_id;
+            apply_spawn(bot, &j.spawn);
+            h.on_event(
+                bot,
+                &Event::Joined {
+                    entity_id: j.entity_id,
+                    dimension: &j.spawn.dimension,
+                    game_mode: j.spawn.game_mode,
+                },
+            );
+        }
+        PlayCb::Respawn => {
+            let rs = p::Respawn::decode(r, v)?;
+            apply_spawn(bot, &rs.spawn);
+            bot.dead = false;
+            h.on_event(
+                bot,
+                &Event::Respawned {
+                    dimension: &rs.spawn.dimension,
+                },
+            );
+        }
+        PlayCb::PlayerPosition => {
+            let pp = p::PlayerPosition::decode(r, v)?;
+            let pl = &mut bot.player;
+            pp.apply(&mut pl.pos, &mut pl.yaw, &mut pl.pitch);
+            // Answered on the next client tick, like vanilla (which handles
+            // packets on its main loop). Answering instantly races the 26.3
+            // server: its accept path checks movement against a baseline only
+            // set on the connection's first server tick ("moved too quickly").
+            bot.pending_teleports.push(pp.teleport_id);
+        }
+        PlayCb::ChunkBatchStart => bot.seen_chunk_batch = true,
+        PlayCb::ChunkBatchFinished => {
+            bot.seen_chunk_batch = true;
+            let rate = bot.cfg.chunks_per_tick;
+            bot.out.send(v, PlaySb::ChunkBatchReceived, |w| {
+                w.f32(rate);
+            })?;
+        }
+        PlayCb::StartConfiguration => {
+            bot.out.send(v, PlaySb::ConfigurationAcknowledged, |_| {})?;
+            bot.state = State::Configuration;
+            bot.spawned = false;
+            h.on_event(bot, &Event::Reconfiguring);
+        }
+        PlayCb::SetHealth => {
+            let hp = p::SetHealth::decode(r, v)?;
+            bot.player.health = hp.health;
+            bot.player.food = hp.food;
+            bot.player.saturation = hp.saturation;
+            h.on_event(
+                bot,
+                &Event::Health {
+                    health: hp.health,
+                    food: hp.food,
+                    saturation: hp.saturation,
+                },
+            );
+            if hp.health <= 0.0 && !bot.dead {
+                bot.dead = true;
+                h.on_event(bot, &Event::Died);
+                if bot.cfg.auto_respawn {
+                    bot.respawn()?;
+                }
+            }
+        }
+        PlayCb::SystemChat => {
+            let c = p::SystemChat::decode(r, v)?;
+            let text = c
+                .content
+                .as_ref()
+                .map(text::nbt_to_plain)
+                .unwrap_or_default();
+            h.on_event(
+                bot,
+                &Event::SystemChat {
+                    text: &text,
+                    overlay: c.overlay,
+                },
+            );
+        }
+        PlayCb::ResourcePackPush => {
+            let pack = p::ResourcePackPush::decode(r, v)?;
+            resource_pack(bot, pack.uuid)?;
+        }
+        PlayCb::CookieRequest => {
+            let key = r.str()?;
+            bot.out.send(v, PlaySb::CookieResponse, |w| {
+                w.str(key).bool(false);
+            })?;
+        }
+        PlayCb::Transfer => {
+            let host = r.string()?;
+            let port = r.var_i32()? as u16;
+            return Err(ClientError::Transfer { host, port });
+        }
+        _ => {}
+    }
+    Ok(())
+}
+
+fn apply_spawn(bot: &mut Bot, s: &p::SpawnInfo) {
+    bot.player.dimension.clear();
+    bot.player.dimension.push_str(&s.dimension);
+    bot.player.game_mode = s.game_mode;
+    bot.player.dimension_type = bot
+        .registries
+        .dimension_type(s.dimension_type)
+        .unwrap_or_else(|| crate::registry::DimensionType::vanilla(&s.dimension));
+    bot.awaiting_spawn = true;
+    bot.spawned = false;
+    bot.ticks_since_join = 0;
+    bot.seen_chunk_batch = false;
+}
+
+/// Upper bound on how long the first teleport answer waits for a chunk batch.
+const SPAWN_SETTLE_MAX_TICKS: u32 = 20;
+
+/// Start of a client tick in play: answer pending teleports, finish spawning.
+fn handle_teleports<H: Handler + ?Sized>(bot: &mut Bot, h: &mut H) -> Res<()> {
+    let v = bot.version;
+    bot.ticks_since_join = bot.ticks_since_join.saturating_add(1);
+    // After join/respawn, wait for the first chunk batch: chunks are sent from
+    // the server's level tick, and the connection tick that sets the 26.3
+    // movement baseline runs in that same tick, so the race is then gone.
+    let settling = bot.awaiting_spawn
+        && !bot.seen_chunk_batch
+        && bot.ticks_since_join < SPAWN_SETTLE_MAX_TICKS;
+    if bot.pending_teleports.is_empty() || settling {
+        return Ok(());
+    }
+    let (pos, yaw, pitch) = (bot.player.pos, bot.player.yaw, bot.player.pitch);
+    for i in 0..bot.pending_teleports.len() {
+        let teleport_id = bot.pending_teleports[i];
+        bot.out.send(v, PlaySb::AcceptTeleportation, |w| {
+            p::AcceptTeleportation {
+                teleport_id,
+                pos,
+                yaw,
+                pitch,
+            }
+            .encode(w, v)
+        })?;
+    }
+    bot.pending_teleports.clear();
+    // Before 26.3 the client follows up with a full position packet
+    // (on_ground = false); 26.3 folded the position into the accept.
+    if v < ProtocolVersion::V26_3 {
+        bot.send_position_with(true, false)?;
+    }
+    h.on_event(bot, &Event::Teleported { pos, yaw, pitch });
+    if bot.awaiting_spawn {
+        bot.awaiting_spawn = false;
+        bot.spawned = true;
+        if PlaySb::PlayerLoaded.id(v).is_some() {
+            bot.out.send(v, PlaySb::PlayerLoaded, |_| {})?;
+        }
+        h.on_event(bot, &Event::Spawned);
+    }
+    Ok(())
+}
+
+/// One client tick (every 50 ms while spawned), mirroring the vanilla order:
+/// plugin logic, movement packets, then `client_tick_end`.
+fn client_tick<H: Handler + ?Sized>(bot: &mut Bot, h: &mut H) -> Res<()> {
+    bot.tick_count += 1;
+    h.on_tick(bot);
+    bot.ticks_since_move += 1;
+    if bot.ticks_since_move >= 20 {
+        bot.send_position(false)?; // vanilla "position reminder"
+    }
+    if PlaySb::ClientTickEnd.id(bot.version).is_some() {
+        bot.out.send(bot.version, PlaySb::ClientTickEnd, |_| {})?;
+    }
+    Ok(())
+}
+
+// --------------------------------------------------------------------- status
+
+/// Server list ping result.
+#[derive(Debug, Clone)]
+pub struct ServerStatus {
+    pub version_name: String,
+    pub protocol: i32,
+    pub players_online: i64,
+    pub players_max: i64,
+    pub description: String,
+    pub latency: Duration,
+}
+
+/// Query a server's status (server list ping).
+pub async fn status(host: &str, port: u16, connect_timeout: Duration) -> Res<ServerStatus> {
+    let v = ProtocolVersion::LATEST;
+    let mut stream = timeout(connect_timeout, TcpStream::connect((host, port)))
+        .await
+        .map_err(|_| ClientError::Timeout)??;
+    let enc = FrameEncoder::new();
+    let (mut body, mut wire) = (Vec::new(), Vec::new());
+    write_body(&mut body, v, HandshakeSb::Intention, |w| {
+        p::Intention {
+            protocol: v.protocol(),
+            host,
+            port,
+            intent: p::INTENT_STATUS,
+        }
+        .encode(w)
+    })?;
+    enc.encode(&body, &mut wire)?;
+    write_body(&mut body, v, StatusSb::StatusRequest, |_| {})?;
+    enc.encode(&body, &mut wire)?;
+    stream.write_all(&wire).await?;
+
+    let mut dec = FrameDecoder::new();
+    let json = read_one(&mut stream, &mut dec, connect_timeout, |id, r| {
+        if StatusCb::from_id(v, id) == Some(StatusCb::StatusResponse) {
+            Ok(Some(r.string()?))
+        } else {
+            Ok(None)
+        }
+    })
+    .await?;
+
+    let started = Instant::now();
+    wire.clear();
+    write_body(&mut body, v, StatusSb::PingRequest, |w| {
+        w.i64(42);
+    })?;
+    enc.encode(&body, &mut wire)?;
+    stream.write_all(&wire).await?;
+    let latency = read_one(&mut stream, &mut dec, connect_timeout, |id, _| {
+        Ok((StatusCb::from_id(v, id) == Some(StatusCb::PongResponse)).then(|| started.elapsed()))
+    })
+    .await
+    .unwrap_or_default();
+
+    let j: serde_json::Value =
+        serde_json::from_str(&json).map_err(|e| ClientError::Status(e.to_string()))?;
+    let description = match &j["description"] {
+        serde_json::Value::String(s) => s.clone(),
+        d => text::json_to_plain(&d.to_string()),
+    };
+    Ok(ServerStatus {
+        version_name: j["version"]["name"].as_str().unwrap_or("?").to_owned(),
+        protocol: j["version"]["protocol"]
+            .as_i64()
+            .ok_or_else(|| ClientError::Status("no protocol".into()))? as i32,
+        players_online: j["players"]["online"].as_i64().unwrap_or(0),
+        players_max: j["players"]["max"].as_i64().unwrap_or(0),
+        description,
+        latency,
+    })
+}
+
+async fn read_one<T>(
+    stream: &mut TcpStream,
+    dec: &mut FrameDecoder,
+    limit: Duration,
+    mut f: impl FnMut(i32, &mut Reader) -> Res<Option<T>>,
+) -> Res<T> {
+    let deadline = Instant::now() + limit;
+    loop {
+        while let Some(body) = dec.next_packet()? {
+            let mut r = Reader::new(body);
+            let id = r.var_i32()?;
+            if let Some(t) = f(id, &mut r)? {
+                return Ok(t);
+            }
+        }
+        let left = deadline.saturating_duration_since(Instant::now());
+        let n = timeout(left, stream.read_buf(dec.read_buffer()))
+            .await
+            .map_err(|_| ClientError::Timeout)??;
+        if n == 0 {
+            return Err(ClientError::Closed);
+        }
+    }
+}

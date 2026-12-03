@@ -1,0 +1,10 @@
+[package]
+name = "mc-protocol"
+description = "Sans-IO Minecraft Java Edition protocol (1.21 - 26.3): codecs, framing, packet ids, packets"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+flate2.workspace = true
+md-5.workspace = true

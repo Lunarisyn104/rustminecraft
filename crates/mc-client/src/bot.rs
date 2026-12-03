@@ -1,0 +1,240 @@
+//! [`Bot`]: per-bot state plus the control API handed to handlers/plugins.
+
+use crate::config::BotConfig;
+use crate::registry::{DimensionType, Registries};
+use mc_protocol::frame::FrameEncoder;
+use mc_protocol::packets::{self, GameMode};
+use mc_protocol::{
+    write_body, ConfigSb, PacketKind, PlaySb, ProtocolVersion, State, UnsupportedPacket, Writer,
+};
+
+/// Outgoing packet path: one reusable body buffer + the wire buffer that the
+/// connection flushes after every event-loop iteration.
+pub(crate) struct Outgoing {
+    body: Vec<u8>,
+    pub(crate) wire: Vec<u8>,
+    pub(crate) enc: FrameEncoder,
+}
+
+impl Outgoing {
+    fn new() -> Self {
+        Self {
+            body: Vec::with_capacity(256),
+            wire: Vec::with_capacity(512),
+            enc: FrameEncoder::new(),
+        }
+    }
+
+    pub(crate) fn send<K: PacketKind>(
+        &mut self,
+        v: ProtocolVersion,
+        kind: K,
+        payload: impl FnOnce(&mut Writer),
+    ) -> Result<(), UnsupportedPacket> {
+        write_body(&mut self.body, v, kind, payload)?;
+        // Encoding only fails for > 2 MiB packets, which the bot never builds.
+        self.enc
+            .encode(&self.body, &mut self.wire)
+            .expect("serverbound packet too large");
+        if self.body.capacity() > 16 * 1024 {
+            self.body = Vec::with_capacity(256);
+        }
+        Ok(())
+    }
+}
+
+/// The bot's view of itself. Kept deliberately small: world, entities and
+/// inventory live in their own (shared) stores in later features.
+#[derive(Debug, Clone)]
+pub struct PlayerState {
+    pub uuid: u128,
+    pub entity_id: i32,
+    pub dimension: String,
+    pub dimension_type: DimensionType,
+    pub game_mode: GameMode,
+    pub pos: [f64; 3],
+    pub yaw: f32,
+    pub pitch: f32,
+    pub on_ground: bool,
+    pub health: f32,
+    pub food: i32,
+    pub saturation: f32,
+}
+
+impl Default for PlayerState {
+    fn default() -> Self {
+        Self {
+            uuid: 0,
+            entity_id: 0,
+            dimension: String::new(),
+            dimension_type: DimensionType::vanilla("minecraft:overworld"),
+            game_mode: GameMode::Survival,
+            pos: [0.0; 3],
+            yaw: 0.0,
+            pitch: 0.0,
+            on_ground: true,
+            health: 20.0,
+            food: 20,
+            saturation: 5.0,
+        }
+    }
+}
+
+pub struct Bot {
+    pub(crate) cfg: BotConfig,
+    pub(crate) version: ProtocolVersion,
+    pub(crate) state: State,
+    pub(crate) out: Outgoing,
+    pub(crate) player: PlayerState,
+    pub(crate) registries: Registries,
+    /// Waiting for the first position after join/respawn.
+    pub(crate) awaiting_spawn: bool,
+    pub(crate) spawned: bool,
+    pub(crate) dead: bool,
+    pub(crate) ticks_since_move: u32,
+    pub(crate) ticks_since_join: u32,
+    pub(crate) seen_chunk_batch: bool,
+    pub(crate) pending_teleports: Vec<i32>,
+    pub(crate) tick_count: u64,
+    pub(crate) quit: bool,
+    pub(crate) pending_compression: Option<i32>,
+}
+
+impl Bot {
+    pub(crate) fn new(cfg: BotConfig, version: ProtocolVersion) -> Self {
+        Self {
+            cfg,
+            version,
+            state: State::Handshake,
+            out: Outgoing::new(),
+            player: PlayerState::default(),
+            registries: Registries::default(),
+            awaiting_spawn: false,
+            spawned: false,
+            dead: false,
+            ticks_since_move: 0,
+            ticks_since_join: 0,
+            seen_chunk_batch: false,
+            pending_teleports: Vec::new(),
+            tick_count: 0,
+            quit: false,
+            pending_compression: None,
+        }
+    }
+
+    // ------------------------------------------------------------ queries
+
+    pub fn version(&self) -> ProtocolVersion {
+        self.version
+    }
+    pub fn username(&self) -> &str {
+        &self.cfg.username
+    }
+    pub fn config(&self) -> &BotConfig {
+        &self.cfg
+    }
+    pub fn state(&self) -> State {
+        self.state
+    }
+    pub fn player(&self) -> &PlayerState {
+        &self.player
+    }
+    pub fn position(&self) -> [f64; 3] {
+        self.player.pos
+    }
+    pub fn registries(&self) -> &Registries {
+        &self.registries
+    }
+    /// In the world, position known, ticking.
+    pub fn is_spawned(&self) -> bool {
+        self.spawned
+    }
+    pub fn is_dead(&self) -> bool {
+        self.dead
+    }
+    /// Client ticks since joining (20 per second).
+    pub fn ticks(&self) -> u64 {
+        self.tick_count
+    }
+
+    // ------------------------------------------------------------ actions
+
+    /// Send any play packet; `payload` writes the fields after the id.
+    /// This is the escape hatch plugins use for packets without a typed API.
+    pub fn send_play(
+        &mut self,
+        kind: PlaySb,
+        payload: impl FnOnce(&mut Writer),
+    ) -> Result<(), UnsupportedPacket> {
+        self.out.send(self.version, kind, payload)
+    }
+
+    /// Send any configuration-phase packet.
+    pub fn send_config(
+        &mut self,
+        kind: ConfigSb,
+        payload: impl FnOnce(&mut Writer),
+    ) -> Result<(), UnsupportedPacket> {
+        self.out.send(self.version, kind, payload)
+    }
+
+    /// Run a command without the leading slash (unsigned, works on
+    /// offline-mode servers and for commands without signed arguments).
+    pub fn command(&mut self, command: &str) -> Result<(), UnsupportedPacket> {
+        let cmd = command.strip_prefix('/').unwrap_or(command);
+        self.send_play(PlaySb::ChatCommand, |w| {
+            w.str(cmd);
+        })
+    }
+
+    /// Ask to respawn (after death).
+    pub fn respawn(&mut self) -> Result<(), UnsupportedPacket> {
+        self.send_play(PlaySb::ClientCommand, |w| {
+            w.var_i32(packets::CLIENT_COMMAND_PERFORM_RESPAWN);
+        })
+    }
+
+    /// Turn the head. Sends a rotation packet immediately.
+    pub fn look(&mut self, yaw: f32, pitch: f32) -> Result<(), UnsupportedPacket> {
+        self.player.yaw = yaw;
+        self.player.pitch = pitch.clamp(-90.0, 90.0);
+        let (v, p) = (self.version, self.player.clone());
+        self.out.send(v, PlaySb::MovePlayerRot, |w| {
+            w.f32(p.yaw).f32(p.pitch);
+            packets::encode_move_flags(w, v, p.on_ground, false);
+        })
+    }
+
+    /// Close the connection after flushing queued packets.
+    pub fn disconnect(&mut self) {
+        self.quit = true;
+    }
+
+    // ------------------------------------------------------------ internals
+
+    pub(crate) fn send_position(&mut self, with_rot: bool) -> Result<(), UnsupportedPacket> {
+        self.send_position_with(with_rot, self.player.on_ground)
+    }
+
+    pub(crate) fn send_position_with(
+        &mut self,
+        with_rot: bool,
+        on_ground: bool,
+    ) -> Result<(), UnsupportedPacket> {
+        let (v, p) = (self.version, &self.player);
+        let (pos, yaw, pitch) = (p.pos, p.yaw, p.pitch);
+        self.ticks_since_move = 0;
+        let kind = if with_rot {
+            PlaySb::MovePlayerPosRot
+        } else {
+            PlaySb::MovePlayerPos
+        };
+        self.out.send(v, kind, |w| {
+            w.f64(pos[0]).f64(pos[1]).f64(pos[2]);
+            if with_rot {
+                w.f32(yaw).f32(pitch);
+            }
+            packets::encode_move_flags(w, v, on_ground, false);
+        })
+    }
+}

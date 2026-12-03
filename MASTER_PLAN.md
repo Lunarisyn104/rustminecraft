@@ -1,0 +1,238 @@
+# rustminecraft — Master Plan
+
+A headless Minecraft: Java Edition client in Rust that can do everything a
+vanilla player can, driven entirely by code and plugins, speaking the protocol
+1:1 with the vanilla client, for **1.21 → 26.3** (protocol 767 → 777), with a
+**per-bot RAM budget well under 10 MB** and world data shared between bots.
+
+---
+
+## 1. Principles
+
+1. **Vanilla is the spec.** Packet ids come from Mojang's own data generator;
+   packet layouts are checked against decompiled Mojang source (26.x jars ship
+   unobfuscated; 1.21.x via Mojang mappings). Behaviour (what is sent when, in
+   which order, at which cadence) copies the vanilla client, not other bot
+   frameworks. Every feature is tested against real vanilla servers.
+2. **One code path, version gates at the edges.** Packets are dispatched by
+   *name* (`minecraft:keep_alive`), never by raw id. Layout differences are
+   `if v >= V1_21_3 { … }` inside the packet codec, nowhere else.
+3. **Memory is a feature.** No per-packet allocation on the hot path, packed
+   storage, shared immutable data, buffers that shrink after spikes. Measure
+   every feature against the budget (section 4).
+4. **Sans-IO core.** `mc-protocol` has no async or IO. The client is a single
+   tokio task per bot, so there are no locks. Any number of bots can run on one
+   OS thread.
+5. **Plugins are first-class.** Every capability is an API on `Bot` that a
+   plugin can call. The built-in behaviour is itself written against the same hooks.
+
+## 2. Architecture
+
+```
+crates/
+  mc-protocol   sans-IO: codec, framing, compression, (encryption), NBT, text,
+                generated per-version packet tables, typed packet layouts
+  mc-data       (F3) generated per-version registries: block states, shapes,
+                items, entities, … compact tables in .rodata, shared by all bots
+  mc-world      (F3) shared world store: packed chunk sections, refcounted,
+                deduplicated across bots on the same server/dimension
+  mc-client     connection lifecycle, Bot state + control API, Handler hooks
+  mc-physics    (F5) vanilla player physics port
+  mc-path       (F6) pathfinding
+  mc-auth       (F2) Microsoft → Xbox → Minecraft auth, token cache
+  mc-plugins    (F10) plugin host: event bus, tick scheduler, async tasks
+  mc-swarm      (F11) multi-bot orchestration, shared stores, reconnects
+  mcbot         CLI (deliberately bare-bones for now)
+tools/
+  fetch_reports.sh      Mojang server jar -> data generator reports
+  gen_packets.py        reports -> crates/mc-protocol/src/generated.rs
+  test_server.sh        boot a vanilla offline test server for any version
+  test_all_versions.sh  integration test across all supported versions
+data/versions/<v>/      vendored generator output (packet ids today, more later)
+```
+
+### Version support strategy
+
+| Release(s)      | Protocol | Notes |
+|-----------------|----------|-------|
+| 1.21, 1.21.1    | 767 | `game_profile`, byte relative flags, no sea level |
+| 1.21.2, 1.21.3  | 768 | `login_finished`, int relative flags + velocity, particle status, `client_tick_end` |
+| 1.21.4          | 769 | `player_loaded`, pick-item split |
+| 1.21.5          | 770 | hashed item stacks in container clicks |
+| 1.21.6          | 771 | dialogs, waypoints |
+| 1.21.7, 1.21.8  | 772 | |
+| 1.21.9, 1.21.10 | 773 | code of conduct, debug subscriptions |
+| 1.21.11         | 774 | mount screen |
+| 26.1 – 26.1.2   | 775 | game rules sync, `attack` packet |
+| 26.2            | 776 | login session id, `online_mode` in join, spectator action |
+| 26.3            | 777 | teleport accept carries position, `punch`/swing split, post effects |
+
+Adding a version: `tools/fetch_reports.sh <ver>`, add a line in
+`tools/gen_packets.py`, re-generate, then diff decompiled `network/protocol`
+trees against the previous version (the 26.x jars decompile cleanly with
+Vineflower) and gate the changed layouts. Every protocol change listed above
+was found this way.
+
+## 3. Feature roadmap
+
+Each feature ends with: unit tests, a run of `tools/test_all_versions.sh`
+(real servers, all 11 protocols), and a memory measurement.
+
+### F1 — Protocol core & connection lifecycle ✅ (done)
+- VarInt/strings/positions/UUIDs, zero-copy reader, network NBT (read + skip),
+  text component flattening.
+- Framing + zlib compression with reused, self-shrinking buffers.
+- Generated packet id tables for all 11 protocols (from Mojang reports).
+- Full state machine: handshake → login → configuration ⇄ play, including
+  reconfiguration (`start_configuration`).
+- Login: compression, plugin queries, cookies, offline UUID.
+- Configuration: client information + brand, known packs (vanilla behaviour,
+  so the server skips registry bodies), registry names + dimension types,
+  keep-alive/ping, resource packs (pretend or decline), code of conduct,
+  transfer detection.
+- Play: join/respawn parsing, teleports with the vanilla 26.3 vs pre-26.3
+  difference, `player_loaded`, chunk-batch acks, keep-alive/ping, health,
+  death + auto-respawn, system chat, position reminder every 20 ticks,
+  `client_tick_end` every tick.
+- Server list ping + automatic version detection.
+- `Handler` hooks (`on_event`, `on_packet`, `on_tick`) and the `Bot` control API.
+- **Measured:** 300 bots in one process = 30.6 MiB RSS (~96 KiB/bot).
+
+### F2 — Authentication & encryption
+- Microsoft device-code OAuth → Xbox Live → XSTS → Minecraft services token →
+  profile; refresh-token cache on disk.
+- Encryption request/response (RSA), AES-128-CFB8 stream cipher in the framer,
+  session-server `join`.
+- Profile key pairs for signed chat (`chat_session_update`).
+- Test: online-mode server via a local session-server stub + real account (manual).
+
+### F3 — World: shared chunk store (the big RAM feature)
+- `mc-data`: per-version block-state table (state id → block + properties),
+  collision shapes, biome ids, generated from the data generator
+  (`--server --reports`) into compact static tables.
+- Chunk parsing (`level_chunk_with_light`): keep paletted containers **packed
+  as sent** (bits-per-entry storage), decode on access. Light data off by
+  default (opt-in).
+- Block updates (`block_update`, `section_blocks_update`, `block_destruction`),
+  `forget_level_chunk`, block entities (lazy NBT).
+- **Shared cache:** `WorldStore` per (server address, dimension). Bots hold
+  `Arc` handles to sections. Sections are content-hashed so identical data
+  sent to N bots is stored once. Updates apply copy-on-write. A chunk is freed
+  when the last bot that sees it forgets it.
+- Bundled vanilla registry data so the bot claims known packs and never
+  stores registry NBT.
+- Target: 100 bots in the same area store the area once. Per-bot overhead is
+  only its view-set bitmap.
+
+### F4 — Entities & players
+- Entity tracking (add/remove/move/sync/teleport/velocity), minimal typed
+  metadata (health, pose, flags, item for item entities), equipment.
+- Player list (`player_info_update/remove`), teams/scoreboard basics.
+- Shared per-world entity store keyed by entity id.
+
+### F5 — Physics & movement (1:1 with vanilla)
+- Port `LocalPlayer`/`LivingEntity` movement: gravity, drag, collisions
+  against block shapes, step-up, jumping, sprinting, sneaking, swimming,
+  ladders/vines, slow blocks, effects (speed, jump boost, slow falling).
+- `player_input` packet (1.21.2+), sprint/sneak commands, exact vanilla
+  movement-packet cadence (pos / rot / pos_rot / status_only).
+- Elytra and vehicles later.
+
+### F6 — Pathfinding & navigation
+- A* over the shared world with vanilla-feasible moves: walk, jump, fall,
+  parkour gaps, ladders, swimming, door opening, and optionally breaking or
+  placing blocks.
+- Goals: block, near, XZ, follow entity, composite. Incremental re-path on
+  block updates.
+- `bot.goto(goal).await` style API (async tasks driven by ticks).
+
+### F7 — Inventory, containers, items
+- Item stacks with data components (version-specific codecs, generated),
+  hashed stacks for 1.21.5+ container clicks.
+- Container open/close/click with vanilla click semantics (pickup, quick-move,
+  swap, throw, drag), state-id tracking, creative inventory actions.
+- Equipment, hotbar selection, drop, crafting tables, recipe book
+  (`place_recipe`), furnaces, anvils, enchanting, trading, brewing.
+
+### F8 — Interaction
+- Digging with exact break-time calculation (tool tier, enchantments, effects,
+  on-ground/underwater), block-change sequence acks.
+- Placing / using items on blocks (`use_item_on` with face/cursor/sequence),
+  using items (eat, drink, bow charge), attacking (`attack`/`interact`,
+  26.3 `punch`/swing), cooldowns, shields.
+- Signs, books, beds, buckets, fishing, riding.
+
+### F9 — Chat & commands
+- `player_chat` / `disguised_chat` decoding, chat types from registries.
+- Signed chat (with F2 keys), message acknowledgements and last-seen tracking.
+- Command tree (`commands` packet) for argument signing and suggestions.
+
+### F10 — Plugin system
+- Static Rust plugins (traits, the current `Handler` grown up): an event bus
+  with typed events, priorities and cancellation.
+- Tick-driven async tasks: `bot.goto(..).await`, `bot.dig(pos).await`,
+  `bot.wait_ticks(n).await`, without a thread per bot.
+- Dynamic plugins: WASM (tiny runtime with fuel limits) or Lua (mlua).
+  Pick by RAM cost per instance. A shared engine with a per-bot instance is
+  the goal.
+- Plugin config, commands (chat/CLI), persistence.
+
+### F11 — Swarm / orchestration
+- Bot manager: join throttling, reconnect with backoff, proxy support
+  (SOCKS5), per-bot identity/config, TOML config files.
+- Shared stores (world, entities, registries) across all bots on a server.
+- Swarm plugins that coordinate many bots (task distribution, shared goals).
+- Metrics: RSS, packets/s, latency, per-bot memory accounting.
+
+### F12 — Interface
+- Now: `mcbot` CLI (ping, run N bots, run a command on spawn, stats).
+- Next: interactive REPL, then an HTTP/WebSocket control API and a small web
+  dashboard.
+
+### F13 — 1:1 verification harness
+- **Golden packets:** a small Java harness that loads the real server jar,
+  encodes sample packets with Mojang's own `StreamCodec`s for every version,
+  and checks that `mc-protocol` decodes them to the same values and
+  re-encodes the same bytes. This proves layouts are byte-exact for every
+  packet we model.
+- Fuzzing decoders (cargo-fuzz) against hostile input.
+- Behaviour diffing: record the packet stream of the real client vs the bot for
+  the same scripted actions.
+
+## 4. Memory budget
+
+Target: < 10 MB per bot is the hard ceiling. The aim is < 1 MB per bot
+excluding shared world data.
+
+| Component | Strategy | Budget |
+|---|---|---|
+| Tokio task + socket + buffers | 1 task, reused read/write buffers, shrink after spikes | ~20–60 KiB |
+| Decompression | one inflate state per bot (~40 KiB); deflate state built on demand | ~40 KiB |
+| Registries | names only, shared across bots on the same server (F3) | ~10 KiB → shared |
+| World | packed sections, shared + deduplicated across bots (F3) | per-bot: bitmap |
+| Entities | shared store, minimal metadata | per-bot: id set |
+| Static data (blocks, items, shapes) | generated `static` tables in `.rodata` | shared by the process |
+| Plugins | trait objects / shared WASM engine | plugin-defined |
+
+Measured so far (F1, 26.3 server, flat world, view distance 2):
+1 bot ≈ 2.7 MiB process RSS. 300 bots ≈ 30.6 MiB process RSS (~96 KiB per bot).
+
+Further knobs: small view distance by default, `--profile small` build,
+optional mimalloc/jemalloc with tuned arenas, and optional light/biome storage.
+
+## 5. Testing strategy
+
+- Unit tests in every crate (codecs, framing, NBT, version-gated layouts).
+- `tools/test_all_versions.sh`: boots real vanilla servers (all 11 protocols),
+  joins a bot, requires spawn + command feedback + a clean disconnect, and
+  reports server-side warnings (`moved too quickly`, kicks).
+- Load test: `mcbot run … --count 300 --quiet` with RSS stats.
+- F13 golden-packet harness for byte-exact layouts.
+
+## 6. Data sources
+
+- Mojang version manifest / server + client jars (`piston-meta`,
+  `piston-data.mojang.com`): data generator reports (packet ids, registries,
+  blocks), decompiled protocol sources (Vineflower), mappings for 1.21.x.
+- PrismarineJS `minecraft-data` as a cross-check for 1.21.x layouts.
+- Decompiled Mojang code is used for reference only and is never committed.
