@@ -258,13 +258,54 @@ Each feature ends with: unit tests, a run of `tools/test_all_versions.sh`
   "moved wrongly / too quickly" in the server log.
 - **Measured:** see section 4.
 
-### F6 — Pathfinding & navigation
-- A* over the shared world with vanilla-feasible moves: walk, jump, fall,
-  parkour gaps, ladders, swimming, door opening, and optionally breaking or
-  placing blocks.
-- Goals: block, near, XZ, follow entity, composite. Incremental re-path on
-  block updates.
-- `bot.goto(goal).await` style API (async tasks driven by ticks).
+### F6 — Pathfinding & navigation ✅ (done)
+Lightweight and safety-first: the bot walks slowly but never risks its
+life, and a search costs about a millisecond. Ideas from Baritone
+(block-grid A*, tick costs, partial paths) cut down for big swarms.
+- `mc-path` (pure, no I/O): a per-state block table (2 bytes per state,
+  built once per version, shared by the process) with collision tops in
+  1/16 block, so slabs, carpets, soul sand and paths are exact.
+- **Moves:** walk (step-ups up to 0.5625), level diagonals (both corners
+  clear), jump up one block (3 blocks of head room), drops of at most
+  `max_fall` blocks (default 3: no fall damage), ladders/vines up and down,
+  still 1-deep water. **No** sprinting, sprint-jumping or parkour.
+- **Safety:** lava, fire, cactus (also as any of the 8 neighbours, at feet
+  and floor level), magma, campfires, cobwebs, berry bushes, wither roses,
+  powder snow, portals, flowing water, bubble columns, sculk sensors,
+  shriekers, tripwire, dripleaf, turtle eggs, slime and beds are avoided;
+  unloaded chunks are walls; any collision above the floor blocks the
+  body. The next two nodes are re-checked every tick, the rest of the path
+  every second.
+- **Cheap:** one search runs inside a tick with a node cap (8 000; then a
+  partial path towards the goal, and the next stretch is planned near its
+  end). Open set, node table and map live in one thread-local scratch area
+  shared by every bot on the thread, so idle bots hold no search memory
+  (a navigating bot: 128 bytes + 24 bytes per path node). A per-thread
+  budget (30 000 nodes per 50 ms) spreads searches of many bots over
+  ticks. Block goals inside walls fail without searching.
+- **Follower:** steers with plain keys toward each node's predicted
+  stopping point (friction-aware: ground, ice, air, water), so it does not
+  overshoot drops; follows straight runs without stopping; turns the head
+  at most 45° per tick; jumps only when the next node is higher. Re-plans
+  on teleports, world changes, getting pushed off the path or no progress
+  (60 ticks); gives up after 6 fruitless re-plans.
+- Goals: `Block`, `Near`, `Xz`, `YLevel`, `Any`; following an entity.
+- `Bot` API: `goto(goal)`, `follow(entity_id, range)`, `stop_navigation()`,
+  `navigation()`, `is_navigating()`; events `NavigationArrived` /
+  `NavigationFailed { reason }`; `BotConfig::path` for the limits.
+  `mcbot --goto x,y,z` / `--follow <player>`. `bot.goto(..).await` comes
+  with the F10 task system.
+- **Not yet:** doors/gates (needs F8 interaction), breaking/placing blocks
+  (F8), swimming in deep water, parkour, boats.
+- **Tested:** unit tests (moves, slabs, drop limits, lava moats, hazards,
+  ladders, water, goals, unloaded chunks, node caps) and end-to-end runs
+  where the navigator drives the real `mc-physics` on all 11 versions.
+  `tools/test_path.sh` runs a course on real servers for all 11 protocols:
+  wall with a gap, step + 3-block drop, lava beside the route, ladder up
+  and down a 4-high wall, an unreachable goal (clean failure) and following
+  a teleported armor stand; no damage, server position must match, no
+  "moved wrongly".
+- **Measured:** see section 4 and STATS.md.
 
 ### F7 — Inventory, containers, items
 - Item stacks with data components (version-specific codecs, generated),
@@ -332,6 +373,7 @@ excluding shared world data.
 | World | packed sections, shared + deduplicated across bots (F3 ✅) | per-bot: set of loaded chunk keys |
 | Entities | shared store, typed synced data (F4 ✅) | per-bot: tracked id set |
 | Static data (blocks, items, shapes) | generated `static` tables in `.rodata` | shared by the process |
+| Pathfinding (F6 ✅) | one search scratch per thread, node cap + per-thread budget | 0 idle; 128 B + 24 B/node navigating |
 | Plugins | trait objects / shared WASM engine | plugin-defined |
 
 Measured so far (26.3 server):

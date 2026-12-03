@@ -24,6 +24,7 @@ mod conn;
 mod error;
 mod event;
 mod handler;
+mod nav;
 mod players;
 mod registry;
 
@@ -35,6 +36,8 @@ pub use event::{Event, RawPacket};
 pub use handler::Handler;
 pub use mc_data as data;
 pub use mc_entity as entity;
+pub use mc_path as path;
+pub use mc_path::Goal;
 pub use mc_physics as physics;
 pub use mc_physics::Input;
 pub use mc_protocol as protocol;

@@ -240,6 +240,7 @@ dependencies = [
  "mc-auth",
  "mc-data",
  "mc-entity",
+ "mc-path",
  "mc-physics",
  "mc-protocol",
  "mc-world",
@@ -259,6 +260,15 @@ name = "mc-entity"
 version = "0.1.0"
 dependencies = [
  "mc-data",
+ "mc-protocol",
+]
+
+[[package]]
+name = "mc-path"
+version = "0.1.0"
+dependencies = [
+ "mc-data",
+ "mc-physics",
  "mc-protocol",
 ]
 

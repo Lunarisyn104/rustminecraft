@@ -438,6 +438,7 @@ fn play<H: Handler + ?Sized>(bot: &mut Bot, h: &mut H, k: PlayCb, r: &mut Reader
         }
         PlayCb::Disconnect => return Err(kicked_nbt(r)),
         PlayCb::Login => {
+            crate::nav::interrupt(bot, h);
             let j = p::JoinGame::decode(r, v)?;
             bot.player.entity_id = j.entity_id;
             apply_spawn(bot, &j.spawn);
@@ -457,6 +458,7 @@ fn play<H: Handler + ?Sized>(bot: &mut Bot, h: &mut H, k: PlayCb, r: &mut Reader
             );
         }
         PlayCb::Respawn => {
+            crate::nav::interrupt(bot, h);
             let rs = p::Respawn::decode(r, v)?;
             apply_spawn(bot, &rs.spawn);
             let radius = bot.world.as_ref().map_or(0, |w| w.radius());
@@ -498,6 +500,7 @@ fn play<H: Handler + ?Sized>(bot: &mut Bot, h: &mut H, k: PlayCb, r: &mut Reader
         }
         PlayCb::StartConfiguration => {
             bot.out.send(v, PlaySb::ConfigurationAcknowledged, |_| {})?;
+            crate::nav::interrupt(bot, h);
             bot.state = State::Configuration;
             bot.spawned = false;
             bot.world = None;
@@ -1063,6 +1066,9 @@ fn handle_teleports<H: Handler + ?Sized>(bot: &mut Bot, h: &mut H) -> Res<()> {
     if v < ProtocolVersion::V26_3 {
         bot.send_position_with(true, false)?;
     }
+    if let Some(n) = bot.nav.as_mut() {
+        n.nav.replan();
+    }
     h.on_event(bot, &Event::Teleported { pos, yaw, pitch });
     if bot.awaiting_spawn {
         bot.awaiting_spawn = false;
@@ -1315,6 +1321,9 @@ fn tick_local_player(bot: &mut Bot) -> Res<()> {
 fn client_tick<H: Handler + ?Sized>(bot: &mut Bot, h: &mut H) -> Res<()> {
     bot.tick_count += 1;
     h.on_tick(bot);
+    if bot.nav.is_some() {
+        crate::nav::tick(bot, h);
+    }
     if bot.physics_active() {
         tick_local_player(bot)?;
     } else {

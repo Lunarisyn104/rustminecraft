@@ -7,8 +7,9 @@ of RAM per bot. See [MASTER_PLAN.md](MASTER_PLAN.md) for the full roadmap.
 
 **Status:** F1 (protocol core + connection lifecycle), F2 (Microsoft
 authentication + encryption), F3 (shared world store + block data), F4
-(shared entity store, tab list, scoreboard) and F5 (vanilla player physics
-and movement packets) are done. All are tested against real vanilla servers for all 11 protocol
+(shared entity store, tab list, scoreboard), F5 (vanilla player physics
+and movement packets) and F6 (lightweight, safety-first pathfinding) are
+done. All are tested against real vanilla servers for all 11 protocol
 versions (767–777). Bots on the same server share one copy of the world:
 100 bots at view distance 8 on a generated world use ~22 MiB RSS in total,
 where private copies would need ~740 MiB; the ~170 entities they see are
@@ -30,7 +31,8 @@ cargo build --release
 `--private-worlds` (one world and entity store per bot, for comparison),
 `--light` (also keep light), `--no-physics` (stand still, F1-style position
 reminders only), `--wander` (walk around: new direction every 2 s, jump
-when blocked).
+when blocked), `--goto x,y,z` (walk there with the pathfinder),
+`--follow <player>` (stay within 2 blocks of a player).
 
 ### Online-mode servers (Microsoft accounts)
 

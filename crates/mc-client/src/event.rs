@@ -159,6 +159,13 @@ pub enum Event<'a> {
     PlayerRemoved {
         uuid: u128,
     },
+    /// Navigation ([`crate::Bot::goto`]) reached its goal.
+    NavigationArrived,
+    /// Navigation ended without reaching its goal (or was cancelled by a
+    /// death or dimension change).
+    NavigationFailed {
+        reason: mc_path::Failure,
+    },
     /// A team was created, changed, removed or its members changed.
     TeamChanged {
         name: &'a str,

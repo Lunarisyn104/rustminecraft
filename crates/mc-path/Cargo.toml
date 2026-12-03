@@ -1,0 +1,11 @@
+[package]
+name = "mc-path"
+description = "Lightweight, safety-first pathfinding and path following for Minecraft bots (1.21 – 26.3)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+mc-protocol.workspace = true
+mc-data.workspace = true
+mc-physics.workspace = true

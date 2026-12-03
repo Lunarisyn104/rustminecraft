@@ -5,7 +5,7 @@
 //!              [--view-distance 2] [--join-delay-ms 250] [--on-spawn "say hi"]
 //!              [--stay-secs N] [--quiet] [--stats-secs 10]
 //!              [--no-world] [--no-entities] [--private-worlds] [--light]
-//!              [--no-physics] [--wander]
+//!              [--no-physics] [--wander] [--goto x,y,z] [--follow player]
 //!   mcbot login <account> [--azure-client-id ID]
 //!   mcbot accounts
 //!   mcbot logout <account>
@@ -28,7 +28,7 @@ fn usage() -> ! {
     eprintln!(
         "usage:\n  mcbot ping <host[:port]>\n  mcbot run <host[:port]> [--name Bot] [--count 1] [--account a[,b,..]] [--version 26.3]\n             \
          [--view-distance 2] [--join-delay-ms 250] [--on-spawn \"say hi\"] [--stay-secs N]\n             \
-         [--quiet] [--stats-secs 10] [--no-world] [--no-entities] [--private-worlds] [--light]\n             [--no-physics] [--wander]\n  mcbot login <account> [--azure-client-id ID]\n  mcbot accounts\n  mcbot logout <account>\n\n\
+         [--quiet] [--stats-secs 10] [--no-world] [--no-entities] [--private-worlds] [--light]\n             [--no-physics] [--wander]\n             [--goto x,y,z] [--follow player]\n  mcbot login <account> [--azure-client-id ID]\n  mcbot accounts\n  mcbot logout <account>\n\n\
          supported versions: {}",
         ProtocolVersion::ALL.iter().map(|v| v.name()).collect::<Vec<_>>().join(", ")
     );
@@ -70,6 +70,10 @@ struct Opts {
     physics: bool,
     /// Walk around: a new direction every 2 s, jump when blocked.
     wander: bool,
+    /// Walk to this block after spawning (F6 pathfinding).
+    goto: Option<[i32; 3]>,
+    /// Follow this player around.
+    follow: Option<String>,
 }
 
 /// Prints events; runs `--on-spawn` once.
@@ -79,6 +83,8 @@ struct Logger {
     spawned: Rc<Cell<usize>>,
     stay_ticks: Option<u64>,
     wander: bool,
+    goto: Option<[i32; 3]>,
+    follow: Option<String>,
 }
 
 impl Handler for Logger {
@@ -92,6 +98,9 @@ impl Handler for Logger {
                         eprintln!("[{name}] {e}");
                     }
                 }
+                if let Some(g) = self.goto.take() {
+                    bot.goto(mc_client::Goal::Block(g));
+                }
                 if !self.quiet {
                     let p = bot.position();
                     println!(
@@ -104,6 +113,14 @@ impl Handler for Logger {
                 }
             }
             Event::Teleported { .. } => {}
+            Event::NavigationArrived | Event::NavigationFailed { .. } => {
+                let p = bot.position();
+                let st = bot.navigation().map(|n| n.stats()).unwrap_or_default();
+                println!(
+                    "[{name}] {ev:?} at {:.2} {:.2} {:.2} ({} searches, {} nodes)",
+                    p[0], p[1], p[2], st.searches, st.expanded
+                );
+            }
             Event::Health { .. } if self.quiet => {}
             ev if !self.quiet => println!("[{name}] {ev:?}"),
             _ => {}
@@ -113,6 +130,18 @@ impl Handler for Logger {
     fn on_tick(&mut self, bot: &mut Bot) {
         if self.stay_ticks.is_some_and(|t| bot.ticks() >= t) {
             bot.disconnect();
+        }
+        if let (Some(who), true) = (&self.follow, bot.is_spawned()) {
+            if !bot.is_navigating() && bot.ticks().is_multiple_of(20) {
+                let id = bot
+                    .players()
+                    .by_name(who)
+                    .map(|p| p.uuid())
+                    .and_then(|u| bot.entities().and_then(|e| e.by_uuid(u).map(|e| e.id)));
+                if let Some(id) = id {
+                    bot.follow(id, 2.0);
+                }
+            }
         }
         if self.wander && bot.is_spawned() {
             let t = bot.ticks();
@@ -273,6 +302,8 @@ fn parse_opts(flags: &[String]) -> Opts {
         entities: true,
         physics: true,
         wander: false,
+        goto: None,
+        follow: None,
     };
     let mut it = flags.iter();
     while let Some(f) = it.next() {
@@ -311,6 +342,14 @@ fn parse_opts(flags: &[String]) -> Opts {
             "--no-entities" => o.entities = false,
             "--no-physics" => o.physics = false,
             "--wander" => o.wander = true,
+            "--goto" => {
+                let v: Vec<i32> = val()
+                    .split(',')
+                    .map(|c| c.trim().parse().unwrap_or_else(|_| usage()))
+                    .collect();
+                o.goto = Some(v.try_into().unwrap_or_else(|_| usage()));
+            }
+            "--follow" => o.follow = Some(val()),
             _ => usage(),
         }
     }
@@ -388,6 +427,8 @@ async fn run_bots(host: String, port: u16, o: Opts) {
             spawned: spawned.clone(),
             stay_ticks: o.stay.map(|d| d.as_millis() as u64 / 50),
             wander: o.wander,
+            goto: o.goto,
+            follow: o.follow.clone(),
         };
         let alive = alive.clone();
         alive.set(alive.get() + 1);

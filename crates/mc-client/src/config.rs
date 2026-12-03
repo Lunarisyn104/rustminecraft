@@ -104,6 +104,9 @@ pub struct BotConfig {
     /// Needs world storage. Off: the bot stands still where the server put
     /// it and only sends the position reminder.
     pub physics: bool,
+    /// Pathfinding limits for [`crate::Bot::goto`] (max drop, search
+    /// size, water, ladders, ...).
+    pub path: mc_path::Config,
 }
 
 impl BotConfig {
@@ -124,6 +127,7 @@ impl BotConfig {
             world: WorldConfig::default(),
             entities: EntityConfig::default(),
             physics: true,
+            path: mc_path::Config::default(),
         }
     }
 

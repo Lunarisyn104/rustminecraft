@@ -123,6 +123,8 @@ pub struct Bot {
     pub(crate) phys: PlayerPhysics,
     /// What the server last heard about our movement.
     pub(crate) sync: MoveSync,
+    /// Pathfinding and path following (F6), while navigating.
+    pub(crate) nav: Option<Box<crate::nav::Nav>>,
 }
 
 /// `LocalPlayer`'s "last sent" fields: what decides which movement packets
@@ -176,6 +178,7 @@ impl Bot {
             scoreboard: Scoreboard::default(),
             phys: PlayerPhysics::new(version),
             sync: MoveSync::default(),
+            nav: None,
         }
     }
 
@@ -394,6 +397,66 @@ impl Bot {
     /// config and a world to collide with.
     pub fn physics_active(&self) -> bool {
         self.cfg.physics && self.world.is_some()
+    }
+
+    // ------------------------------------------------------------ navigation
+
+    /// Walk to a goal (F6). The bot plans a path and follows it with key
+    /// presses from the next tick on, overriding [`Bot::set_controls`]
+    /// while it does; [`Event::NavigationArrived`] or
+    /// [`Event::NavigationFailed`] tells how it ended. Replaces any
+    /// current navigation. Needs physics (and with it world storage).
+    ///
+    /// [`Event::NavigationArrived`]: crate::Event::NavigationArrived
+    /// [`Event::NavigationFailed`]: crate::Event::NavigationFailed
+    pub fn goto(&mut self, goal: mc_path::Goal) {
+        self.nav = Some(Box::new(crate::nav::Nav {
+            nav: mc_path::Navigator::new(goal, self.cfg.path.clone()),
+            follow: None,
+        }));
+    }
+
+    /// Keep within `range` blocks of an entity, re-planning as it moves,
+    /// until [`Bot::stop_navigation`]. Fails with
+    /// [`mc_path::Failure::NoPath`] once the entity is no longer tracked.
+    pub fn follow(&mut self, entity_id: i32, range: f32) {
+        let at = self
+            .entity(entity_id)
+            .map(|e| e.pos)
+            .unwrap_or(self.player.pos)
+            .map(|c| c.floor() as i32);
+        self.nav = Some(Box::new(crate::nav::Nav {
+            nav: mc_path::Navigator::new(
+                mc_path::Goal::Near {
+                    pos: at,
+                    radius: range,
+                },
+                self.cfg.path.clone(),
+            ),
+            follow: Some(crate::nav::Follow {
+                id: entity_id,
+                range,
+                at,
+                retry_at: 0,
+            }),
+        }));
+    }
+
+    /// Stop navigating and release every movement key.
+    pub fn stop_navigation(&mut self) {
+        if self.nav.take().is_some() {
+            self.stop_moving();
+        }
+    }
+
+    /// The current navigation: status, path, counters.
+    pub fn navigation(&self) -> Option<&mc_path::Navigator> {
+        self.nav.as_ref().map(|n| &n.nav)
+    }
+
+    /// Navigating (or following) right now.
+    pub fn is_navigating(&self) -> bool {
+        self.nav.is_some()
     }
 
     /// Close the connection after flushing queued packets.

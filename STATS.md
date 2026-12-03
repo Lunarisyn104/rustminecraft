@@ -222,6 +222,57 @@ was read). The 300-bot flat-world run was not finished.
 cargo build --release --examples -p mc-client && tools/test_physics.sh
 ```
 
+## Pathfinding (F6)
+
+`tools/test_path.sh`: one bot per version navigates a course built with
+commands using `Bot::goto` / `Bot::follow` only. To pass, it must reach every
+goal, take no damage, agree with the server's `/data get entity … Pos`, get
+no position correction, and the server log must have no "moved wrongly /
+too quickly".
+
+| Minecraft | Protocol | Stairs + 3-block drop | Ladder up | Ladder down + back | Unreachable fails | Follow (moving target) | Result |
+|---|---|---|---|---|---|---|---|
+| 1.21 / 1.21.1 | 767 | ✅ | ✅ | ✅ | ✅ | ✅ | PASS |
+| 1.21.2 / 1.21.3 | 768 | ✅ | ✅ | ✅ | ✅ | ✅ | PASS |
+| 1.21.4 | 769 | ✅ | ✅ | ✅ | ✅ | ✅ | PASS |
+| 1.21.5 | 770 | ✅ | ✅ | ✅ | ✅ | ✅ | PASS |
+| 1.21.6 | 771 | ✅ | ✅ | ✅ | ✅ | ✅ | PASS |
+| 1.21.7 / 1.21.8 | 772 | ✅ | ✅ | ✅ | ✅ | ✅ | PASS |
+| 1.21.9 / 1.21.10 | 773 | ✅ | ✅ | ✅ | ✅ | ✅ | PASS |
+| 1.21.11 | 774 | ✅ | ✅ | ✅ | ✅ | ✅ | PASS |
+| 26.1 – 26.1.2 | 775 | ✅ | ✅ | ✅ | ✅ | ✅ | PASS |
+| 26.2 | 776 | ✅ | ✅ | ✅ | ✅ | ✅ | PASS |
+| 26.3 | 777 | ✅ | ✅ | ✅ | ✅ | ✅ | PASS |
+
+**11 / 11 protocols pass**, 0 server movement warnings. Typical leg (26.3):
+stairs + drop 222 ticks / 3 searches / 48 nodes, ladder up 72 ticks / 34
+nodes, ladder down + back 283 ticks / 229 nodes, unreachable goal rejected in
+1 tick with 0 nodes, follow reached within 2 blocks in ~50 ticks. The slower
+legs include a stuck-detection re-plan (60 ticks) at a drop edge: the bot is
+deliberately cautious.
+
+```sh
+cargo build --release --examples -p mc-client && tools/test_path.sh
+```
+
+Search cost (`path_bench`: 300 random searches on a generated 256x256 hilly
+world with trees, ponds and lava pools, goals up to ~68 blocks away, one
+core):
+
+| max_nodes | Time per search (avg / worst) | Nodes per search | Throughput | Scratch kept per thread |
+|---|---|---|---|---|
+| 8 000 (default) | 1.23 ms / 11.2 ms | 2 131 | 1.5 M nodes/s | 1.4 MiB |
+| 2 000 | 0.28 ms / 1.6 ms | 592 | 1.9 M nodes/s | 0.5 MiB |
+
+Per bot: nothing while idle; 128 bytes plus 24 bytes per path node while
+navigating. The search scratch is one per thread, shared by all bots on it.
+The per-thread budget (default 30 000 nodes per 50 ms) caps pathfinding at
+roughly 20 ms of CPU per tick per thread, however many bots ask at once.
+
+```sh
+cargo run --release -p mc-path --example path_bench -- 300 8000
+```
+
 ## Memory (RSS of the whole bot process)
 
 All bots run on one OS thread (tokio current-thread runtime) and connect to a
