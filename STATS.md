@@ -89,14 +89,14 @@ container cannot reach. Run `mcbot login` with a real account to check them.
 |---|---|---|---|---|---|---|
 | 1.21 / 1.21.1 | 767 | ✅ 310 blocks | ✅ | 34 chunks (3.3 M blocks) | ✅ | PASS |
 | 1.21.2 / 1.21.3 | 768 | ✅ 310 blocks | ✅ | 38 chunks (3.7 M blocks) | ✅ | PASS |
-| 1.21.4 | 769 | ✅ 310 blocks | ✅ | 36 chunks (3.5 M blocks) | ✅ | PASS |
-| 1.21.5 | 770 | ✅ 310 blocks | ✅ | 36 chunks (3.5 M blocks) | ✅ | PASS |
-| 1.21.6 | 771 | ✅ 310 blocks | ✅ | 49 chunks (4.8 M blocks) | ✅ | PASS |
+| 1.21.4 | 769 | ✅ 310 blocks | ✅ | 49 chunks (4.8 M blocks) | ✅ | PASS |
+| 1.21.5 | 770 | ✅ 310 blocks | ✅ | 49 chunks (4.8 M blocks) | ✅ | PASS |
+| 1.21.6 | 771 | ✅ 310 blocks | ✅ | 42 chunks (4.1 M blocks) | ✅ | PASS |
 | 1.21.7 / 1.21.8 | 772 | ✅ 310 blocks | ✅ | 49 chunks (4.8 M blocks) | ✅ | PASS |
-| 1.21.9 / 1.21.10 | 773 | ✅ 310 blocks | ✅ | 42 chunks (4.1 M blocks) | ✅ | PASS |
+| 1.21.9 / 1.21.10 | 773 | ✅ 310 blocks | ✅ | 49 chunks (4.8 M blocks) | ✅ | PASS |
 | 1.21.11 | 774 | ✅ 310 blocks | ✅ | 42 chunks (4.1 M blocks) | ✅ | PASS |
-| 26.1 – 26.1.2 | 775 | ✅ 310 blocks | ✅ | 36 chunks (3.5 M blocks) | ✅ | PASS |
-| 26.2 | 776 | ✅ 310 blocks | ✅ | 42 chunks (4.1 M blocks) | ✅ | PASS |
+| 26.1 – 26.1.2 | 775 | ✅ 310 blocks | ✅ | 42 chunks (4.1 M blocks) | ✅ | PASS |
+| 26.2 | 776 | ✅ 310 blocks | ✅ | 49 chunks (4.8 M blocks) | ✅ | PASS |
 | 26.3 | 777 | ✅ 310 blocks | ✅ | 36 chunks (3.5 M blocks) | ✅ | PASS |
 
 **11 / 11 protocols pass** (~2 min, 4 servers in parallel).
