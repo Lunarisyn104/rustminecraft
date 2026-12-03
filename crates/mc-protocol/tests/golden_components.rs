@@ -99,3 +99,46 @@ fn vanilla_default_components_decode_exactly() {
         assert!(n > 8000, "{v:?}: only {n} components");
     }
 }
+
+/// Every default component we know how to hash must hash exactly as
+/// vanilla's `HashOps` (1.21.5+).
+#[test]
+fn vanilla_component_hashes() {
+    use mc_protocol::hash::{component_hash, NoRegistries};
+    use std::collections::BTreeMap;
+    for &v in ProtocolVersion::ALL {
+        if v < ProtocolVersion::V1_21_5 {
+            continue;
+        }
+        let s = Schema::of(v);
+        let mut checked: BTreeMap<&str, usize> = BTreeMap::new();
+        for g in load(v) {
+            for (id, bytes, hash) in &g.comps {
+                let name = s.component_name(*id).unwrap();
+                let Some(ours) = component_hash(s, *id, bytes, &NoRegistries) else {
+                    continue;
+                };
+                let want = hash.unwrap_or_else(|| panic!("{v:?} {name}: no golden hash"));
+                assert_eq!(ours.as_i32(), want, "{v:?} item {} {name}", g.item);
+                *checked.entry(name).or_default() += 1;
+            }
+        }
+        for c in [
+            "damage",
+            "max_damage",
+            "max_stack_size",
+            "repair_cost",
+            "rarity",
+            "item_name",
+            "lore",
+            "glider",
+            "enchantments",
+            "enchantment_glint_override",
+        ] {
+            assert!(
+                checked.contains_key(c),
+                "{v:?}: {c} never checked: {checked:?}"
+            );
+        }
+    }
+}

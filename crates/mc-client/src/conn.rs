@@ -446,6 +446,9 @@ fn play<H: Handler + ?Sized>(bot: &mut Bot, h: &mut H, k: PlayCb, r: &mut Reader
             // A new play session (vanilla: a fresh packet listener).
             bot.players.clear();
             bot.scoreboard.clear();
+            let recipes = std::mem::take(&mut bot.invs.recipes);
+            bot.invs = Default::default();
+            bot.invs.recipes = recipes;
             open_entities(bot, &j.spawn);
             send_chat_session(bot)?;
             h.on_event(
@@ -465,6 +468,8 @@ fn play<H: Handler + ?Sized>(bot: &mut Bot, h: &mut H, k: PlayCb, r: &mut Reader
             open_world(bot, &rs.spawn, radius);
             open_entities(bot, &rs.spawn);
             bot.dead = false;
+            bot.invs.inv.close();
+            bot.invs.merchant = None;
             h.on_event(
                 bot,
                 &Event::Respawned {
@@ -575,6 +580,7 @@ fn play<H: Handler + ?Sized>(bot: &mut Bot, h: &mut H, k: PlayCb, r: &mut Reader
         }
         k => {
             if !entity_packet(bot, h, k, r)?
+                && !crate::inv::inventory_packet(bot, h, k, r)?
                 && !player_packet(bot, h, k, r)?
                 && !movement_packet(bot, h, k, r)?
             {

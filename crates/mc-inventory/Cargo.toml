@@ -1,0 +1,10 @@
+[package]
+name = "mc-inventory"
+description = "Minecraft inventories and container menus: slot layouts and vanilla click semantics (pickup, quick move, swap, drag, throw)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+mc-protocol.workspace = true
+mc-data.workspace = true

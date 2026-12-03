@@ -8,8 +8,8 @@ of RAM per bot. See [MASTER_PLAN.md](MASTER_PLAN.md) for the full roadmap.
 **Status:** F1 (protocol core + connection lifecycle), F2 (Microsoft
 authentication + encryption), F3 (shared world store + block data), F4
 (shared entity store, tab list, scoreboard), F5 (vanilla player physics
-and movement packets) and F6 (lightweight, safety-first pathfinding) are
-done. All are tested against real vanilla servers for all 11 protocol
+and movement packets), F6 (lightweight, safety-first pathfinding) and F7
+(inventory, containers, vanilla click prediction) are done. All are tested against real vanilla servers for all 11 protocol
 versions (767–777). Bots on the same server share one copy of the world:
 100 bots at view distance 8 on a generated world use ~22 MiB RSS in total,
 where private copies would need ~740 MiB; the ~170 entities they see are
@@ -132,6 +132,22 @@ sprint/sneak, `player_input` (1.21.2+), `player_abilities`.
 `bot.physics()` exposes velocity, collisions, pose, abilities, attributes
 and effects. `cfg.physics = false` turns it off.
 
+Inventory (`mc-inventory`): `bot.inventory()` is the player inventory and
+the open window (`menu_slot(i)`, `held()`, `armor()`, `find_in`, `count`,
+`state_id`); `bot.held_item()`, `bot.item_name(&stack)`. Clicks are
+predicted with vanilla's rules and sent exactly like the vanilla client
+(hashed stacks on 1.21.5+): `left_click(slot)`, `right_click(slot)`,
+`quick_move(slot)`, `swap_with_hotbar(slot, n)`, `move_slot(from, to)`,
+`drag(&slots, button)`, `drop_slot(slot, all)`, or `click(slot, button,
+ClickType)` for anything else. Also `select_hotbar`, `drop_held`,
+`swap_hands`, `close_window`, `creative_set_slot`, `use_block(pos, face)`
+to open a container, `container_button` (enchant, stonecutter, loom),
+`place_recipe`, `rename_item`, `select_trade`, `merchant_offers()`.
+`mc_data::Items` has stack sizes, durability, equipment slots, fuel times
+and crafting remainders per version. Events: `WindowOpened`,
+`WindowClosed`, `InventoryLoaded`, `SlotChanged`, `HeldSlotChanged`,
+`WindowDataChanged`, `MerchantOffers`.
+
 ## Layout
 
 | Path | What |
@@ -140,6 +156,7 @@ and effects. `cfg.physics = false` turns it off.
 | `crates/mc-data` | static per-version block states, shapes, physics numbers, entity types and data layouts, item names (generated) |
 | `crates/mc-world` | shared, deduplicated chunk store: packed paletted sections, copy-on-write updates |
 | `crates/mc-entity` | shared entity store: one copy per server/dimension, per-bot tracked sets |
+| `crates/mc-inventory` | player inventory, every vanilla menu type, vanilla click semantics, `container_click` encoding (pure, no I/O) |
 | `crates/mc-physics` | vanilla player movement physics per version (pure, no I/O) |
 | `crates/mc-auth` | Microsoft/Xbox/Minecraft auth, account cache, session join, profile keys; `examples/auth_stub.rs` fakes all of them for tests |
 | `crates/mc-client` | connection state machine, `Bot` API, `Handler` hooks, server ping |
@@ -147,6 +164,7 @@ and effects. `cfg.physics = false` turns it off.
 | `data/versions/*/packets.json` | packet ids from Mojang's data generator |
 | `data/versions/*/blocks.json` | block states + per-state shapes/physics from the server jar |
 | `data/versions/*/entities.json` | entity types, synced-data layouts, serializers, item names from the server jar |
+| `data/versions/*/items.json` | per-item stack size, durability, equipment, fuel, remainders, component schemas from the server jar |
 | `data/versions/*/physics.json` | attribute and mob-effect registries, movement block tags from the server jar |
 | `tools/` | data fetch/codegen scripts and the real-server test harness |
 
@@ -158,12 +176,15 @@ python3 tools/gen_packets.py               # after changing data/versions
 python3 tools/gen_blocks.py                # -> crates/mc-data/src/generated.rs
 python3 tools/gen_entities.py              # -> crates/mc-data/src/generated_entities.rs
 python3 tools/gen_physics.py               # -> crates/mc-data/src/generated_physics.rs
+python3 tools/gen_items.py                 # -> crates/mc-data/src/generated_items.rs
 tools/fetch_reports.sh 26.3                # regenerate data for a version (needs a JDK)
 tools/test_server.sh 26.3 25565            # run a vanilla offline test server
 tools/test_all_versions.sh                 # join every supported version with a bot
 tools/test_world.sh                        # world store check on every version (see STATS.md)
 tools/test_entities.sh                     # entity/tab list/scoreboard check on every version
 tools/test_physics.sh                      # movement courses vs vanilla numbers + server on every version
+tools/test_path.sh                         # pathfinding course on every version
+tools/test_inventory.sh                    # inventory/chest/furnace/crafting clicks on every version
 ```
 
 Online mode without touching Mojang (everything local):

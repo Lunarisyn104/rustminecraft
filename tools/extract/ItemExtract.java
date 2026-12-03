@@ -514,6 +514,7 @@ public class ItemExtract {
                .append(ms == null ? 64 : ms).append(", ").append(md == null ? 0 : md)
                .append(", ").append(q(equipSlot(stack))).append(", ").append(fuel.ticks(it, stack))
                .append(", ").append(q(remainder(itemReg, it))).append(", ").append(call(it, "canFitInsideContainerItems"))
+               .append(", ").append(menuFlags(name, stack))
                .append("]");
         }
         out.append("\n],\n");
@@ -525,6 +526,41 @@ public class ItemExtract {
         for (String p : PROBLEMS) System.out.println("  " + p);
 
         if (a.length > 1) Golden.write(Path.of(a[1]), items, compReg);
+    }
+
+    static Object BREWING;
+    static Object BREWING_FUEL_COMPONENT;
+
+    /**
+     * What menu slots accept the item: 1 brewing ingredient, 2 brewing fuel,
+     * 4 beacon payment, 8 brewing bottle slot. From 26.3 brewing is
+     * recipe-driven: ingredients (and more bottle inputs) come from the
+     * brewing_reagent / brewing_input recipe property sets at runtime.
+     */
+    static int menuFlags(String name, Object stack) throws Exception {
+        if (BREWING == null) {
+            Object flags = staticGet("net.minecraft.world.flag.FeatureFlags", "DEFAULT_FLAGS");
+            try {
+                Class<?> pb = Class.forName("net.minecraft.world.item.alchemy.PotionBrewing");
+                for (Method m : pb.getMethods())
+                    if (m.getName().equals("bootstrap") && m.getParameterCount() == 1) BREWING = m.invoke(null, flags);
+            } catch (ClassNotFoundException e) { BREWING = "recipes"; }
+            try { BREWING_FUEL_COMPONENT = staticGet("net.minecraft.core.component.DataComponents", "BREWING_FUEL"); }
+            catch (Exception e) { }
+        }
+        Map<String, Set<String>> tags = ItemTags.load();
+        int f = 0;
+        if (!(BREWING instanceof String)) for (Method m : BREWING.getClass().getMethods())
+            if (m.getName().equals("isIngredient") && m.getParameterCount() == 1 && (Boolean) m.invoke(BREWING, stack)) f |= 1;
+        boolean fuel;
+        if (BREWING_FUEL_COMPONENT != null) fuel = call(stack, "get", BREWING_FUEL_COMPONENT) != null;
+        else if (tags.containsKey("minecraft:brewing_fuel")) fuel = tags.get("minecraft:brewing_fuel").contains(name);
+        else fuel = name.equals("minecraft:blaze_powder");
+        if (fuel) f |= 2;
+        if (tags.getOrDefault("minecraft:beacon_payment_items", Set.of()).contains(name)) f |= 4;
+        if (tags.containsKey("minecraft:brewing_potion_inputs") ? tags.get("minecraft:brewing_potion_inputs").contains(name)
+            : List.of("minecraft:potion", "minecraft:splash_potion", "minecraft:lingering_potion", "minecraft:glass_bottle").contains(name)) f |= 8;
+        return f;
     }
 
     static Object newStack(Object item) throws Exception {

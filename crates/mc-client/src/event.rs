@@ -179,6 +179,43 @@ pub enum Event<'a> {
         owner: &'a str,
         objective: Option<&'a str>,
     },
+    /// A container screen opened (`open_screen`, `mount_screen_open`).
+    /// `kind` is `None` for menu types this client does not model.
+    WindowOpened {
+        id: i32,
+        kind: Option<mc_inventory::MenuKind>,
+    },
+    /// The server closed the open container.
+    WindowClosed {
+        id: i32,
+    },
+    /// Every slot of a menu arrived (`container_set_content`; id 0 is the
+    /// player inventory).
+    InventoryLoaded {
+        container_id: i32,
+    },
+    /// One slot changed (`container_set_slot`, `set_player_inventory`).
+    /// `slot` is a menu slot of `container_id` (inventory-menu slot for id
+    /// 0); -1 is the cursor.
+    SlotChanged {
+        container_id: i32,
+        slot: i32,
+    },
+    /// The server selected a hotbar slot.
+    HeldSlotChanged {
+        slot: u8,
+    },
+    /// A container property changed (furnace progress, enchantment costs,
+    /// ...).
+    WindowDataChanged {
+        id: i32,
+        property: usize,
+        value: i32,
+    },
+    /// A villager's trades arrived ([`crate::Bot::merchant_offers`]).
+    MerchantOffers {
+        id: i32,
+    },
 }
 
 /// A raw packet as received, for plugins that want packets the client does not

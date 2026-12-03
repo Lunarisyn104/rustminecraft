@@ -13,6 +13,7 @@
 //! * [`item`], [`schema`]: item stacks and the per-version network layout
 //!   of every data component (and particle options, slot displays, ...),
 //!   extracted from the server jar by `tools/extract/ItemExtract.java`.
+//! * [`hash`]: component hashes for 1.21.5+ container clicks.
 
 pub mod codec;
 pub mod crypt;
@@ -24,6 +25,7 @@ pub mod generated;
 #[rustfmt::skip]
 #[doc(hidden)]
 pub mod generated_schema;
+pub mod hash;
 pub mod item;
 pub mod movement;
 pub mod nbt;

@@ -273,6 +273,46 @@ roughly 20 ms of CPU per tick per thread, however many bots ask at once.
 cargo run --release -p mc-path --example path_bench -- 300 8000
 ```
 
+## Inventory & containers (F7)
+
+`tools/test_inventory.sh`: one operator bot per version works through its
+inventory, a chest, a furnace and a crafting table with `Bot` inventory
+calls only. Every click is predicted locally (vanilla click rules) and sent
+with the predicted changes. To pass, the server must never correct a
+predicted slot (8 ticks after each click there must be no `set_slot` /
+`set_content` for a slot we did not expect), and the final chest and player
+slots must match a fresh `set_content` from the server.
+
+| Minecraft | Protocol | Pickup / split / merge | Shift-click (armor, shield, chest) | Swap, throw, drag, double-click | Crafting 2x2 + table | Furnace smelt + take | Click stacks | Result |
+|---|---|---|---|---|---|---|---|---|
+| 1.21 / 1.21.1 | 767 | ✅ | ✅ | ✅ | ✅ | ✅ | full stacks | PASS |
+| 1.21.2 / 1.21.3 | 768 | ✅ | ✅ | ✅ | ✅ | ✅ | full stacks | PASS |
+| 1.21.4 | 769 | ✅ | ✅ | ✅ | ✅ | ✅ | full stacks | PASS |
+| 1.21.5 | 770 | ✅ | ✅ | ✅ | ✅ | ✅ | hashed | PASS |
+| 1.21.6 | 771 | ✅ | ✅ | ✅ | ✅ | ✅ | hashed | PASS |
+| 1.21.7 / 1.21.8 | 772 | ✅ | ✅ | ✅ | ✅ | ✅ | hashed | PASS |
+| 1.21.9 / 1.21.10 | 773 | ✅ | ✅ | ✅ | ✅ | ✅ | hashed | PASS |
+| 1.21.11 | 774 | ✅ | ✅ | ✅ | ✅ | ✅ | hashed | PASS |
+| 26.1 – 26.1.2 | 775 | ✅ | ✅ | ✅ | ✅ | ✅ | hashed | PASS |
+| 26.2 | 776 | ✅ | ✅ | ✅ | ✅ | ✅ | hashed | PASS |
+| 26.3 | 777 | ✅ | ✅ | ✅ | ✅ | ✅ | hashed | PASS |
+
+**11 / 11 protocols pass**: 18 checks and 42 clicks per version, 0 server
+corrections. On 1.21.5+ the moved stacks carry enchantments, a custom name
+and damage, so the component hashes (CRC32C over vanilla's `HashOps`
+encoding) must match the server's exactly, or it would resend the slot.
+
+```sh
+cargo build --release --examples -p mc-client && tools/test_inventory.sh
+```
+
+Per bot: the 46 player slots (24 bytes each, ~1.1 KiB) plus component
+patches of the items held and one open window. Item data (stack sizes,
+durability, equipment slots, fuel times, crafting remainders, brewing and
+beacon flags) is static per version. The recipe property sets from
+`update_recipes` (what a furnace accepts, smithing and brewing inputs) are
+interned: all bots on a server share one copy.
+
 ## Memory (RSS of the whole bot process)
 
 All bots run on one OS thread (tokio current-thread runtime) and connect to a
@@ -332,9 +372,19 @@ sampled with all bots spawned:
 - Tab-list profiles (name + signed textures) and chat-session keys are
   interned process-wide: N bots seeing the same players keep one copy.
 
+With F7 (inventory, containers, recipe property sets), same setup, 26.3,
+generated world, view distance 8, physics on, 65 s:
+
+| Setup | Bots | Process RSS | Per bot (above 4.0 MiB baseline) | Shared world store | Shared entity store |
+|---|---|---|---|---|---|
+| inventory tracked | 100 | 21.2 MiB | ~175 KiB incl. world | 368 chunks, 3,418 unique sections, 7.5 MiB | 198 entities, 94 KiB |
+
+- Within noise of F5 (20.8 MiB, ~174 KiB): an inventory is ~1–2 KiB per bot.
+- Only server warnings: "Failed to deliver packet" when all 100 bots leave
+  at once at the end of the run.
+
 **Target: < 10 MB per bot. Current: ~0.07 MB per bot plus a share of one world and entity copy.**
-Inventory is not stored yet (F7). See
-[MASTER_PLAN.md §4](MASTER_PLAN.md#4-memory-budget).
+See [MASTER_PLAN.md §4](MASTER_PLAN.md#4-memory-budget).
 
 ```sh
 tools/test_server.sh 26.3 25565 &
@@ -350,15 +400,42 @@ LEVEL_TYPE=minecraft:normal VIEW_DISTANCE=8 tools/test_server.sh 26.3 25565 &
 
 | Metric | Value |
 |---|---|
-| `mcbot` release binary | 3.8 MB (3.6 MB before F4: entity tables; 3.0 MB before F3; 1.0 MB before F2) |
-| Hand-written Rust | ~11,000 lines (+ ~500-line auth stub, ~560-line world check, ~560-line entity check) |
-| Generated tables | packets ~1,400 lines; blocks ~4,400 lines; entities ~2,300 lines (11 versions) |
-| Vendored data | `data/versions/*/blocks.json` 4.0 MB + `entities.json` 0.76 MB, 11 versions |
-| Unit tests | 43 (+ the 11-version real-server matrices: join offline/online, world, entities) |
-| Crates in the dependency tree | 72 + mc-data, mc-world, mc-entity (no new external dependencies) |
+| `mcbot` release binary | 5.1 MB after F7 (item tables + component codecs; 3.8 MB after F4; 3.0 MB before F3; 1.0 MB before F2) |
+| Hand-written Rust | ~22,000 lines in `crates/*/src` incl. unit tests (F7: mc-inventory ~1,900, client glue ~540, HashOps ~330), + examples (auth stub, world/entity/physics/path/inventory checks) |
+| Generated tables | packets ~1,400 lines; blocks ~4,400; entities ~2,300; items ~4,000; component schemas ~3,600 (11 versions) |
+| Vendored data | 6.6 MB in `data/versions/*` (blocks, entities, physics, items 1.4 MB, golden component samples), 11 versions |
+| Unit + golden tests | 92 (+ the 11-version real-server matrices: join offline/online, world, entities, physics, pathfinding, inventory) |
+| Crates in the dependency tree | 72 external + the workspace crates (F7 adds mc-inventory, no new external dependencies) |
 | Runtime dependencies (direct) | tokio, flate2 (pure-Rust backend), md-5, serde_json, aes, sha1, sha2, rsa, rand_core, base64, rustls + tokio-rustls (ring), webpki-roots |
 
 ## Protocol details verified against Mojang source
+
+Inventory facts (F7), checked against real servers of every version:
+
+- Container ids are a byte in 1.21.1 (`container_set_content`, `_set_slot`,
+  `_set_data`, `_close` both ways, `container_click`, `place_recipe`,
+  `horse_screen_open`) and a VarInt from 1.21.2. `open_screen`,
+  `container_button_click` and `merchant_offers` always use a VarInt.
+- 1.21.2 adds `set_cursor_item`, `set_player_inventory` (player
+  `Inventory` indices: 0–8 hotbar, 36–39 feet..head, 40 offhand) and
+  `set_held_slot`; 1.21.1 uses `set_slot` with window -1 for the cursor
+  and -2 for an inventory index.
+- 1.21.5: `container_click` sends *hashed* stacks: item id, count, and per
+  added component a CRC32C of the value encoded with vanilla `HashOps`
+  (little-endian; maps sorted by key hash; text hashed from its NBT form),
+  plus the removed component ids. A wrong hash is harmless (the server
+  just resends that slot), but the test requires none.
+- 26.3 inserts `CHANGE_DESTROY_DIRECTION` as `player_action` 1, shifting
+  `DROP_ALL_ITEMS` / `DROP_ITEM` / `SWAP_ITEM_WITH_OFFHAND` up by one.
+- A click whose state id is stale makes the server resend the whole menu
+  (`set_content`); otherwise it only sends slots that differ from what the
+  client claimed. Drops (`player_action` drop, Q in a menu) set the slot
+  server-side without a reply, so a wrong prediction there only shows at
+  the next full resync.
+- Furnace input checks use the `furnace_input` / `smoker_input` /
+  `blast_furnace_input` property sets from `update_recipes` (1.21.2+). 26.3
+  brewing is recipe-driven too (`brewing_reagent` / `brewing_input`); up
+  to 26.2 the brewing ingredients are a fixed list from `PotionBrewing`.
 
 Chunk format facts (F3), found against real servers of every version:
 

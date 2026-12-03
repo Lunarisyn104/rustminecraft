@@ -125,6 +125,8 @@ pub struct Bot {
     pub(crate) sync: MoveSync,
     /// Pathfinding and path following (F6), while navigating.
     pub(crate) nav: Option<Box<crate::nav::Nav>>,
+    /// Inventory, open container, recipe property sets (F7).
+    pub(crate) invs: crate::inv::InvState,
 }
 
 /// `LocalPlayer`'s "last sent" fields: what decides which movement packets
@@ -179,6 +181,7 @@ impl Bot {
             phys: PlayerPhysics::new(version),
             sync: MoveSync::default(),
             nav: None,
+            invs: Default::default(),
         }
     }
 

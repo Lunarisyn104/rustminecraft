@@ -9,6 +9,9 @@ pub(crate) struct VersionItems {
     pub(crate) max_damage: &'static [u16],
     /// Low 4 bits: [`EquipSlot`]; bit 4: cannot go inside container items.
     pub(crate) flags: &'static [u8],
+    /// 1 brewing ingredient, 2 brewing fuel, 4 beacon payment, 8 brewing
+    /// bottle input.
+    pub(crate) menu_flags: &'static [u8],
     /// Sorted (item, burn ticks) pairs.
     pub(crate) fuel: &'static [u16],
     /// Sorted (item, crafting remainder item) pairs.
@@ -144,6 +147,35 @@ impl Items {
         self.t.flags.get(id as usize).is_none_or(|&f| f & 16 == 0)
     }
 
+    fn menu_flag(self, id: u32, bit: u8) -> bool {
+        self.t
+            .menu_flags
+            .get(id as usize)
+            .is_some_and(|&f| f & bit != 0)
+    }
+
+    /// Accepted by the brewing stand's ingredient slot (up to 26.2; from
+    /// 26.3 brewing reagents come from the server's recipe property sets).
+    pub fn brewing_ingredient(self, id: u32) -> bool {
+        self.menu_flag(id, 1)
+    }
+
+    /// Accepted by the brewing stand's fuel slot.
+    pub fn brewing_fuel(self, id: u32) -> bool {
+        self.menu_flag(id, 2)
+    }
+
+    /// Accepted by the beacon's payment slot.
+    pub fn beacon_payment(self, id: u32) -> bool {
+        self.menu_flag(id, 4)
+    }
+
+    /// Accepted by the brewing stand's bottle slots (26.3 adds the
+    /// `brewing_input` recipe property set).
+    pub fn brewing_bottle(self, id: u32) -> bool {
+        self.menu_flag(id, 8)
+    }
+
     /// Furnace burn time in ticks, 0 if the item is not a fuel. From 26.1
     /// fuel is a data component and this is only 0 or 1.
     pub fn fuel(self, id: u32) -> u32 {
@@ -204,6 +236,13 @@ mod tests {
             assert_eq!(it.fuel(id("stone")), 0);
             assert_eq!(it.crafting_remainder(id("milk_bucket")), Some(id("bucket")));
             assert_eq!(it.crafting_remainder(id("stone")), None);
+            assert!(it.brewing_fuel(id("blaze_powder")));
+            assert!(it.beacon_payment(id("iron_ingot")));
+            assert!(it.brewing_bottle(id("glass_bottle")));
+            assert_eq!(
+                it.brewing_ingredient(id("nether_wart")),
+                v < ProtocolVersion::V26_3
+            );
         }
     }
 }

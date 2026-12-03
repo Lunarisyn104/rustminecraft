@@ -307,13 +307,54 @@ life, and a search costs about a millisecond. Ideas from Baritone
   "moved wrongly".
 - **Measured:** see section 4 and STATS.md.
 
-### F7 — Inventory, containers, items
-- Item stacks with data components (version-specific codecs, generated),
-  hashed stacks for 1.21.5+ container clicks.
-- Container open/close/click with vanilla click semantics (pickup, quick-move,
-  swap, throw, drag), state-id tracking, creative inventory actions.
-- Equipment, hotbar selection, drop, crafting tables, recipe book
-  (`place_recipe`), furnaces, anvils, enchanting, trading, brewing.
+### F7 — Inventory, containers, items ✅ (done)
+- **Item data** (`mc-data`, extracted by reflection from each server jar):
+  max stack, durability, equipment slot, fuel ticks (`FuelValues` with
+  bound item tags on 1.21.2+, the `COOKING_FUEL` component on 26.x),
+  crafting remainder, fits-in-containers, brewing ingredient/fuel/bottle
+  and beacon-payment flags.
+- **Stacks** keep their data components (schema-driven codecs from F4);
+  `mc-protocol::hash` ports vanilla `HashOps` (CRC32C) for 1.21.5+ hashed
+  stacks: numbers, strings, text, lore, custom data, enchantments, rarity,
+  unit components. Unknown components hash to 0 and the server resends
+  the slot.
+- **`mc-inventory`** (pure, no I/O): the player inventory (46 slots), the
+  open menu (every vanilla menu type: generic 9xN/3x3, crafter, anvil,
+  beacon, furnaces, brewing, crafting, enchanting, grindstone, hopper,
+  lectern, loom, merchant, shulker box, smithing, cartography,
+  stonecutter, mounts) and a port of `AbstractContainerMenu.doClick`:
+  pickup, split, quick-move with each menu's `quickMoveStack` routing,
+  number-key/offhand swap, creative clone, throw, drag (`QUICK_CRAFT`)
+  and double-click collect, slot rules (armor, shulker-in-shulker, fuel,
+  potions, payment), result slots that consume inputs with remainders.
+  A click returns the exact `container_click` packet (byte container id on
+  1.21.1, hashed stacks on 1.21.5+) with the predicted changed slots.
+- **Client:** tracks `open_screen` / `horse_screen_open` (`mount_screen_open`),
+  `container_set_content` / `_set_slot` / `_set_data`, cursor,
+  `set_player_inventory`, held slot, `merchant_offers`, state ids, and the
+  recipe property sets from `update_recipes` (interned: one copy per
+  server). `Bot` API: `inventory()`, `held_item()`, `select_hotbar`,
+  `click`, `left_click`, `right_click`, `quick_move`, `swap_with_hotbar`,
+  `move_slot`, `drag`, `drop_slot`, `drop_held`, `swap_hands`,
+  `close_window`, `creative_set_slot`, `container_button` (enchanting,
+  stonecutter, loom, lectern), `place_recipe`, `use_block` (open
+  containers), `rename_item` (anvil), `select_trade`. Events:
+  `WindowOpened`, `WindowClosed`, `InventoryLoaded`, `SlotChanged`,
+  `HeldSlotChanged`, `WindowDataChanged`, `MerchantOffers`.
+- **Not yet / approximate:** 1.21.1 sends no property sets, so furnace
+  input routing there is a guess (the server corrects it); stonecutter
+  inputs given as tags are not resolved; anvil and merchant result costs
+  are approximate; bundles are not predicted; mount menus use generic
+  quick-move.
+- **Tested:** unit tests (pickup/split/merge, shift-click routing for the
+  inventory, chests, shulkers, furnaces and enchanting, swap, drag,
+  double-click, throw, crafting with remainders, exact click bytes for
+  1.21.1 and 26.3, server updates) and golden tests: our hashes equal the
+  server's for vanilla components on 1.21.5+. `tools/test_inventory.sh`
+  runs 18 checks / 42 clicks on real servers for all 11 protocols
+  (inventory, armor, shield, chest, 2x2 and table crafting, furnace) with
+  zero server corrections.
+- **Measured:** see section 4 and STATS.md.
 
 ### F8 — Interaction
 - Digging with exact break-time calculation (tool tier, enchantments, effects,
@@ -374,6 +415,7 @@ excluding shared world data.
 | Entities | shared store, typed synced data (F4 ✅) | per-bot: tracked id set |
 | Static data (blocks, items, shapes) | generated `static` tables in `.rodata` | shared by the process |
 | Pathfinding (F6 ✅) | one search scratch per thread, node cap + per-thread budget | 0 idle; 128 B + 24 B/node navigating |
+| Inventory (F7 ✅) | 46 slots of 24 B + component patches; item tables static; recipe sets interned per server | ~1–2 KiB |
 | Plugins | trait objects / shared WASM engine | plugin-defined |
 
 Measured so far (26.3 server):
@@ -384,6 +426,8 @@ shared store holds the 368 visible chunks once (7.5 MiB), where private
 copies would need ~723 MiB.
 With F4, the same 100 bots track 174 entities in one shared store of ~83 KiB
 (private copies: ~7.9 MiB); process RSS 19.4 MiB, unchanged within noise.
+With F5–F7 (physics, inventory tracking) the same 100 bots use 21.2 MiB
+(~175 KiB per bot including the share of the world).
 100 online-mode (encrypted) bots ≈ 13.4 MiB (~93 KiB per bot, measured
 before F3): encryption costs two AES key schedules per bot.
 Detailed, reproducible numbers are in [STATS.md](STATS.md).

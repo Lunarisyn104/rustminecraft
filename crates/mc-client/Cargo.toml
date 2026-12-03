@@ -10,6 +10,7 @@ mc-protocol.workspace = true
 mc-data.workspace = true
 mc-world.workspace = true
 mc-entity.workspace = true
+mc-inventory.workspace = true
 mc-physics.workspace = true
 mc-path.workspace = true
 mc-auth.workspace = true

@@ -260,10 +260,13 @@ def gen():
         fl = table("F", "u8", [EQUIP.index(i[3]) | (0 if i[6] else 16) for i in items])
         fuel = [x for k, i in enumerate(items) if i[4] for x in (k, min(i[4], 65535))]
         fu = table("U", "u16", fuel)
+        # menu flags: 1 brewing ingredient, 2 brewing fuel, 4 beacon payment,
+        # 8 brewing bottle input
+        mf = table("G", "u8", [i[7] for i in items])
         rem = [x for k, i in enumerate(items) if i[5] for x in (k, ids[i[5]])]
         rm = table("R", "u16", rem)
         mn = table("M", "u16", [name_idx[m] for m in menus])
-        lines.append(f"pub(crate) static {var}: VersionItems = VersionItems {{ names: &{n}, max_stack: &{st}, max_damage: &{dm}, flags: &{fl}, fuel: &{fu}, remainder: &{rm}, menus: &{mn} }};")
+        lines.append(f"pub(crate) static {var}: VersionItems = VersionItems {{ names: &{n}, max_stack: &{st}, max_damage: &{dm}, flags: &{fl}, menu_flags: &{mf}, fuel: &{fu}, remainder: &{rm}, menus: &{mn} }};")
     lines.append("")
     lines.append("pub(crate) static ALL: [&VersionItems; %d] = [%s];" % (len(items_versions), ", ".join("&" + v[0] for v in items_versions)))
     path = os.path.join(ROOT, "crates", "mc-data", "src", "generated_items.rs")

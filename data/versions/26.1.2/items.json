@@ -4283,7 +4283,8 @@
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "stone",
@@ -4292,7 +4293,8 @@ true
 "",
 0,
 "",
-true
+true,
+1
 ],
 [
 "granite",
@@ -4301,7 +4303,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "polished_granite",
@@ -4310,7 +4313,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "diorite",
@@ -4319,7 +4323,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "polished_diorite",
@@ -4328,7 +4333,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "andesite",
@@ -4337,7 +4343,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "polished_andesite",
@@ -4346,7 +4353,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "deepslate",
@@ -4355,7 +4363,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "cobbled_deepslate",
@@ -4364,7 +4373,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "polished_deepslate",
@@ -4373,7 +4383,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "calcite",
@@ -4382,7 +4393,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "tuff",
@@ -4391,7 +4403,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "tuff_slab",
@@ -4400,7 +4413,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "tuff_stairs",
@@ -4409,7 +4423,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "tuff_wall",
@@ -4418,7 +4433,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "chiseled_tuff",
@@ -4427,7 +4443,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "polished_tuff",
@@ -4436,7 +4453,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "polished_tuff_slab",
@@ -4445,7 +4463,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "polished_tuff_stairs",
@@ -4454,7 +4473,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "polished_tuff_wall",
@@ -4463,7 +4483,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "tuff_bricks",
@@ -4472,7 +4493,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "tuff_brick_slab",
@@ -4481,7 +4503,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "tuff_brick_stairs",
@@ -4490,7 +4513,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "tuff_brick_wall",
@@ -4499,7 +4523,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "chiseled_tuff_bricks",
@@ -4508,7 +4533,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "dripstone_block",
@@ -4517,7 +4543,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "grass_block",
@@ -4526,7 +4553,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "dirt",
@@ -4535,7 +4563,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "coarse_dirt",
@@ -4544,7 +4573,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "podzol",
@@ -4553,7 +4583,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "rooted_dirt",
@@ -4562,7 +4593,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "mud",
@@ -4571,7 +4603,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "crimson_nylium",
@@ -4580,7 +4613,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "warped_nylium",
@@ -4589,7 +4623,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "cobblestone",
@@ -4598,7 +4633,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "oak_planks",
@@ -4607,7 +4643,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "spruce_planks",
@@ -4616,7 +4653,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "birch_planks",
@@ -4625,7 +4663,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "jungle_planks",
@@ -4634,7 +4673,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "acacia_planks",
@@ -4643,7 +4683,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "cherry_planks",
@@ -4652,7 +4693,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "dark_oak_planks",
@@ -4661,7 +4703,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "pale_oak_planks",
@@ -4670,7 +4713,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "mangrove_planks",
@@ -4679,7 +4723,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "bamboo_planks",
@@ -4688,7 +4733,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "crimson_planks",
@@ -4697,7 +4743,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "warped_planks",
@@ -4706,7 +4753,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "bamboo_mosaic",
@@ -4715,7 +4763,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "oak_sapling",
@@ -4724,7 +4773,8 @@ true
 "",
 100,
 "",
-true
+true,
+0
 ],
 [
 "spruce_sapling",
@@ -4733,7 +4783,8 @@ true
 "",
 100,
 "",
-true
+true,
+0
 ],
 [
 "birch_sapling",
@@ -4742,7 +4793,8 @@ true
 "",
 100,
 "",
-true
+true,
+0
 ],
 [
 "jungle_sapling",
@@ -4751,7 +4803,8 @@ true
 "",
 100,
 "",
-true
+true,
+0
 ],
 [
 "acacia_sapling",
@@ -4760,7 +4813,8 @@ true
 "",
 100,
 "",
-true
+true,
+0
 ],
 [
 "cherry_sapling",
@@ -4769,7 +4823,8 @@ true
 "",
 100,
 "",
-true
+true,
+0
 ],
 [
 "dark_oak_sapling",
@@ -4778,7 +4833,8 @@ true
 "",
 100,
 "",
-true
+true,
+0
 ],
 [
 "pale_oak_sapling",
@@ -4787,7 +4843,8 @@ true
 "",
 100,
 "",
-true
+true,
+0
 ],
 [
 "mangrove_propagule",
@@ -4796,7 +4853,8 @@ true
 "",
 100,
 "",
-true
+true,
+0
 ],
 [
 "bedrock",
@@ -4805,7 +4863,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "sand",
@@ -4814,7 +4873,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "suspicious_sand",
@@ -4823,7 +4883,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "suspicious_gravel",
@@ -4832,7 +4893,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "red_sand",
@@ -4841,7 +4903,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "gravel",
@@ -4850,7 +4913,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "coal_ore",
@@ -4859,7 +4923,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "deepslate_coal_ore",
@@ -4868,7 +4933,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "iron_ore",
@@ -4877,7 +4943,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "deepslate_iron_ore",
@@ -4886,7 +4953,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "copper_ore",
@@ -4895,7 +4963,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "deepslate_copper_ore",
@@ -4904,7 +4973,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "gold_ore",
@@ -4913,7 +4983,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "deepslate_gold_ore",
@@ -4922,7 +4993,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "redstone_ore",
@@ -4931,7 +5003,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "deepslate_redstone_ore",
@@ -4940,7 +5013,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "emerald_ore",
@@ -4949,7 +5023,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "deepslate_emerald_ore",
@@ -4958,7 +5033,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "lapis_ore",
@@ -4967,7 +5043,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "deepslate_lapis_ore",
@@ -4976,7 +5053,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "diamond_ore",
@@ -4985,7 +5063,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "deepslate_diamond_ore",
@@ -4994,7 +5073,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "nether_gold_ore",
@@ -5003,7 +5083,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "nether_quartz_ore",
@@ -5012,7 +5093,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "ancient_debris",
@@ -5021,7 +5103,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "coal_block",
@@ -5030,7 +5113,8 @@ true
 "",
 16000,
 "",
-true
+true,
+0
 ],
 [
 "raw_iron_block",
@@ -5039,7 +5123,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "raw_copper_block",
@@ -5048,7 +5133,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "raw_gold_block",
@@ -5057,7 +5143,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "heavy_core",
@@ -5066,7 +5153,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "amethyst_block",
@@ -5075,7 +5163,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "budding_amethyst",
@@ -5084,7 +5173,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "iron_block",
@@ -5093,7 +5183,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "copper_block",
@@ -5102,7 +5193,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "gold_block",
@@ -5111,7 +5203,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "diamond_block",
@@ -5120,7 +5213,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "netherite_block",
@@ -5129,7 +5223,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "exposed_copper",
@@ -5138,7 +5233,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "weathered_copper",
@@ -5147,7 +5243,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "oxidized_copper",
@@ -5156,7 +5253,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "chiseled_copper",
@@ -5165,7 +5263,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "exposed_chiseled_copper",
@@ -5174,7 +5273,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "weathered_chiseled_copper",
@@ -5183,7 +5283,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "oxidized_chiseled_copper",
@@ -5192,7 +5293,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "cut_copper",
@@ -5201,7 +5303,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "exposed_cut_copper",
@@ -5210,7 +5313,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "weathered_cut_copper",
@@ -5219,7 +5323,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "oxidized_cut_copper",
@@ -5228,7 +5333,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "cut_copper_stairs",
@@ -5237,7 +5343,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "exposed_cut_copper_stairs",
@@ -5246,7 +5353,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "weathered_cut_copper_stairs",
@@ -5255,7 +5363,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "oxidized_cut_copper_stairs",
@@ -5264,7 +5373,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "cut_copper_slab",
@@ -5273,7 +5383,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "exposed_cut_copper_slab",
@@ -5282,7 +5393,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "weathered_cut_copper_slab",
@@ -5291,7 +5403,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "oxidized_cut_copper_slab",
@@ -5300,7 +5413,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "waxed_copper_block",
@@ -5309,7 +5423,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "waxed_exposed_copper",
@@ -5318,7 +5433,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "waxed_weathered_copper",
@@ -5327,7 +5443,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "waxed_oxidized_copper",
@@ -5336,7 +5453,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "waxed_chiseled_copper",
@@ -5345,7 +5463,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "waxed_exposed_chiseled_copper",
@@ -5354,7 +5473,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "waxed_weathered_chiseled_copper",
@@ -5363,7 +5483,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "waxed_oxidized_chiseled_copper",
@@ -5372,7 +5493,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "waxed_cut_copper",
@@ -5381,7 +5503,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "waxed_exposed_cut_copper",
@@ -5390,7 +5513,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "waxed_weathered_cut_copper",
@@ -5399,7 +5523,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "waxed_oxidized_cut_copper",
@@ -5408,7 +5533,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "waxed_cut_copper_stairs",
@@ -5417,7 +5543,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "waxed_exposed_cut_copper_stairs",
@@ -5426,7 +5553,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "waxed_weathered_cut_copper_stairs",
@@ -5435,7 +5563,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "waxed_oxidized_cut_copper_stairs",
@@ -5444,7 +5573,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "waxed_cut_copper_slab",
@@ -5453,7 +5583,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "waxed_exposed_cut_copper_slab",
@@ -5462,7 +5593,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "waxed_weathered_cut_copper_slab",
@@ -5471,7 +5603,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "waxed_oxidized_cut_copper_slab",
@@ -5480,7 +5613,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "oak_log",
@@ -5489,7 +5623,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "spruce_log",
@@ -5498,7 +5633,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "birch_log",
@@ -5507,7 +5643,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "jungle_log",
@@ -5516,7 +5653,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "acacia_log",
@@ -5525,7 +5663,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "cherry_log",
@@ -5534,7 +5673,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "pale_oak_log",
@@ -5543,7 +5683,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "dark_oak_log",
@@ -5552,7 +5693,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "mangrove_log",
@@ -5561,7 +5703,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "mangrove_roots",
@@ -5570,7 +5713,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "muddy_mangrove_roots",
@@ -5579,7 +5723,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "crimson_stem",
@@ -5588,7 +5733,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "warped_stem",
@@ -5597,7 +5743,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "bamboo_block",
@@ -5606,7 +5753,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "stripped_oak_log",
@@ -5615,7 +5763,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "stripped_spruce_log",
@@ -5624,7 +5773,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "stripped_birch_log",
@@ -5633,7 +5783,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "stripped_jungle_log",
@@ -5642,7 +5793,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "stripped_acacia_log",
@@ -5651,7 +5803,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "stripped_cherry_log",
@@ -5660,7 +5813,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "stripped_dark_oak_log",
@@ -5669,7 +5823,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "stripped_pale_oak_log",
@@ -5678,7 +5833,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "stripped_mangrove_log",
@@ -5687,7 +5843,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "stripped_crimson_stem",
@@ -5696,7 +5853,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "stripped_warped_stem",
@@ -5705,7 +5863,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "stripped_oak_wood",
@@ -5714,7 +5873,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "stripped_spruce_wood",
@@ -5723,7 +5883,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "stripped_birch_wood",
@@ -5732,7 +5893,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "stripped_jungle_wood",
@@ -5741,7 +5903,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "stripped_acacia_wood",
@@ -5750,7 +5913,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "stripped_cherry_wood",
@@ -5759,7 +5923,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "stripped_dark_oak_wood",
@@ -5768,7 +5933,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "stripped_pale_oak_wood",
@@ -5777,7 +5943,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "stripped_mangrove_wood",
@@ -5786,7 +5953,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "stripped_crimson_hyphae",
@@ -5795,7 +5963,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "stripped_warped_hyphae",
@@ -5804,7 +5973,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "stripped_bamboo_block",
@@ -5813,7 +5983,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "oak_wood",
@@ -5822,7 +5993,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "spruce_wood",
@@ -5831,7 +6003,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "birch_wood",
@@ -5840,7 +6013,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "jungle_wood",
@@ -5849,7 +6023,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "acacia_wood",
@@ -5858,7 +6033,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "cherry_wood",
@@ -5867,7 +6043,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "pale_oak_wood",
@@ -5876,7 +6053,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "dark_oak_wood",
@@ -5885,7 +6063,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "mangrove_wood",
@@ -5894,7 +6073,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "crimson_hyphae",
@@ -5903,7 +6083,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "warped_hyphae",
@@ -5912,7 +6093,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "oak_leaves",
@@ -5921,7 +6103,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "spruce_leaves",
@@ -5930,7 +6113,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "birch_leaves",
@@ -5939,7 +6123,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "jungle_leaves",
@@ -5948,7 +6133,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "acacia_leaves",
@@ -5957,7 +6143,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "cherry_leaves",
@@ -5966,7 +6153,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "dark_oak_leaves",
@@ -5975,7 +6163,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "pale_oak_leaves",
@@ -5984,7 +6173,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "mangrove_leaves",
@@ -5993,7 +6183,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "azalea_leaves",
@@ -6002,7 +6193,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "flowering_azalea_leaves",
@@ -6011,7 +6203,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "sponge",
@@ -6020,7 +6213,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "wet_sponge",
@@ -6029,7 +6223,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "glass",
@@ -6038,7 +6233,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "tinted_glass",
@@ -6047,7 +6243,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "lapis_block",
@@ -6056,7 +6253,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "sandstone",
@@ -6065,7 +6263,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "chiseled_sandstone",
@@ -6074,7 +6273,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "cut_sandstone",
@@ -6083,7 +6283,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "cobweb",
@@ -6092,7 +6293,8 @@ true
 "",
 0,
 "",
-true
+true,
+1
 ],
 [
 "short_grass",
@@ -6101,7 +6303,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "fern",
@@ -6110,7 +6313,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "bush",
@@ -6119,7 +6323,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "azalea",
@@ -6128,7 +6333,8 @@ true
 "",
 100,
 "",
-true
+true,
+0
 ],
 [
 "flowering_azalea",
@@ -6137,7 +6343,8 @@ true
 "",
 100,
 "",
-true
+true,
+0
 ],
 [
 "dead_bush",
@@ -6146,7 +6353,8 @@ true
 "",
 100,
 "",
-true
+true,
+0
 ],
 [
 "firefly_bush",
@@ -6155,7 +6363,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "short_dry_grass",
@@ -6164,7 +6373,8 @@ true
 "",
 100,
 "",
-true
+true,
+0
 ],
 [
 "tall_dry_grass",
@@ -6173,7 +6383,8 @@ true
 "",
 100,
 "",
-true
+true,
+0
 ],
 [
 "seagrass",
@@ -6182,7 +6393,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "sea_pickle",
@@ -6191,7 +6403,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "white_wool",
@@ -6200,7 +6413,8 @@ true
 "",
 100,
 "",
-true
+true,
+0
 ],
 [
 "orange_wool",
@@ -6209,7 +6423,8 @@ true
 "",
 100,
 "",
-true
+true,
+0
 ],
 [
 "magenta_wool",
@@ -6218,7 +6433,8 @@ true
 "",
 100,
 "",
-true
+true,
+0
 ],
 [
 "light_blue_wool",
@@ -6227,7 +6443,8 @@ true
 "",
 100,
 "",
-true
+true,
+0
 ],
 [
 "yellow_wool",
@@ -6236,7 +6453,8 @@ true
 "",
 100,
 "",
-true
+true,
+0
 ],
 [
 "lime_wool",
@@ -6245,7 +6463,8 @@ true
 "",
 100,
 "",
-true
+true,
+0
 ],
 [
 "pink_wool",
@@ -6254,7 +6473,8 @@ true
 "",
 100,
 "",
-true
+true,
+0
 ],
 [
 "gray_wool",
@@ -6263,7 +6483,8 @@ true
 "",
 100,
 "",
-true
+true,
+0
 ],
 [
 "light_gray_wool",
@@ -6272,7 +6493,8 @@ true
 "",
 100,
 "",
-true
+true,
+0
 ],
 [
 "cyan_wool",
@@ -6281,7 +6503,8 @@ true
 "",
 100,
 "",
-true
+true,
+0
 ],
 [
 "purple_wool",
@@ -6290,7 +6513,8 @@ true
 "",
 100,
 "",
-true
+true,
+0
 ],
 [
 "blue_wool",
@@ -6299,7 +6523,8 @@ true
 "",
 100,
 "",
-true
+true,
+0
 ],
 [
 "brown_wool",
@@ -6308,7 +6533,8 @@ true
 "",
 100,
 "",
-true
+true,
+0
 ],
 [
 "green_wool",
@@ -6317,7 +6543,8 @@ true
 "",
 100,
 "",
-true
+true,
+0
 ],
 [
 "red_wool",
@@ -6326,7 +6553,8 @@ true
 "",
 100,
 "",
-true
+true,
+0
 ],
 [
 "black_wool",
@@ -6335,7 +6563,8 @@ true
 "",
 100,
 "",
-true
+true,
+0
 ],
 [
 "dandelion",
@@ -6344,7 +6573,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "golden_dandelion",
@@ -6353,7 +6583,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "open_eyeblossom",
@@ -6362,7 +6593,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "closed_eyeblossom",
@@ -6371,7 +6603,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "poppy",
@@ -6380,7 +6613,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "blue_orchid",
@@ -6389,7 +6623,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "allium",
@@ -6398,7 +6633,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "azure_bluet",
@@ -6407,7 +6643,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "red_tulip",
@@ -6416,7 +6653,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "orange_tulip",
@@ -6425,7 +6663,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "white_tulip",
@@ -6434,7 +6673,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "pink_tulip",
@@ -6443,7 +6683,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "oxeye_daisy",
@@ -6452,7 +6693,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "cornflower",
@@ -6461,7 +6703,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "lily_of_the_valley",
@@ -6470,7 +6713,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "wither_rose",
@@ -6479,7 +6723,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "torchflower",
@@ -6488,7 +6733,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "pitcher_plant",
@@ -6497,7 +6743,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "spore_blossom",
@@ -6506,7 +6753,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "brown_mushroom",
@@ -6515,7 +6763,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "red_mushroom",
@@ -6524,7 +6773,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "crimson_fungus",
@@ -6533,7 +6783,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "warped_fungus",
@@ -6542,7 +6793,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "crimson_roots",
@@ -6551,7 +6803,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "warped_roots",
@@ -6560,7 +6813,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "nether_sprouts",
@@ -6569,7 +6823,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "weeping_vines",
@@ -6578,7 +6833,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "twisting_vines",
@@ -6587,7 +6843,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "sugar_cane",
@@ -6596,7 +6853,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "kelp",
@@ -6605,7 +6863,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "pink_petals",
@@ -6614,7 +6873,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "wildflowers",
@@ -6623,7 +6883,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "leaf_litter",
@@ -6632,7 +6893,8 @@ true
 "",
 100,
 "",
-true
+true,
+0
 ],
 [
 "moss_carpet",
@@ -6641,7 +6903,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "moss_block",
@@ -6650,7 +6913,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "pale_moss_carpet",
@@ -6659,7 +6923,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "pale_hanging_moss",
@@ -6668,7 +6933,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "pale_moss_block",
@@ -6677,7 +6943,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "hanging_roots",
@@ -6686,7 +6953,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "big_dripleaf",
@@ -6695,7 +6963,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "small_dripleaf",
@@ -6704,7 +6973,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "bamboo",
@@ -6713,7 +6983,8 @@ true
 "",
 50,
 "",
-true
+true,
+0
 ],
 [
 "oak_slab",
@@ -6722,7 +6993,8 @@ true
 "",
 150,
 "",
-true
+true,
+0
 ],
 [
 "spruce_slab",
@@ -6731,7 +7003,8 @@ true
 "",
 150,
 "",
-true
+true,
+0
 ],
 [
 "birch_slab",
@@ -6740,7 +7013,8 @@ true
 "",
 150,
 "",
-true
+true,
+0
 ],
 [
 "jungle_slab",
@@ -6749,7 +7023,8 @@ true
 "",
 150,
 "",
-true
+true,
+0
 ],
 [
 "acacia_slab",
@@ -6758,7 +7033,8 @@ true
 "",
 150,
 "",
-true
+true,
+0
 ],
 [
 "cherry_slab",
@@ -6767,7 +7043,8 @@ true
 "",
 150,
 "",
-true
+true,
+0
 ],
 [
 "dark_oak_slab",
@@ -6776,7 +7053,8 @@ true
 "",
 150,
 "",
-true
+true,
+0
 ],
 [
 "pale_oak_slab",
@@ -6785,7 +7063,8 @@ true
 "",
 150,
 "",
-true
+true,
+0
 ],
 [
 "mangrove_slab",
@@ -6794,7 +7073,8 @@ true
 "",
 150,
 "",
-true
+true,
+0
 ],
 [
 "bamboo_slab",
@@ -6803,7 +7083,8 @@ true
 "",
 150,
 "",
-true
+true,
+0
 ],
 [
 "bamboo_mosaic_slab",
@@ -6812,7 +7093,8 @@ true
 "",
 150,
 "",
-true
+true,
+0
 ],
 [
 "crimson_slab",
@@ -6821,7 +7103,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "warped_slab",
@@ -6830,7 +7113,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "stone_slab",
@@ -6839,7 +7123,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "smooth_stone_slab",
@@ -6848,7 +7133,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "sandstone_slab",
@@ -6857,7 +7143,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "cut_sandstone_slab",
@@ -6866,7 +7153,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "petrified_oak_slab",
@@ -6875,7 +7163,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "cobblestone_slab",
@@ -6884,7 +7173,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "brick_slab",
@@ -6893,7 +7183,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "stone_brick_slab",
@@ -6902,7 +7193,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "mud_brick_slab",
@@ -6911,7 +7203,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "nether_brick_slab",
@@ -6920,7 +7213,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "quartz_slab",
@@ -6929,7 +7223,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "red_sandstone_slab",
@@ -6938,7 +7233,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "cut_red_sandstone_slab",
@@ -6947,7 +7243,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "purpur_slab",
@@ -6956,7 +7253,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "prismarine_slab",
@@ -6965,7 +7263,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "prismarine_brick_slab",
@@ -6974,7 +7273,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "dark_prismarine_slab",
@@ -6983,7 +7283,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "smooth_quartz",
@@ -6992,7 +7293,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "smooth_red_sandstone",
@@ -7001,7 +7303,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "smooth_sandstone",
@@ -7010,7 +7313,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "smooth_stone",
@@ -7019,7 +7323,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "bricks",
@@ -7028,7 +7333,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "acacia_shelf",
@@ -7037,7 +7343,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "bamboo_shelf",
@@ -7046,7 +7353,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "birch_shelf",
@@ -7055,7 +7363,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "cherry_shelf",
@@ -7064,7 +7373,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "crimson_shelf",
@@ -7073,7 +7383,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "dark_oak_shelf",
@@ -7082,7 +7393,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "jungle_shelf",
@@ -7091,7 +7403,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "mangrove_shelf",
@@ -7100,7 +7413,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "oak_shelf",
@@ -7109,7 +7423,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "pale_oak_shelf",
@@ -7118,7 +7433,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "spruce_shelf",
@@ -7127,7 +7443,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "warped_shelf",
@@ -7136,7 +7453,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "bookshelf",
@@ -7145,7 +7463,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "chiseled_bookshelf",
@@ -7154,7 +7473,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "decorated_pot",
@@ -7163,7 +7483,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "mossy_cobblestone",
@@ -7172,7 +7493,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "obsidian",
@@ -7181,7 +7503,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "torch",
@@ -7190,7 +7513,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "end_rod",
@@ -7199,7 +7523,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "chorus_plant",
@@ -7208,7 +7533,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "chorus_flower",
@@ -7217,7 +7543,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "purpur_block",
@@ -7226,7 +7553,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "purpur_pillar",
@@ -7235,7 +7563,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "purpur_stairs",
@@ -7244,7 +7573,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "spawner",
@@ -7253,7 +7583,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "creaking_heart",
@@ -7262,7 +7593,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "chest",
@@ -7271,7 +7603,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "crafting_table",
@@ -7280,7 +7613,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "farmland",
@@ -7289,7 +7623,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "furnace",
@@ -7298,7 +7633,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "ladder",
@@ -7307,7 +7643,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "cobblestone_stairs",
@@ -7316,7 +7653,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "snow",
@@ -7325,7 +7663,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "ice",
@@ -7334,7 +7673,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "snow_block",
@@ -7343,7 +7683,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "cactus",
@@ -7352,7 +7693,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "cactus_flower",
@@ -7361,7 +7703,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "clay",
@@ -7370,7 +7713,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "jukebox",
@@ -7379,7 +7723,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "oak_fence",
@@ -7388,7 +7733,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "spruce_fence",
@@ -7397,7 +7743,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "birch_fence",
@@ -7406,7 +7753,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "jungle_fence",
@@ -7415,7 +7763,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "acacia_fence",
@@ -7424,7 +7773,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "cherry_fence",
@@ -7433,7 +7783,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "dark_oak_fence",
@@ -7442,7 +7793,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "pale_oak_fence",
@@ -7451,7 +7803,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "mangrove_fence",
@@ -7460,7 +7813,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "bamboo_fence",
@@ -7469,7 +7823,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "crimson_fence",
@@ -7478,7 +7833,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "warped_fence",
@@ -7487,7 +7843,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "pumpkin",
@@ -7496,7 +7853,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "carved_pumpkin",
@@ -7505,7 +7863,8 @@ true
 "head",
 0,
 "",
-true
+true,
+0
 ],
 [
 "jack_o_lantern",
@@ -7514,7 +7873,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "netherrack",
@@ -7523,7 +7883,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "soul_sand",
@@ -7532,7 +7893,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "soul_soil",
@@ -7541,7 +7903,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "basalt",
@@ -7550,7 +7913,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "polished_basalt",
@@ -7559,7 +7923,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "smooth_basalt",
@@ -7568,7 +7933,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "soul_torch",
@@ -7577,7 +7943,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "copper_torch",
@@ -7586,7 +7953,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "glowstone",
@@ -7595,7 +7963,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "infested_stone",
@@ -7604,7 +7973,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "infested_cobblestone",
@@ -7613,7 +7983,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "infested_stone_bricks",
@@ -7622,7 +7993,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "infested_mossy_stone_bricks",
@@ -7631,7 +8003,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "infested_cracked_stone_bricks",
@@ -7640,7 +8013,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "infested_chiseled_stone_bricks",
@@ -7649,7 +8023,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "infested_deepslate",
@@ -7658,7 +8033,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "stone_bricks",
@@ -7667,7 +8043,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "mossy_stone_bricks",
@@ -7676,7 +8053,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "cracked_stone_bricks",
@@ -7685,7 +8063,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "chiseled_stone_bricks",
@@ -7694,7 +8073,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "packed_mud",
@@ -7703,7 +8083,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "mud_bricks",
@@ -7712,7 +8093,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "deepslate_bricks",
@@ -7721,7 +8103,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "cracked_deepslate_bricks",
@@ -7730,7 +8113,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "deepslate_tiles",
@@ -7739,7 +8123,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "cracked_deepslate_tiles",
@@ -7748,7 +8133,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "chiseled_deepslate",
@@ -7757,7 +8143,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "reinforced_deepslate",
@@ -7766,7 +8153,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "brown_mushroom_block",
@@ -7775,7 +8163,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "red_mushroom_block",
@@ -7784,7 +8173,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "mushroom_stem",
@@ -7793,7 +8183,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "iron_bars",
@@ -7802,7 +8193,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "copper_bars",
@@ -7811,7 +8203,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "exposed_copper_bars",
@@ -7820,7 +8213,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "weathered_copper_bars",
@@ -7829,7 +8223,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "oxidized_copper_bars",
@@ -7838,7 +8233,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "waxed_copper_bars",
@@ -7847,7 +8243,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "waxed_exposed_copper_bars",
@@ -7856,7 +8253,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "waxed_weathered_copper_bars",
@@ -7865,7 +8263,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "waxed_oxidized_copper_bars",
@@ -7874,7 +8273,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "iron_chain",
@@ -7883,7 +8283,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "copper_chain",
@@ -7892,7 +8293,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "exposed_copper_chain",
@@ -7901,7 +8303,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "weathered_copper_chain",
@@ -7910,7 +8313,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "oxidized_copper_chain",
@@ -7919,7 +8323,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "waxed_copper_chain",
@@ -7928,7 +8333,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "waxed_exposed_copper_chain",
@@ -7937,7 +8343,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "waxed_weathered_copper_chain",
@@ -7946,7 +8353,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "waxed_oxidized_copper_chain",
@@ -7955,7 +8363,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "glass_pane",
@@ -7964,7 +8373,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "melon",
@@ -7973,7 +8383,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "vine",
@@ -7982,7 +8393,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "glow_lichen",
@@ -7991,7 +8403,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "resin_clump",
@@ -8000,7 +8413,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "resin_block",
@@ -8009,7 +8423,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "resin_bricks",
@@ -8018,7 +8433,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "resin_brick_stairs",
@@ -8027,7 +8443,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "resin_brick_slab",
@@ -8036,7 +8453,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "resin_brick_wall",
@@ -8045,7 +8463,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "chiseled_resin_bricks",
@@ -8054,7 +8473,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "brick_stairs",
@@ -8063,7 +8483,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "stone_brick_stairs",
@@ -8072,7 +8493,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "mud_brick_stairs",
@@ -8081,7 +8503,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "mycelium",
@@ -8090,7 +8513,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "lily_pad",
@@ -8099,7 +8523,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "nether_bricks",
@@ -8108,7 +8533,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "cracked_nether_bricks",
@@ -8117,7 +8543,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "chiseled_nether_bricks",
@@ -8126,7 +8553,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "nether_brick_fence",
@@ -8135,7 +8563,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "nether_brick_stairs",
@@ -8144,7 +8573,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "sculk",
@@ -8153,7 +8583,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "sculk_vein",
@@ -8162,7 +8593,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "sculk_catalyst",
@@ -8171,7 +8603,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "sculk_shrieker",
@@ -8180,7 +8613,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "enchanting_table",
@@ -8189,7 +8623,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "end_portal_frame",
@@ -8198,7 +8633,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "end_stone",
@@ -8207,7 +8643,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "end_stone_bricks",
@@ -8216,7 +8653,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "dragon_egg",
@@ -8225,7 +8663,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "sandstone_stairs",
@@ -8234,7 +8673,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "ender_chest",
@@ -8243,7 +8683,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "emerald_block",
@@ -8252,7 +8693,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "oak_stairs",
@@ -8261,7 +8703,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "spruce_stairs",
@@ -8270,7 +8713,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "birch_stairs",
@@ -8279,7 +8723,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "jungle_stairs",
@@ -8288,7 +8733,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "acacia_stairs",
@@ -8297,7 +8743,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "cherry_stairs",
@@ -8306,7 +8753,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "dark_oak_stairs",
@@ -8315,7 +8763,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "pale_oak_stairs",
@@ -8324,7 +8773,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "mangrove_stairs",
@@ -8333,7 +8783,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "bamboo_stairs",
@@ -8342,7 +8793,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "bamboo_mosaic_stairs",
@@ -8351,7 +8803,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "crimson_stairs",
@@ -8360,7 +8813,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "warped_stairs",
@@ -8369,7 +8823,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "command_block",
@@ -8378,7 +8833,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "beacon",
@@ -8387,7 +8843,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "cobblestone_wall",
@@ -8396,7 +8853,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "mossy_cobblestone_wall",
@@ -8405,7 +8863,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "brick_wall",
@@ -8414,7 +8873,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "prismarine_wall",
@@ -8423,7 +8883,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "red_sandstone_wall",
@@ -8432,7 +8893,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "mossy_stone_brick_wall",
@@ -8441,7 +8903,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "granite_wall",
@@ -8450,7 +8913,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "stone_brick_wall",
@@ -8459,7 +8923,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "mud_brick_wall",
@@ -8468,7 +8933,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "nether_brick_wall",
@@ -8477,7 +8943,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "andesite_wall",
@@ -8486,7 +8953,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "red_nether_brick_wall",
@@ -8495,7 +8963,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "sandstone_wall",
@@ -8504,7 +8973,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "end_stone_brick_wall",
@@ -8513,7 +8983,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "diorite_wall",
@@ -8522,7 +8993,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "blackstone_wall",
@@ -8531,7 +9003,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "polished_blackstone_wall",
@@ -8540,7 +9013,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "polished_blackstone_brick_wall",
@@ -8549,7 +9023,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "cobbled_deepslate_wall",
@@ -8558,7 +9033,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "polished_deepslate_wall",
@@ -8567,7 +9043,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "deepslate_brick_wall",
@@ -8576,7 +9053,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "deepslate_tile_wall",
@@ -8585,7 +9063,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "anvil",
@@ -8594,7 +9073,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "chipped_anvil",
@@ -8603,7 +9083,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "damaged_anvil",
@@ -8612,7 +9093,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "chiseled_quartz_block",
@@ -8621,7 +9103,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "quartz_block",
@@ -8630,7 +9113,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "quartz_bricks",
@@ -8639,7 +9123,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "quartz_pillar",
@@ -8648,7 +9133,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "quartz_stairs",
@@ -8657,7 +9143,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "white_terracotta",
@@ -8666,7 +9153,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "orange_terracotta",
@@ -8675,7 +9163,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "magenta_terracotta",
@@ -8684,7 +9173,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "light_blue_terracotta",
@@ -8693,7 +9183,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "yellow_terracotta",
@@ -8702,7 +9193,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "lime_terracotta",
@@ -8711,7 +9203,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "pink_terracotta",
@@ -8720,7 +9213,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "gray_terracotta",
@@ -8729,7 +9223,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "light_gray_terracotta",
@@ -8738,7 +9233,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "cyan_terracotta",
@@ -8747,7 +9243,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "purple_terracotta",
@@ -8756,7 +9253,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "blue_terracotta",
@@ -8765,7 +9263,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "brown_terracotta",
@@ -8774,7 +9273,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "green_terracotta",
@@ -8783,7 +9283,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "red_terracotta",
@@ -8792,7 +9293,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "black_terracotta",
@@ -8801,7 +9303,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "barrier",
@@ -8810,7 +9313,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "light",
@@ -8819,7 +9323,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "hay_block",
@@ -8828,7 +9333,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "white_carpet",
@@ -8837,7 +9343,8 @@ true
 "body",
 67,
 "",
-true
+true,
+0
 ],
 [
 "orange_carpet",
@@ -8846,7 +9353,8 @@ true
 "body",
 67,
 "",
-true
+true,
+0
 ],
 [
 "magenta_carpet",
@@ -8855,7 +9363,8 @@ true
 "body",
 67,
 "",
-true
+true,
+0
 ],
 [
 "light_blue_carpet",
@@ -8864,7 +9373,8 @@ true
 "body",
 67,
 "",
-true
+true,
+0
 ],
 [
 "yellow_carpet",
@@ -8873,7 +9383,8 @@ true
 "body",
 67,
 "",
-true
+true,
+0
 ],
 [
 "lime_carpet",
@@ -8882,7 +9393,8 @@ true
 "body",
 67,
 "",
-true
+true,
+0
 ],
 [
 "pink_carpet",
@@ -8891,7 +9403,8 @@ true
 "body",
 67,
 "",
-true
+true,
+0
 ],
 [
 "gray_carpet",
@@ -8900,7 +9413,8 @@ true
 "body",
 67,
 "",
-true
+true,
+0
 ],
 [
 "light_gray_carpet",
@@ -8909,7 +9423,8 @@ true
 "body",
 67,
 "",
-true
+true,
+0
 ],
 [
 "cyan_carpet",
@@ -8918,7 +9433,8 @@ true
 "body",
 67,
 "",
-true
+true,
+0
 ],
 [
 "purple_carpet",
@@ -8927,7 +9443,8 @@ true
 "body",
 67,
 "",
-true
+true,
+0
 ],
 [
 "blue_carpet",
@@ -8936,7 +9453,8 @@ true
 "body",
 67,
 "",
-true
+true,
+0
 ],
 [
 "brown_carpet",
@@ -8945,7 +9463,8 @@ true
 "body",
 67,
 "",
-true
+true,
+0
 ],
 [
 "green_carpet",
@@ -8954,7 +9473,8 @@ true
 "body",
 67,
 "",
-true
+true,
+0
 ],
 [
 "red_carpet",
@@ -8963,7 +9483,8 @@ true
 "body",
 67,
 "",
-true
+true,
+0
 ],
 [
 "black_carpet",
@@ -8972,7 +9493,8 @@ true
 "body",
 67,
 "",
-true
+true,
+0
 ],
 [
 "terracotta",
@@ -8981,7 +9503,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "packed_ice",
@@ -8990,7 +9513,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "dirt_path",
@@ -8999,7 +9523,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "sunflower",
@@ -9008,7 +9533,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "lilac",
@@ -9017,7 +9543,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "rose_bush",
@@ -9026,7 +9553,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "peony",
@@ -9035,7 +9563,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "tall_grass",
@@ -9044,7 +9573,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "large_fern",
@@ -9053,7 +9583,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "white_stained_glass",
@@ -9062,7 +9593,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "orange_stained_glass",
@@ -9071,7 +9603,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "magenta_stained_glass",
@@ -9080,7 +9613,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "light_blue_stained_glass",
@@ -9089,7 +9623,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "yellow_stained_glass",
@@ -9098,7 +9633,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "lime_stained_glass",
@@ -9107,7 +9643,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "pink_stained_glass",
@@ -9116,7 +9653,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "gray_stained_glass",
@@ -9125,7 +9663,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "light_gray_stained_glass",
@@ -9134,7 +9673,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "cyan_stained_glass",
@@ -9143,7 +9683,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "purple_stained_glass",
@@ -9152,7 +9693,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "blue_stained_glass",
@@ -9161,7 +9703,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "brown_stained_glass",
@@ -9170,7 +9713,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "green_stained_glass",
@@ -9179,7 +9723,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "red_stained_glass",
@@ -9188,7 +9733,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "black_stained_glass",
@@ -9197,7 +9743,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "white_stained_glass_pane",
@@ -9206,7 +9753,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "orange_stained_glass_pane",
@@ -9215,7 +9763,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "magenta_stained_glass_pane",
@@ -9224,7 +9773,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "light_blue_stained_glass_pane",
@@ -9233,7 +9783,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "yellow_stained_glass_pane",
@@ -9242,7 +9793,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "lime_stained_glass_pane",
@@ -9251,7 +9803,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "pink_stained_glass_pane",
@@ -9260,7 +9813,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "gray_stained_glass_pane",
@@ -9269,7 +9823,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "light_gray_stained_glass_pane",
@@ -9278,7 +9833,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "cyan_stained_glass_pane",
@@ -9287,7 +9843,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "purple_stained_glass_pane",
@@ -9296,7 +9853,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "blue_stained_glass_pane",
@@ -9305,7 +9863,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "brown_stained_glass_pane",
@@ -9314,7 +9873,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "green_stained_glass_pane",
@@ -9323,7 +9883,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "red_stained_glass_pane",
@@ -9332,7 +9893,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "black_stained_glass_pane",
@@ -9341,7 +9903,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "prismarine",
@@ -9350,7 +9913,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "prismarine_bricks",
@@ -9359,7 +9923,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "dark_prismarine",
@@ -9368,7 +9933,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "prismarine_stairs",
@@ -9377,7 +9943,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "prismarine_brick_stairs",
@@ -9386,7 +9953,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "dark_prismarine_stairs",
@@ -9395,7 +9963,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "sea_lantern",
@@ -9404,7 +9973,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "red_sandstone",
@@ -9413,7 +9983,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "chiseled_red_sandstone",
@@ -9422,7 +9993,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "cut_red_sandstone",
@@ -9431,7 +10003,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "red_sandstone_stairs",
@@ -9440,7 +10013,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "repeating_command_block",
@@ -9449,7 +10023,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "chain_command_block",
@@ -9458,7 +10033,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "magma_block",
@@ -9467,7 +10043,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "nether_wart_block",
@@ -9476,7 +10053,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "warped_wart_block",
@@ -9485,7 +10063,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "red_nether_bricks",
@@ -9494,7 +10073,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "bone_block",
@@ -9503,7 +10083,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "structure_void",
@@ -9512,7 +10093,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "shulker_box",
@@ -9521,7 +10103,8 @@ true
 "",
 0,
 "",
-false
+false,
+0
 ],
 [
 "white_shulker_box",
@@ -9530,7 +10113,8 @@ false
 "",
 0,
 "",
-false
+false,
+0
 ],
 [
 "orange_shulker_box",
@@ -9539,7 +10123,8 @@ false
 "",
 0,
 "",
-false
+false,
+0
 ],
 [
 "magenta_shulker_box",
@@ -9548,7 +10133,8 @@ false
 "",
 0,
 "",
-false
+false,
+0
 ],
 [
 "light_blue_shulker_box",
@@ -9557,7 +10143,8 @@ false
 "",
 0,
 "",
-false
+false,
+0
 ],
 [
 "yellow_shulker_box",
@@ -9566,7 +10153,8 @@ false
 "",
 0,
 "",
-false
+false,
+0
 ],
 [
 "lime_shulker_box",
@@ -9575,7 +10163,8 @@ false
 "",
 0,
 "",
-false
+false,
+0
 ],
 [
 "pink_shulker_box",
@@ -9584,7 +10173,8 @@ false
 "",
 0,
 "",
-false
+false,
+0
 ],
 [
 "gray_shulker_box",
@@ -9593,7 +10183,8 @@ false
 "",
 0,
 "",
-false
+false,
+0
 ],
 [
 "light_gray_shulker_box",
@@ -9602,7 +10193,8 @@ false
 "",
 0,
 "",
-false
+false,
+0
 ],
 [
 "cyan_shulker_box",
@@ -9611,7 +10203,8 @@ false
 "",
 0,
 "",
-false
+false,
+0
 ],
 [
 "purple_shulker_box",
@@ -9620,7 +10213,8 @@ false
 "",
 0,
 "",
-false
+false,
+0
 ],
 [
 "blue_shulker_box",
@@ -9629,7 +10223,8 @@ false
 "",
 0,
 "",
-false
+false,
+0
 ],
 [
 "brown_shulker_box",
@@ -9638,7 +10233,8 @@ false
 "",
 0,
 "",
-false
+false,
+0
 ],
 [
 "green_shulker_box",
@@ -9647,7 +10243,8 @@ false
 "",
 0,
 "",
-false
+false,
+0
 ],
 [
 "red_shulker_box",
@@ -9656,7 +10253,8 @@ false
 "",
 0,
 "",
-false
+false,
+0
 ],
 [
 "black_shulker_box",
@@ -9665,7 +10263,8 @@ false
 "",
 0,
 "",
-false
+false,
+0
 ],
 [
 "white_glazed_terracotta",
@@ -9674,7 +10273,8 @@ false
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "orange_glazed_terracotta",
@@ -9683,7 +10283,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "magenta_glazed_terracotta",
@@ -9692,7 +10293,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "light_blue_glazed_terracotta",
@@ -9701,7 +10303,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "yellow_glazed_terracotta",
@@ -9710,7 +10313,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "lime_glazed_terracotta",
@@ -9719,7 +10323,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "pink_glazed_terracotta",
@@ -9728,7 +10333,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "gray_glazed_terracotta",
@@ -9737,7 +10343,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "light_gray_glazed_terracotta",
@@ -9746,7 +10353,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "cyan_glazed_terracotta",
@@ -9755,7 +10363,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "purple_glazed_terracotta",
@@ -9764,7 +10373,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "blue_glazed_terracotta",
@@ -9773,7 +10383,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "brown_glazed_terracotta",
@@ -9782,7 +10393,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "green_glazed_terracotta",
@@ -9791,7 +10403,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "red_glazed_terracotta",
@@ -9800,7 +10413,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "black_glazed_terracotta",
@@ -9809,7 +10423,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "white_concrete",
@@ -9818,7 +10433,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "orange_concrete",
@@ -9827,7 +10443,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "magenta_concrete",
@@ -9836,7 +10453,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "light_blue_concrete",
@@ -9845,7 +10463,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "yellow_concrete",
@@ -9854,7 +10473,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "lime_concrete",
@@ -9863,7 +10483,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "pink_concrete",
@@ -9872,7 +10493,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "gray_concrete",
@@ -9881,7 +10503,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "light_gray_concrete",
@@ -9890,7 +10513,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "cyan_concrete",
@@ -9899,7 +10523,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "purple_concrete",
@@ -9908,7 +10533,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "blue_concrete",
@@ -9917,7 +10543,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "brown_concrete",
@@ -9926,7 +10553,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "green_concrete",
@@ -9935,7 +10563,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "red_concrete",
@@ -9944,7 +10573,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "black_concrete",
@@ -9953,7 +10583,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "white_concrete_powder",
@@ -9962,7 +10593,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "orange_concrete_powder",
@@ -9971,7 +10603,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "magenta_concrete_powder",
@@ -9980,7 +10613,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "light_blue_concrete_powder",
@@ -9989,7 +10623,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "yellow_concrete_powder",
@@ -9998,7 +10633,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "lime_concrete_powder",
@@ -10007,7 +10643,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "pink_concrete_powder",
@@ -10016,7 +10653,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "gray_concrete_powder",
@@ -10025,7 +10663,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "light_gray_concrete_powder",
@@ -10034,7 +10673,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "cyan_concrete_powder",
@@ -10043,7 +10683,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "purple_concrete_powder",
@@ -10052,7 +10693,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "blue_concrete_powder",
@@ -10061,7 +10703,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "brown_concrete_powder",
@@ -10070,7 +10713,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "green_concrete_powder",
@@ -10079,7 +10723,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "red_concrete_powder",
@@ -10088,7 +10733,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "black_concrete_powder",
@@ -10097,7 +10743,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "turtle_egg",
@@ -10106,7 +10753,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "sniffer_egg",
@@ -10115,7 +10763,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "dried_ghast",
@@ -10124,7 +10773,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "dead_tube_coral_block",
@@ -10133,7 +10783,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "dead_brain_coral_block",
@@ -10142,7 +10793,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "dead_bubble_coral_block",
@@ -10151,7 +10803,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "dead_fire_coral_block",
@@ -10160,7 +10813,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "dead_horn_coral_block",
@@ -10169,7 +10823,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "tube_coral_block",
@@ -10178,7 +10833,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "brain_coral_block",
@@ -10187,7 +10843,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "bubble_coral_block",
@@ -10196,7 +10853,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "fire_coral_block",
@@ -10205,7 +10863,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "horn_coral_block",
@@ -10214,7 +10873,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "tube_coral",
@@ -10223,7 +10883,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "brain_coral",
@@ -10232,7 +10893,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "bubble_coral",
@@ -10241,7 +10903,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "fire_coral",
@@ -10250,7 +10913,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "horn_coral",
@@ -10259,7 +10923,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "dead_brain_coral",
@@ -10268,7 +10933,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "dead_bubble_coral",
@@ -10277,7 +10943,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "dead_fire_coral",
@@ -10286,7 +10953,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "dead_horn_coral",
@@ -10295,7 +10963,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "dead_tube_coral",
@@ -10304,7 +10973,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "tube_coral_fan",
@@ -10313,7 +10983,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "brain_coral_fan",
@@ -10322,7 +10993,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "bubble_coral_fan",
@@ -10331,7 +11003,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "fire_coral_fan",
@@ -10340,7 +11013,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "horn_coral_fan",
@@ -10349,7 +11023,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "dead_tube_coral_fan",
@@ -10358,7 +11033,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "dead_brain_coral_fan",
@@ -10367,7 +11043,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "dead_bubble_coral_fan",
@@ -10376,7 +11053,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "dead_fire_coral_fan",
@@ -10385,7 +11063,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "dead_horn_coral_fan",
@@ -10394,7 +11073,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "blue_ice",
@@ -10403,7 +11083,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "conduit",
@@ -10412,7 +11093,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "polished_granite_stairs",
@@ -10421,7 +11103,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "smooth_red_sandstone_stairs",
@@ -10430,7 +11113,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "mossy_stone_brick_stairs",
@@ -10439,7 +11123,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "polished_diorite_stairs",
@@ -10448,7 +11133,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "mossy_cobblestone_stairs",
@@ -10457,7 +11143,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "end_stone_brick_stairs",
@@ -10466,7 +11153,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "stone_stairs",
@@ -10475,7 +11163,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "smooth_sandstone_stairs",
@@ -10484,7 +11173,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "smooth_quartz_stairs",
@@ -10493,7 +11183,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "granite_stairs",
@@ -10502,7 +11193,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "andesite_stairs",
@@ -10511,7 +11203,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "red_nether_brick_stairs",
@@ -10520,7 +11213,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "polished_andesite_stairs",
@@ -10529,7 +11223,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "diorite_stairs",
@@ -10538,7 +11233,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "cobbled_deepslate_stairs",
@@ -10547,7 +11243,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "polished_deepslate_stairs",
@@ -10556,7 +11253,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "deepslate_brick_stairs",
@@ -10565,7 +11263,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "deepslate_tile_stairs",
@@ -10574,7 +11273,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "polished_granite_slab",
@@ -10583,7 +11283,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "smooth_red_sandstone_slab",
@@ -10592,7 +11293,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "mossy_stone_brick_slab",
@@ -10601,7 +11303,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "polished_diorite_slab",
@@ -10610,7 +11313,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "mossy_cobblestone_slab",
@@ -10619,7 +11323,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "end_stone_brick_slab",
@@ -10628,7 +11333,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "smooth_sandstone_slab",
@@ -10637,7 +11343,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "smooth_quartz_slab",
@@ -10646,7 +11353,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "granite_slab",
@@ -10655,7 +11363,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "andesite_slab",
@@ -10664,7 +11373,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "red_nether_brick_slab",
@@ -10673,7 +11383,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "polished_andesite_slab",
@@ -10682,7 +11393,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "diorite_slab",
@@ -10691,7 +11403,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "cobbled_deepslate_slab",
@@ -10700,7 +11413,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "polished_deepslate_slab",
@@ -10709,7 +11423,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "deepslate_brick_slab",
@@ -10718,7 +11433,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "deepslate_tile_slab",
@@ -10727,7 +11443,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "scaffolding",
@@ -10736,7 +11453,8 @@ true
 "",
 50,
 "",
-true
+true,
+0
 ],
 [
 "redstone",
@@ -10745,7 +11463,8 @@ true
 "",
 0,
 "",
-true
+true,
+1
 ],
 [
 "redstone_torch",
@@ -10754,7 +11473,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "redstone_block",
@@ -10763,7 +11483,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "repeater",
@@ -10772,7 +11493,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "comparator",
@@ -10781,7 +11503,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "piston",
@@ -10790,7 +11513,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "sticky_piston",
@@ -10799,7 +11523,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "slime_block",
@@ -10808,7 +11533,8 @@ true
 "",
 0,
 "",
-true
+true,
+1
 ],
 [
 "honey_block",
@@ -10817,7 +11543,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "observer",
@@ -10826,7 +11553,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "hopper",
@@ -10835,7 +11563,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "dispenser",
@@ -10844,7 +11573,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "dropper",
@@ -10853,7 +11583,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "lectern",
@@ -10862,7 +11593,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "target",
@@ -10871,7 +11603,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "lever",
@@ -10880,7 +11613,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "lightning_rod",
@@ -10889,7 +11623,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "exposed_lightning_rod",
@@ -10898,7 +11633,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "weathered_lightning_rod",
@@ -10907,7 +11643,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "oxidized_lightning_rod",
@@ -10916,7 +11653,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "waxed_lightning_rod",
@@ -10925,7 +11663,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "waxed_exposed_lightning_rod",
@@ -10934,7 +11673,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "waxed_weathered_lightning_rod",
@@ -10943,7 +11683,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "waxed_oxidized_lightning_rod",
@@ -10952,7 +11693,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "daylight_detector",
@@ -10961,7 +11703,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "sculk_sensor",
@@ -10970,7 +11713,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "calibrated_sculk_sensor",
@@ -10979,7 +11723,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "tripwire_hook",
@@ -10988,7 +11733,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "trapped_chest",
@@ -10997,7 +11743,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "tnt",
@@ -11006,7 +11753,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "redstone_lamp",
@@ -11015,7 +11763,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "note_block",
@@ -11024,7 +11773,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "stone_button",
@@ -11033,7 +11783,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "polished_blackstone_button",
@@ -11042,7 +11793,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "oak_button",
@@ -11051,7 +11803,8 @@ true
 "",
 100,
 "",
-true
+true,
+0
 ],
 [
 "spruce_button",
@@ -11060,7 +11813,8 @@ true
 "",
 100,
 "",
-true
+true,
+0
 ],
 [
 "birch_button",
@@ -11069,7 +11823,8 @@ true
 "",
 100,
 "",
-true
+true,
+0
 ],
 [
 "jungle_button",
@@ -11078,7 +11833,8 @@ true
 "",
 100,
 "",
-true
+true,
+0
 ],
 [
 "acacia_button",
@@ -11087,7 +11843,8 @@ true
 "",
 100,
 "",
-true
+true,
+0
 ],
 [
 "cherry_button",
@@ -11096,7 +11853,8 @@ true
 "",
 100,
 "",
-true
+true,
+0
 ],
 [
 "dark_oak_button",
@@ -11105,7 +11863,8 @@ true
 "",
 100,
 "",
-true
+true,
+0
 ],
 [
 "pale_oak_button",
@@ -11114,7 +11873,8 @@ true
 "",
 100,
 "",
-true
+true,
+0
 ],
 [
 "mangrove_button",
@@ -11123,7 +11883,8 @@ true
 "",
 100,
 "",
-true
+true,
+0
 ],
 [
 "bamboo_button",
@@ -11132,7 +11893,8 @@ true
 "",
 100,
 "",
-true
+true,
+0
 ],
 [
 "crimson_button",
@@ -11141,7 +11903,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "warped_button",
@@ -11150,7 +11913,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "stone_pressure_plate",
@@ -11159,7 +11923,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "polished_blackstone_pressure_plate",
@@ -11168,7 +11933,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "light_weighted_pressure_plate",
@@ -11177,7 +11943,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "heavy_weighted_pressure_plate",
@@ -11186,7 +11953,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "oak_pressure_plate",
@@ -11195,7 +11963,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "spruce_pressure_plate",
@@ -11204,7 +11973,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "birch_pressure_plate",
@@ -11213,7 +11983,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "jungle_pressure_plate",
@@ -11222,7 +11993,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "acacia_pressure_plate",
@@ -11231,7 +12003,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "cherry_pressure_plate",
@@ -11240,7 +12013,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "dark_oak_pressure_plate",
@@ -11249,7 +12023,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "pale_oak_pressure_plate",
@@ -11258,7 +12033,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "mangrove_pressure_plate",
@@ -11267,7 +12043,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "bamboo_pressure_plate",
@@ -11276,7 +12053,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "crimson_pressure_plate",
@@ -11285,7 +12063,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "warped_pressure_plate",
@@ -11294,7 +12073,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "iron_door",
@@ -11303,7 +12083,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "oak_door",
@@ -11312,7 +12093,8 @@ true
 "",
 200,
 "",
-true
+true,
+0
 ],
 [
 "spruce_door",
@@ -11321,7 +12103,8 @@ true
 "",
 200,
 "",
-true
+true,
+0
 ],
 [
 "birch_door",
@@ -11330,7 +12113,8 @@ true
 "",
 200,
 "",
-true
+true,
+0
 ],
 [
 "jungle_door",
@@ -11339,7 +12123,8 @@ true
 "",
 200,
 "",
-true
+true,
+0
 ],
 [
 "acacia_door",
@@ -11348,7 +12133,8 @@ true
 "",
 200,
 "",
-true
+true,
+0
 ],
 [
 "cherry_door",
@@ -11357,7 +12143,8 @@ true
 "",
 200,
 "",
-true
+true,
+0
 ],
 [
 "dark_oak_door",
@@ -11366,7 +12153,8 @@ true
 "",
 200,
 "",
-true
+true,
+0
 ],
 [
 "pale_oak_door",
@@ -11375,7 +12163,8 @@ true
 "",
 200,
 "",
-true
+true,
+0
 ],
 [
 "mangrove_door",
@@ -11384,7 +12173,8 @@ true
 "",
 200,
 "",
-true
+true,
+0
 ],
 [
 "bamboo_door",
@@ -11393,7 +12183,8 @@ true
 "",
 200,
 "",
-true
+true,
+0
 ],
 [
 "crimson_door",
@@ -11402,7 +12193,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "warped_door",
@@ -11411,7 +12203,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "copper_door",
@@ -11420,7 +12213,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "exposed_copper_door",
@@ -11429,7 +12223,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "weathered_copper_door",
@@ -11438,7 +12233,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "oxidized_copper_door",
@@ -11447,7 +12243,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "waxed_copper_door",
@@ -11456,7 +12253,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "waxed_exposed_copper_door",
@@ -11465,7 +12263,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "waxed_weathered_copper_door",
@@ -11474,7 +12273,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "waxed_oxidized_copper_door",
@@ -11483,7 +12283,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "iron_trapdoor",
@@ -11492,7 +12293,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "oak_trapdoor",
@@ -11501,7 +12303,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "spruce_trapdoor",
@@ -11510,7 +12313,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "birch_trapdoor",
@@ -11519,7 +12323,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "jungle_trapdoor",
@@ -11528,7 +12333,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "acacia_trapdoor",
@@ -11537,7 +12343,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "cherry_trapdoor",
@@ -11546,7 +12353,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "dark_oak_trapdoor",
@@ -11555,7 +12363,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "pale_oak_trapdoor",
@@ -11564,7 +12373,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "mangrove_trapdoor",
@@ -11573,7 +12383,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "bamboo_trapdoor",
@@ -11582,7 +12393,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "crimson_trapdoor",
@@ -11591,7 +12403,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "warped_trapdoor",
@@ -11600,7 +12413,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "copper_trapdoor",
@@ -11609,7 +12423,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "exposed_copper_trapdoor",
@@ -11618,7 +12433,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "weathered_copper_trapdoor",
@@ -11627,7 +12443,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "oxidized_copper_trapdoor",
@@ -11636,7 +12453,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "waxed_copper_trapdoor",
@@ -11645,7 +12463,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "waxed_exposed_copper_trapdoor",
@@ -11654,7 +12473,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "waxed_weathered_copper_trapdoor",
@@ -11663,7 +12483,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "waxed_oxidized_copper_trapdoor",
@@ -11672,7 +12493,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "oak_fence_gate",
@@ -11681,7 +12503,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "spruce_fence_gate",
@@ -11690,7 +12513,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "birch_fence_gate",
@@ -11699,7 +12523,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "jungle_fence_gate",
@@ -11708,7 +12533,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "acacia_fence_gate",
@@ -11717,7 +12543,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "cherry_fence_gate",
@@ -11726,7 +12553,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "dark_oak_fence_gate",
@@ -11735,7 +12563,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "pale_oak_fence_gate",
@@ -11744,7 +12573,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "mangrove_fence_gate",
@@ -11753,7 +12583,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "bamboo_fence_gate",
@@ -11762,7 +12593,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "crimson_fence_gate",
@@ -11771,7 +12603,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "warped_fence_gate",
@@ -11780,7 +12613,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "powered_rail",
@@ -11789,7 +12623,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "detector_rail",
@@ -11798,7 +12633,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "rail",
@@ -11807,7 +12643,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "activator_rail",
@@ -11816,7 +12653,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "saddle",
@@ -11825,7 +12663,8 @@ true
 "saddle",
 0,
 "",
-true
+true,
+0
 ],
 [
 "white_harness",
@@ -11834,7 +12673,8 @@ true
 "body",
 0,
 "",
-true
+true,
+0
 ],
 [
 "orange_harness",
@@ -11843,7 +12683,8 @@ true
 "body",
 0,
 "",
-true
+true,
+0
 ],
 [
 "magenta_harness",
@@ -11852,7 +12693,8 @@ true
 "body",
 0,
 "",
-true
+true,
+0
 ],
 [
 "light_blue_harness",
@@ -11861,7 +12703,8 @@ true
 "body",
 0,
 "",
-true
+true,
+0
 ],
 [
 "yellow_harness",
@@ -11870,7 +12713,8 @@ true
 "body",
 0,
 "",
-true
+true,
+0
 ],
 [
 "lime_harness",
@@ -11879,7 +12723,8 @@ true
 "body",
 0,
 "",
-true
+true,
+0
 ],
 [
 "pink_harness",
@@ -11888,7 +12733,8 @@ true
 "body",
 0,
 "",
-true
+true,
+0
 ],
 [
 "gray_harness",
@@ -11897,7 +12743,8 @@ true
 "body",
 0,
 "",
-true
+true,
+0
 ],
 [
 "light_gray_harness",
@@ -11906,7 +12753,8 @@ true
 "body",
 0,
 "",
-true
+true,
+0
 ],
 [
 "cyan_harness",
@@ -11915,7 +12763,8 @@ true
 "body",
 0,
 "",
-true
+true,
+0
 ],
 [
 "purple_harness",
@@ -11924,7 +12773,8 @@ true
 "body",
 0,
 "",
-true
+true,
+0
 ],
 [
 "blue_harness",
@@ -11933,7 +12783,8 @@ true
 "body",
 0,
 "",
-true
+true,
+0
 ],
 [
 "brown_harness",
@@ -11942,7 +12793,8 @@ true
 "body",
 0,
 "",
-true
+true,
+0
 ],
 [
 "green_harness",
@@ -11951,7 +12803,8 @@ true
 "body",
 0,
 "",
-true
+true,
+0
 ],
 [
 "red_harness",
@@ -11960,7 +12813,8 @@ true
 "body",
 0,
 "",
-true
+true,
+0
 ],
 [
 "black_harness",
@@ -11969,7 +12823,8 @@ true
 "body",
 0,
 "",
-true
+true,
+0
 ],
 [
 "minecart",
@@ -11978,7 +12833,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "chest_minecart",
@@ -11987,7 +12843,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "furnace_minecart",
@@ -11996,7 +12853,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "tnt_minecart",
@@ -12005,7 +12863,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "hopper_minecart",
@@ -12014,7 +12873,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "carrot_on_a_stick",
@@ -12023,7 +12883,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "warped_fungus_on_a_stick",
@@ -12032,7 +12893,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "phantom_membrane",
@@ -12041,7 +12903,8 @@ true
 "",
 0,
 "",
-true
+true,
+1
 ],
 [
 "elytra",
@@ -12050,7 +12913,8 @@ true
 "chest",
 0,
 "",
-true
+true,
+0
 ],
 [
 "oak_boat",
@@ -12059,7 +12923,8 @@ true
 "",
 1200,
 "",
-true
+true,
+0
 ],
 [
 "oak_chest_boat",
@@ -12068,7 +12933,8 @@ true
 "",
 1200,
 "",
-true
+true,
+0
 ],
 [
 "spruce_boat",
@@ -12077,7 +12943,8 @@ true
 "",
 1200,
 "",
-true
+true,
+0
 ],
 [
 "spruce_chest_boat",
@@ -12086,7 +12953,8 @@ true
 "",
 1200,
 "",
-true
+true,
+0
 ],
 [
 "birch_boat",
@@ -12095,7 +12963,8 @@ true
 "",
 1200,
 "",
-true
+true,
+0
 ],
 [
 "birch_chest_boat",
@@ -12104,7 +12973,8 @@ true
 "",
 1200,
 "",
-true
+true,
+0
 ],
 [
 "jungle_boat",
@@ -12113,7 +12983,8 @@ true
 "",
 1200,
 "",
-true
+true,
+0
 ],
 [
 "jungle_chest_boat",
@@ -12122,7 +12993,8 @@ true
 "",
 1200,
 "",
-true
+true,
+0
 ],
 [
 "acacia_boat",
@@ -12131,7 +13003,8 @@ true
 "",
 1200,
 "",
-true
+true,
+0
 ],
 [
 "acacia_chest_boat",
@@ -12140,7 +13013,8 @@ true
 "",
 1200,
 "",
-true
+true,
+0
 ],
 [
 "cherry_boat",
@@ -12149,7 +13023,8 @@ true
 "",
 1200,
 "",
-true
+true,
+0
 ],
 [
 "cherry_chest_boat",
@@ -12158,7 +13033,8 @@ true
 "",
 1200,
 "",
-true
+true,
+0
 ],
 [
 "dark_oak_boat",
@@ -12167,7 +13043,8 @@ true
 "",
 1200,
 "",
-true
+true,
+0
 ],
 [
 "dark_oak_chest_boat",
@@ -12176,7 +13053,8 @@ true
 "",
 1200,
 "",
-true
+true,
+0
 ],
 [
 "pale_oak_boat",
@@ -12185,7 +13063,8 @@ true
 "",
 1200,
 "",
-true
+true,
+0
 ],
 [
 "pale_oak_chest_boat",
@@ -12194,7 +13073,8 @@ true
 "",
 1200,
 "",
-true
+true,
+0
 ],
 [
 "mangrove_boat",
@@ -12203,7 +13083,8 @@ true
 "",
 1200,
 "",
-true
+true,
+0
 ],
 [
 "mangrove_chest_boat",
@@ -12212,7 +13093,8 @@ true
 "",
 1200,
 "",
-true
+true,
+0
 ],
 [
 "bamboo_raft",
@@ -12221,7 +13103,8 @@ true
 "",
 1200,
 "",
-true
+true,
+0
 ],
 [
 "bamboo_chest_raft",
@@ -12230,7 +13113,8 @@ true
 "",
 1200,
 "",
-true
+true,
+0
 ],
 [
 "structure_block",
@@ -12239,7 +13123,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "jigsaw",
@@ -12248,7 +13133,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "test_block",
@@ -12257,7 +13143,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "test_instance_block",
@@ -12266,7 +13153,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "turtle_helmet",
@@ -12275,7 +13163,8 @@ true
 "head",
 0,
 "",
-true
+true,
+1
 ],
 [
 "turtle_scute",
@@ -12284,7 +13173,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "armadillo_scute",
@@ -12293,7 +13183,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "wolf_armor",
@@ -12302,7 +13193,8 @@ true
 "body",
 0,
 "",
-true
+true,
+0
 ],
 [
 "flint_and_steel",
@@ -12311,7 +13203,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "bowl",
@@ -12320,7 +13213,8 @@ true
 "",
 100,
 "",
-true
+true,
+0
 ],
 [
 "apple",
@@ -12329,7 +13223,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "bow",
@@ -12338,7 +13233,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "arrow",
@@ -12347,7 +13243,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "coal",
@@ -12356,7 +13253,8 @@ true
 "",
 1600,
 "",
-true
+true,
+0
 ],
 [
 "charcoal",
@@ -12365,7 +13263,8 @@ true
 "",
 1600,
 "",
-true
+true,
+0
 ],
 [
 "diamond",
@@ -12374,7 +13273,8 @@ true
 "",
 0,
 "",
-true
+true,
+4
 ],
 [
 "emerald",
@@ -12383,7 +13283,8 @@ true
 "",
 0,
 "",
-true
+true,
+4
 ],
 [
 "lapis_lazuli",
@@ -12392,7 +13293,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "quartz",
@@ -12401,7 +13303,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "amethyst_shard",
@@ -12410,7 +13313,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "raw_iron",
@@ -12419,7 +13323,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "iron_ingot",
@@ -12428,7 +13333,8 @@ true
 "",
 0,
 "",
-true
+true,
+4
 ],
 [
 "raw_copper",
@@ -12437,7 +13343,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "copper_ingot",
@@ -12446,7 +13353,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "raw_gold",
@@ -12455,7 +13363,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "gold_ingot",
@@ -12464,7 +13373,8 @@ true
 "",
 0,
 "",
-true
+true,
+4
 ],
 [
 "netherite_ingot",
@@ -12473,7 +13383,8 @@ true
 "",
 0,
 "",
-true
+true,
+4
 ],
 [
 "netherite_scrap",
@@ -12482,7 +13393,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "wooden_sword",
@@ -12491,7 +13403,8 @@ true
 "",
 200,
 "",
-true
+true,
+0
 ],
 [
 "wooden_shovel",
@@ -12500,7 +13413,8 @@ true
 "",
 200,
 "",
-true
+true,
+0
 ],
 [
 "wooden_pickaxe",
@@ -12509,7 +13423,8 @@ true
 "",
 200,
 "",
-true
+true,
+0
 ],
 [
 "wooden_axe",
@@ -12518,7 +13433,8 @@ true
 "",
 200,
 "",
-true
+true,
+0
 ],
 [
 "wooden_hoe",
@@ -12527,7 +13443,8 @@ true
 "",
 200,
 "",
-true
+true,
+0
 ],
 [
 "copper_sword",
@@ -12536,7 +13453,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "copper_shovel",
@@ -12545,7 +13463,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "copper_pickaxe",
@@ -12554,7 +13473,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "copper_axe",
@@ -12563,7 +13483,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "copper_hoe",
@@ -12572,7 +13493,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "stone_sword",
@@ -12581,7 +13503,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "stone_shovel",
@@ -12590,7 +13513,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "stone_pickaxe",
@@ -12599,7 +13523,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "stone_axe",
@@ -12608,7 +13533,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "stone_hoe",
@@ -12617,7 +13543,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "golden_sword",
@@ -12626,7 +13553,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "golden_shovel",
@@ -12635,7 +13563,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "golden_pickaxe",
@@ -12644,7 +13573,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "golden_axe",
@@ -12653,7 +13583,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "golden_hoe",
@@ -12662,7 +13593,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "iron_sword",
@@ -12671,7 +13603,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "iron_shovel",
@@ -12680,7 +13613,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "iron_pickaxe",
@@ -12689,7 +13623,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "iron_axe",
@@ -12698,7 +13633,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "iron_hoe",
@@ -12707,7 +13643,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "diamond_sword",
@@ -12716,7 +13653,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "diamond_shovel",
@@ -12725,7 +13663,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "diamond_pickaxe",
@@ -12734,7 +13673,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "diamond_axe",
@@ -12743,7 +13683,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "diamond_hoe",
@@ -12752,7 +13693,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "netherite_sword",
@@ -12761,7 +13703,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "netherite_shovel",
@@ -12770,7 +13713,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "netherite_pickaxe",
@@ -12779,7 +13723,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "netherite_axe",
@@ -12788,7 +13733,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "netherite_hoe",
@@ -12797,7 +13743,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "stick",
@@ -12806,7 +13753,8 @@ true
 "",
 100,
 "",
-true
+true,
+0
 ],
 [
 "mushroom_stew",
@@ -12815,7 +13763,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "string",
@@ -12824,7 +13773,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "feather",
@@ -12833,7 +13783,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "gunpowder",
@@ -12842,7 +13793,8 @@ true
 "",
 0,
 "",
-true
+true,
+1
 ],
 [
 "wheat_seeds",
@@ -12851,7 +13803,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "wheat",
@@ -12860,7 +13813,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "bread",
@@ -12869,7 +13823,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "leather_helmet",
@@ -12878,7 +13833,8 @@ true
 "head",
 0,
 "",
-true
+true,
+0
 ],
 [
 "leather_chestplate",
@@ -12887,7 +13843,8 @@ true
 "chest",
 0,
 "",
-true
+true,
+0
 ],
 [
 "leather_leggings",
@@ -12896,7 +13853,8 @@ true
 "legs",
 0,
 "",
-true
+true,
+0
 ],
 [
 "leather_boots",
@@ -12905,7 +13863,8 @@ true
 "feet",
 0,
 "",
-true
+true,
+0
 ],
 [
 "copper_helmet",
@@ -12914,7 +13873,8 @@ true
 "head",
 0,
 "",
-true
+true,
+0
 ],
 [
 "copper_chestplate",
@@ -12923,7 +13883,8 @@ true
 "chest",
 0,
 "",
-true
+true,
+0
 ],
 [
 "copper_leggings",
@@ -12932,7 +13893,8 @@ true
 "legs",
 0,
 "",
-true
+true,
+0
 ],
 [
 "copper_boots",
@@ -12941,7 +13903,8 @@ true
 "feet",
 0,
 "",
-true
+true,
+0
 ],
 [
 "chainmail_helmet",
@@ -12950,7 +13913,8 @@ true
 "head",
 0,
 "",
-true
+true,
+0
 ],
 [
 "chainmail_chestplate",
@@ -12959,7 +13923,8 @@ true
 "chest",
 0,
 "",
-true
+true,
+0
 ],
 [
 "chainmail_leggings",
@@ -12968,7 +13933,8 @@ true
 "legs",
 0,
 "",
-true
+true,
+0
 ],
 [
 "chainmail_boots",
@@ -12977,7 +13943,8 @@ true
 "feet",
 0,
 "",
-true
+true,
+0
 ],
 [
 "iron_helmet",
@@ -12986,7 +13953,8 @@ true
 "head",
 0,
 "",
-true
+true,
+0
 ],
 [
 "iron_chestplate",
@@ -12995,7 +13963,8 @@ true
 "chest",
 0,
 "",
-true
+true,
+0
 ],
 [
 "iron_leggings",
@@ -13004,7 +13973,8 @@ true
 "legs",
 0,
 "",
-true
+true,
+0
 ],
 [
 "iron_boots",
@@ -13013,7 +13983,8 @@ true
 "feet",
 0,
 "",
-true
+true,
+0
 ],
 [
 "diamond_helmet",
@@ -13022,7 +13993,8 @@ true
 "head",
 0,
 "",
-true
+true,
+0
 ],
 [
 "diamond_chestplate",
@@ -13031,7 +14003,8 @@ true
 "chest",
 0,
 "",
-true
+true,
+0
 ],
 [
 "diamond_leggings",
@@ -13040,7 +14013,8 @@ true
 "legs",
 0,
 "",
-true
+true,
+0
 ],
 [
 "diamond_boots",
@@ -13049,7 +14023,8 @@ true
 "feet",
 0,
 "",
-true
+true,
+0
 ],
 [
 "golden_helmet",
@@ -13058,7 +14033,8 @@ true
 "head",
 0,
 "",
-true
+true,
+0
 ],
 [
 "golden_chestplate",
@@ -13067,7 +14043,8 @@ true
 "chest",
 0,
 "",
-true
+true,
+0
 ],
 [
 "golden_leggings",
@@ -13076,7 +14053,8 @@ true
 "legs",
 0,
 "",
-true
+true,
+0
 ],
 [
 "golden_boots",
@@ -13085,7 +14063,8 @@ true
 "feet",
 0,
 "",
-true
+true,
+0
 ],
 [
 "netherite_helmet",
@@ -13094,7 +14073,8 @@ true
 "head",
 0,
 "",
-true
+true,
+0
 ],
 [
 "netherite_chestplate",
@@ -13103,7 +14083,8 @@ true
 "chest",
 0,
 "",
-true
+true,
+0
 ],
 [
 "netherite_leggings",
@@ -13112,7 +14093,8 @@ true
 "legs",
 0,
 "",
-true
+true,
+0
 ],
 [
 "netherite_boots",
@@ -13121,7 +14103,8 @@ true
 "feet",
 0,
 "",
-true
+true,
+0
 ],
 [
 "flint",
@@ -13130,7 +14113,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "porkchop",
@@ -13139,7 +14123,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "cooked_porkchop",
@@ -13148,7 +14133,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "painting",
@@ -13157,7 +14143,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "golden_apple",
@@ -13166,7 +14153,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "enchanted_golden_apple",
@@ -13175,7 +14163,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "oak_sign",
@@ -13184,7 +14173,8 @@ true
 "",
 200,
 "",
-true
+true,
+0
 ],
 [
 "spruce_sign",
@@ -13193,7 +14183,8 @@ true
 "",
 200,
 "",
-true
+true,
+0
 ],
 [
 "birch_sign",
@@ -13202,7 +14193,8 @@ true
 "",
 200,
 "",
-true
+true,
+0
 ],
 [
 "jungle_sign",
@@ -13211,7 +14203,8 @@ true
 "",
 200,
 "",
-true
+true,
+0
 ],
 [
 "acacia_sign",
@@ -13220,7 +14213,8 @@ true
 "",
 200,
 "",
-true
+true,
+0
 ],
 [
 "cherry_sign",
@@ -13229,7 +14223,8 @@ true
 "",
 200,
 "",
-true
+true,
+0
 ],
 [
 "dark_oak_sign",
@@ -13238,7 +14233,8 @@ true
 "",
 200,
 "",
-true
+true,
+0
 ],
 [
 "pale_oak_sign",
@@ -13247,7 +14243,8 @@ true
 "",
 200,
 "",
-true
+true,
+0
 ],
 [
 "mangrove_sign",
@@ -13256,7 +14253,8 @@ true
 "",
 200,
 "",
-true
+true,
+0
 ],
 [
 "bamboo_sign",
@@ -13265,7 +14263,8 @@ true
 "",
 200,
 "",
-true
+true,
+0
 ],
 [
 "crimson_sign",
@@ -13274,7 +14273,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "warped_sign",
@@ -13283,7 +14283,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "oak_hanging_sign",
@@ -13292,7 +14293,8 @@ true
 "",
 800,
 "",
-true
+true,
+0
 ],
 [
 "spruce_hanging_sign",
@@ -13301,7 +14303,8 @@ true
 "",
 800,
 "",
-true
+true,
+0
 ],
 [
 "birch_hanging_sign",
@@ -13310,7 +14313,8 @@ true
 "",
 800,
 "",
-true
+true,
+0
 ],
 [
 "jungle_hanging_sign",
@@ -13319,7 +14323,8 @@ true
 "",
 800,
 "",
-true
+true,
+0
 ],
 [
 "acacia_hanging_sign",
@@ -13328,7 +14333,8 @@ true
 "",
 800,
 "",
-true
+true,
+0
 ],
 [
 "cherry_hanging_sign",
@@ -13337,7 +14343,8 @@ true
 "",
 800,
 "",
-true
+true,
+0
 ],
 [
 "dark_oak_hanging_sign",
@@ -13346,7 +14353,8 @@ true
 "",
 800,
 "",
-true
+true,
+0
 ],
 [
 "pale_oak_hanging_sign",
@@ -13355,7 +14363,8 @@ true
 "",
 800,
 "",
-true
+true,
+0
 ],
 [
 "mangrove_hanging_sign",
@@ -13364,7 +14373,8 @@ true
 "",
 800,
 "",
-true
+true,
+0
 ],
 [
 "bamboo_hanging_sign",
@@ -13373,7 +14383,8 @@ true
 "",
 800,
 "",
-true
+true,
+0
 ],
 [
 "crimson_hanging_sign",
@@ -13382,7 +14393,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "warped_hanging_sign",
@@ -13391,7 +14403,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "bucket",
@@ -13400,7 +14413,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "water_bucket",
@@ -13409,7 +14423,8 @@ true
 "",
 0,
 "bucket",
-true
+true,
+0
 ],
 [
 "lava_bucket",
@@ -13418,7 +14433,8 @@ true
 "",
 20000,
 "bucket",
-true
+true,
+0
 ],
 [
 "powder_snow_bucket",
@@ -13427,7 +14443,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "snowball",
@@ -13436,7 +14453,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "leather",
@@ -13445,7 +14463,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "milk_bucket",
@@ -13454,7 +14473,8 @@ true
 "",
 0,
 "bucket",
-true
+true,
+0
 ],
 [
 "pufferfish_bucket",
@@ -13463,7 +14483,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "salmon_bucket",
@@ -13472,7 +14493,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "cod_bucket",
@@ -13481,7 +14503,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "tropical_fish_bucket",
@@ -13490,7 +14513,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "axolotl_bucket",
@@ -13499,7 +14523,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "tadpole_bucket",
@@ -13508,7 +14533,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "brick",
@@ -13517,7 +14543,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "clay_ball",
@@ -13526,7 +14553,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "dried_kelp_block",
@@ -13535,7 +14563,8 @@ true
 "",
 4001,
 "",
-true
+true,
+0
 ],
 [
 "paper",
@@ -13544,7 +14573,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "book",
@@ -13553,7 +14583,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "slime_ball",
@@ -13562,7 +14593,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "egg",
@@ -13571,7 +14603,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "blue_egg",
@@ -13580,7 +14613,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "brown_egg",
@@ -13589,7 +14623,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "compass",
@@ -13598,7 +14633,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "recovery_compass",
@@ -13607,7 +14643,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "bundle",
@@ -13616,7 +14653,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "white_bundle",
@@ -13625,7 +14663,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "orange_bundle",
@@ -13634,7 +14673,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "magenta_bundle",
@@ -13643,7 +14683,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "light_blue_bundle",
@@ -13652,7 +14693,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "yellow_bundle",
@@ -13661,7 +14703,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "lime_bundle",
@@ -13670,7 +14713,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "pink_bundle",
@@ -13679,7 +14723,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "gray_bundle",
@@ -13688,7 +14733,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "light_gray_bundle",
@@ -13697,7 +14743,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "cyan_bundle",
@@ -13706,7 +14753,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "purple_bundle",
@@ -13715,7 +14763,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "blue_bundle",
@@ -13724,7 +14773,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "brown_bundle",
@@ -13733,7 +14783,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "green_bundle",
@@ -13742,7 +14793,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "red_bundle",
@@ -13751,7 +14803,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "black_bundle",
@@ -13760,7 +14813,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "fishing_rod",
@@ -13769,7 +14823,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "clock",
@@ -13778,7 +14833,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "spyglass",
@@ -13787,7 +14843,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "glowstone_dust",
@@ -13796,7 +14853,8 @@ true
 "",
 0,
 "",
-true
+true,
+1
 ],
 [
 "cod",
@@ -13805,7 +14863,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "salmon",
@@ -13814,7 +14873,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "tropical_fish",
@@ -13823,7 +14883,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "pufferfish",
@@ -13832,7 +14893,8 @@ true
 "",
 0,
 "",
-true
+true,
+1
 ],
 [
 "cooked_cod",
@@ -13841,7 +14903,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "cooked_salmon",
@@ -13850,7 +14913,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "ink_sac",
@@ -13859,7 +14923,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "glow_ink_sac",
@@ -13868,7 +14933,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "cocoa_beans",
@@ -13877,7 +14943,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "white_dye",
@@ -13886,7 +14953,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "orange_dye",
@@ -13895,7 +14963,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "magenta_dye",
@@ -13904,7 +14973,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "light_blue_dye",
@@ -13913,7 +14983,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "yellow_dye",
@@ -13922,7 +14993,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "lime_dye",
@@ -13931,7 +15003,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "pink_dye",
@@ -13940,7 +15013,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "gray_dye",
@@ -13949,7 +15023,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "light_gray_dye",
@@ -13958,7 +15033,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "cyan_dye",
@@ -13967,7 +15043,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "purple_dye",
@@ -13976,7 +15053,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "blue_dye",
@@ -13985,7 +15063,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "brown_dye",
@@ -13994,7 +15073,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "green_dye",
@@ -14003,7 +15083,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "red_dye",
@@ -14012,7 +15093,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "black_dye",
@@ -14021,7 +15103,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "bone_meal",
@@ -14030,7 +15113,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "bone",
@@ -14039,7 +15123,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "sugar",
@@ -14048,7 +15133,8 @@ true
 "",
 0,
 "",
-true
+true,
+1
 ],
 [
 "cake",
@@ -14057,7 +15143,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "white_bed",
@@ -14066,7 +15153,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "orange_bed",
@@ -14075,7 +15163,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "magenta_bed",
@@ -14084,7 +15173,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "light_blue_bed",
@@ -14093,7 +15183,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "yellow_bed",
@@ -14102,7 +15193,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "lime_bed",
@@ -14111,7 +15203,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "pink_bed",
@@ -14120,7 +15213,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "gray_bed",
@@ -14129,7 +15223,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "light_gray_bed",
@@ -14138,7 +15233,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "cyan_bed",
@@ -14147,7 +15243,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "purple_bed",
@@ -14156,7 +15253,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "blue_bed",
@@ -14165,7 +15263,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "brown_bed",
@@ -14174,7 +15273,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "green_bed",
@@ -14183,7 +15283,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "red_bed",
@@ -14192,7 +15293,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "black_bed",
@@ -14201,7 +15303,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "cookie",
@@ -14210,7 +15313,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "crafter",
@@ -14219,7 +15323,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "filled_map",
@@ -14228,7 +15333,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "shears",
@@ -14237,7 +15343,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "melon_slice",
@@ -14246,7 +15353,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "dried_kelp",
@@ -14255,7 +15363,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "pumpkin_seeds",
@@ -14264,7 +15373,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "melon_seeds",
@@ -14273,7 +15383,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "beef",
@@ -14282,7 +15393,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "cooked_beef",
@@ -14291,7 +15403,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "chicken",
@@ -14300,7 +15413,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "cooked_chicken",
@@ -14309,7 +15423,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "rotten_flesh",
@@ -14318,7 +15433,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "ender_pearl",
@@ -14327,7 +15443,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "blaze_rod",
@@ -14336,7 +15453,8 @@ true
 "",
 2400,
 "",
-true
+true,
+0
 ],
 [
 "ghast_tear",
@@ -14345,7 +15463,8 @@ true
 "",
 0,
 "",
-true
+true,
+1
 ],
 [
 "gold_nugget",
@@ -14354,7 +15473,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "nether_wart",
@@ -14363,7 +15483,8 @@ true
 "",
 0,
 "",
-true
+true,
+1
 ],
 [
 "glass_bottle",
@@ -14372,7 +15493,8 @@ true
 "",
 0,
 "",
-true
+true,
+8
 ],
 [
 "potion",
@@ -14381,7 +15503,8 @@ true
 "",
 0,
 "",
-true
+true,
+8
 ],
 [
 "spider_eye",
@@ -14390,7 +15513,8 @@ true
 "",
 0,
 "",
-true
+true,
+1
 ],
 [
 "fermented_spider_eye",
@@ -14399,7 +15523,8 @@ true
 "",
 0,
 "",
-true
+true,
+1
 ],
 [
 "blaze_powder",
@@ -14408,7 +15533,8 @@ true
 "",
 0,
 "",
-true
+true,
+3
 ],
 [
 "magma_cream",
@@ -14417,7 +15543,8 @@ true
 "",
 0,
 "",
-true
+true,
+1
 ],
 [
 "brewing_stand",
@@ -14426,7 +15553,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "cauldron",
@@ -14435,7 +15563,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "ender_eye",
@@ -14444,7 +15573,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "glistering_melon_slice",
@@ -14453,7 +15583,8 @@ true
 "",
 0,
 "",
-true
+true,
+1
 ],
 [
 "chicken_spawn_egg",
@@ -14462,7 +15593,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "cow_spawn_egg",
@@ -14471,7 +15603,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "pig_spawn_egg",
@@ -14480,7 +15613,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "sheep_spawn_egg",
@@ -14489,7 +15623,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "camel_spawn_egg",
@@ -14498,7 +15633,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "donkey_spawn_egg",
@@ -14507,7 +15643,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "horse_spawn_egg",
@@ -14516,7 +15653,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "mule_spawn_egg",
@@ -14525,7 +15663,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "cat_spawn_egg",
@@ -14534,7 +15673,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "parrot_spawn_egg",
@@ -14543,7 +15683,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "wolf_spawn_egg",
@@ -14552,7 +15693,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "armadillo_spawn_egg",
@@ -14561,7 +15703,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "bat_spawn_egg",
@@ -14570,7 +15713,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "bee_spawn_egg",
@@ -14579,7 +15723,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "fox_spawn_egg",
@@ -14588,7 +15733,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "goat_spawn_egg",
@@ -14597,7 +15743,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "llama_spawn_egg",
@@ -14606,7 +15753,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "ocelot_spawn_egg",
@@ -14615,7 +15763,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "panda_spawn_egg",
@@ -14624,7 +15773,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "polar_bear_spawn_egg",
@@ -14633,7 +15783,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "rabbit_spawn_egg",
@@ -14642,7 +15793,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "axolotl_spawn_egg",
@@ -14651,7 +15803,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "cod_spawn_egg",
@@ -14660,7 +15813,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "dolphin_spawn_egg",
@@ -14669,7 +15823,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "frog_spawn_egg",
@@ -14678,7 +15833,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "glow_squid_spawn_egg",
@@ -14687,7 +15843,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "nautilus_spawn_egg",
@@ -14696,7 +15853,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "pufferfish_spawn_egg",
@@ -14705,7 +15863,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "salmon_spawn_egg",
@@ -14714,7 +15873,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "squid_spawn_egg",
@@ -14723,7 +15883,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "tadpole_spawn_egg",
@@ -14732,7 +15893,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "tropical_fish_spawn_egg",
@@ -14741,7 +15903,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "turtle_spawn_egg",
@@ -14750,7 +15913,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "allay_spawn_egg",
@@ -14759,7 +15923,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "mooshroom_spawn_egg",
@@ -14768,7 +15933,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "sniffer_spawn_egg",
@@ -14777,7 +15943,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "copper_golem_spawn_egg",
@@ -14786,7 +15953,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "iron_golem_spawn_egg",
@@ -14795,7 +15963,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "snow_golem_spawn_egg",
@@ -14804,7 +15973,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "trader_llama_spawn_egg",
@@ -14813,7 +15983,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "villager_spawn_egg",
@@ -14822,7 +15993,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "wandering_trader_spawn_egg",
@@ -14831,7 +16003,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "bogged_spawn_egg",
@@ -14840,7 +16013,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "camel_husk_spawn_egg",
@@ -14849,7 +16023,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "drowned_spawn_egg",
@@ -14858,7 +16033,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "husk_spawn_egg",
@@ -14867,7 +16043,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "parched_spawn_egg",
@@ -14876,7 +16053,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "skeleton_spawn_egg",
@@ -14885,7 +16063,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "skeleton_horse_spawn_egg",
@@ -14894,7 +16073,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "stray_spawn_egg",
@@ -14903,7 +16083,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "wither_spawn_egg",
@@ -14912,7 +16093,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "wither_skeleton_spawn_egg",
@@ -14921,7 +16103,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "zombie_spawn_egg",
@@ -14930,7 +16113,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "zombie_horse_spawn_egg",
@@ -14939,7 +16123,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "zombie_nautilus_spawn_egg",
@@ -14948,7 +16133,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "zombie_villager_spawn_egg",
@@ -14957,7 +16143,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "cave_spider_spawn_egg",
@@ -14966,7 +16153,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "spider_spawn_egg",
@@ -14975,7 +16163,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "breeze_spawn_egg",
@@ -14984,7 +16173,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "creaking_spawn_egg",
@@ -14993,7 +16183,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "creeper_spawn_egg",
@@ -15002,7 +16193,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "elder_guardian_spawn_egg",
@@ -15011,7 +16203,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "guardian_spawn_egg",
@@ -15020,7 +16213,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "phantom_spawn_egg",
@@ -15029,7 +16223,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "silverfish_spawn_egg",
@@ -15038,7 +16233,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "slime_spawn_egg",
@@ -15047,7 +16243,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "warden_spawn_egg",
@@ -15056,7 +16253,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "witch_spawn_egg",
@@ -15065,7 +16263,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "evoker_spawn_egg",
@@ -15074,7 +16273,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "pillager_spawn_egg",
@@ -15083,7 +16283,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "ravager_spawn_egg",
@@ -15092,7 +16293,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "vindicator_spawn_egg",
@@ -15101,7 +16303,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "vex_spawn_egg",
@@ -15110,7 +16313,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "blaze_spawn_egg",
@@ -15119,7 +16323,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "ghast_spawn_egg",
@@ -15128,7 +16333,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "happy_ghast_spawn_egg",
@@ -15137,7 +16343,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "hoglin_spawn_egg",
@@ -15146,7 +16353,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "magma_cube_spawn_egg",
@@ -15155,7 +16363,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "piglin_spawn_egg",
@@ -15164,7 +16373,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "piglin_brute_spawn_egg",
@@ -15173,7 +16383,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "strider_spawn_egg",
@@ -15182,7 +16393,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "zoglin_spawn_egg",
@@ -15191,7 +16403,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "zombified_piglin_spawn_egg",
@@ -15200,7 +16413,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "ender_dragon_spawn_egg",
@@ -15209,7 +16423,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "enderman_spawn_egg",
@@ -15218,7 +16433,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "endermite_spawn_egg",
@@ -15227,7 +16443,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "shulker_spawn_egg",
@@ -15236,7 +16453,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "experience_bottle",
@@ -15245,7 +16463,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "fire_charge",
@@ -15254,7 +16473,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "wind_charge",
@@ -15263,7 +16483,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "writable_book",
@@ -15272,7 +16493,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "written_book",
@@ -15281,7 +16503,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "breeze_rod",
@@ -15290,7 +16513,8 @@ true
 "",
 0,
 "",
-true
+true,
+1
 ],
 [
 "mace",
@@ -15299,7 +16523,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "item_frame",
@@ -15308,7 +16533,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "glow_item_frame",
@@ -15317,7 +16543,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "flower_pot",
@@ -15326,7 +16553,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "carrot",
@@ -15335,7 +16563,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "potato",
@@ -15344,7 +16573,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "baked_potato",
@@ -15353,7 +16583,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "poisonous_potato",
@@ -15362,7 +16593,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "map",
@@ -15371,7 +16603,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "golden_carrot",
@@ -15380,7 +16613,8 @@ true
 "",
 0,
 "",
-true
+true,
+1
 ],
 [
 "skeleton_skull",
@@ -15389,7 +16623,8 @@ true
 "head",
 0,
 "",
-true
+true,
+0
 ],
 [
 "wither_skeleton_skull",
@@ -15398,7 +16633,8 @@ true
 "head",
 0,
 "",
-true
+true,
+0
 ],
 [
 "player_head",
@@ -15407,7 +16643,8 @@ true
 "head",
 0,
 "",
-true
+true,
+0
 ],
 [
 "zombie_head",
@@ -15416,7 +16653,8 @@ true
 "head",
 0,
 "",
-true
+true,
+0
 ],
 [
 "creeper_head",
@@ -15425,7 +16663,8 @@ true
 "head",
 0,
 "",
-true
+true,
+0
 ],
 [
 "dragon_head",
@@ -15434,7 +16673,8 @@ true
 "head",
 0,
 "",
-true
+true,
+0
 ],
 [
 "piglin_head",
@@ -15443,7 +16683,8 @@ true
 "head",
 0,
 "",
-true
+true,
+0
 ],
 [
 "nether_star",
@@ -15452,7 +16693,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "pumpkin_pie",
@@ -15461,7 +16703,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "firework_rocket",
@@ -15470,7 +16713,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "firework_star",
@@ -15479,7 +16723,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "enchanted_book",
@@ -15488,7 +16733,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "nether_brick",
@@ -15497,7 +16743,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "resin_brick",
@@ -15506,7 +16753,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "prismarine_shard",
@@ -15515,7 +16763,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "prismarine_crystals",
@@ -15524,7 +16773,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "rabbit",
@@ -15533,7 +16783,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "cooked_rabbit",
@@ -15542,7 +16793,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "rabbit_stew",
@@ -15551,7 +16803,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "rabbit_foot",
@@ -15560,7 +16813,8 @@ true
 "",
 0,
 "",
-true
+true,
+1
 ],
 [
 "rabbit_hide",
@@ -15569,7 +16823,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "armor_stand",
@@ -15578,7 +16833,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "copper_horse_armor",
@@ -15587,7 +16843,8 @@ true
 "body",
 0,
 "",
-true
+true,
+0
 ],
 [
 "iron_horse_armor",
@@ -15596,7 +16853,8 @@ true
 "body",
 0,
 "",
-true
+true,
+0
 ],
 [
 "golden_horse_armor",
@@ -15605,7 +16863,8 @@ true
 "body",
 0,
 "",
-true
+true,
+0
 ],
 [
 "diamond_horse_armor",
@@ -15614,7 +16873,8 @@ true
 "body",
 0,
 "",
-true
+true,
+0
 ],
 [
 "netherite_horse_armor",
@@ -15623,7 +16883,8 @@ true
 "body",
 0,
 "",
-true
+true,
+0
 ],
 [
 "leather_horse_armor",
@@ -15632,7 +16893,8 @@ true
 "body",
 0,
 "",
-true
+true,
+0
 ],
 [
 "lead",
@@ -15641,7 +16903,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "name_tag",
@@ -15650,7 +16913,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "command_block_minecart",
@@ -15659,7 +16923,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "mutton",
@@ -15668,7 +16933,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "cooked_mutton",
@@ -15677,7 +16943,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "white_banner",
@@ -15686,7 +16953,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "orange_banner",
@@ -15695,7 +16963,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "magenta_banner",
@@ -15704,7 +16973,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "light_blue_banner",
@@ -15713,7 +16983,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "yellow_banner",
@@ -15722,7 +16993,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "lime_banner",
@@ -15731,7 +17003,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "pink_banner",
@@ -15740,7 +17013,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "gray_banner",
@@ -15749,7 +17023,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "light_gray_banner",
@@ -15758,7 +17033,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "cyan_banner",
@@ -15767,7 +17043,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "purple_banner",
@@ -15776,7 +17053,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "blue_banner",
@@ -15785,7 +17063,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "brown_banner",
@@ -15794,7 +17073,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "green_banner",
@@ -15803,7 +17083,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "red_banner",
@@ -15812,7 +17093,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "black_banner",
@@ -15821,7 +17103,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "end_crystal",
@@ -15830,7 +17113,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "chorus_fruit",
@@ -15839,7 +17123,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "popped_chorus_fruit",
@@ -15848,7 +17133,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "torchflower_seeds",
@@ -15857,7 +17143,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "pitcher_pod",
@@ -15866,7 +17153,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "beetroot",
@@ -15875,7 +17163,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "beetroot_seeds",
@@ -15884,7 +17173,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "beetroot_soup",
@@ -15893,7 +17183,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "dragon_breath",
@@ -15902,7 +17193,8 @@ true
 "",
 0,
 "glass_bottle",
-true
+true,
+1
 ],
 [
 "splash_potion",
@@ -15911,7 +17203,8 @@ true
 "",
 0,
 "",
-true
+true,
+8
 ],
 [
 "spectral_arrow",
@@ -15920,7 +17213,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "tipped_arrow",
@@ -15929,7 +17223,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "lingering_potion",
@@ -15938,7 +17233,8 @@ true
 "",
 0,
 "",
-true
+true,
+8
 ],
 [
 "shield",
@@ -15947,7 +17243,8 @@ true
 "offhand",
 0,
 "",
-true
+true,
+0
 ],
 [
 "wooden_spear",
@@ -15956,7 +17253,8 @@ true
 "",
 200,
 "",
-true
+true,
+0
 ],
 [
 "stone_spear",
@@ -15965,7 +17263,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "copper_spear",
@@ -15974,7 +17273,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "iron_spear",
@@ -15983,7 +17283,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "golden_spear",
@@ -15992,7 +17293,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "diamond_spear",
@@ -16001,7 +17303,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "netherite_spear",
@@ -16010,7 +17313,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "totem_of_undying",
@@ -16019,7 +17323,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "shulker_shell",
@@ -16028,7 +17333,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "iron_nugget",
@@ -16037,7 +17343,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "copper_nugget",
@@ -16046,7 +17353,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "knowledge_book",
@@ -16055,7 +17363,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "debug_stick",
@@ -16064,7 +17373,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "music_disc_13",
@@ -16073,7 +17383,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "music_disc_cat",
@@ -16082,7 +17393,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "music_disc_blocks",
@@ -16091,7 +17403,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "music_disc_chirp",
@@ -16100,7 +17413,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "music_disc_creator",
@@ -16109,7 +17423,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "music_disc_creator_music_box",
@@ -16118,7 +17433,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "music_disc_far",
@@ -16127,7 +17443,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "music_disc_lava_chicken",
@@ -16136,7 +17453,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "music_disc_mall",
@@ -16145,7 +17463,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "music_disc_mellohi",
@@ -16154,7 +17473,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "music_disc_stal",
@@ -16163,7 +17483,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "music_disc_strad",
@@ -16172,7 +17493,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "music_disc_ward",
@@ -16181,7 +17503,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "music_disc_11",
@@ -16190,7 +17513,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "music_disc_wait",
@@ -16199,7 +17523,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "music_disc_otherside",
@@ -16208,7 +17533,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "music_disc_relic",
@@ -16217,7 +17543,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "music_disc_5",
@@ -16226,7 +17553,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "music_disc_pigstep",
@@ -16235,7 +17563,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "music_disc_precipice",
@@ -16244,7 +17573,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "music_disc_tears",
@@ -16253,7 +17583,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "disc_fragment_5",
@@ -16262,7 +17593,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "trident",
@@ -16271,7 +17603,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "nautilus_shell",
@@ -16280,7 +17613,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "iron_nautilus_armor",
@@ -16289,7 +17623,8 @@ true
 "body",
 0,
 "",
-true
+true,
+0
 ],
 [
 "golden_nautilus_armor",
@@ -16298,7 +17633,8 @@ true
 "body",
 0,
 "",
-true
+true,
+0
 ],
 [
 "diamond_nautilus_armor",
@@ -16307,7 +17643,8 @@ true
 "body",
 0,
 "",
-true
+true,
+0
 ],
 [
 "netherite_nautilus_armor",
@@ -16316,7 +17653,8 @@ true
 "body",
 0,
 "",
-true
+true,
+0
 ],
 [
 "copper_nautilus_armor",
@@ -16325,7 +17663,8 @@ true
 "body",
 0,
 "",
-true
+true,
+0
 ],
 [
 "heart_of_the_sea",
@@ -16334,7 +17673,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "crossbow",
@@ -16343,7 +17683,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "suspicious_stew",
@@ -16352,7 +17693,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "loom",
@@ -16361,7 +17703,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "flower_banner_pattern",
@@ -16370,7 +17713,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "creeper_banner_pattern",
@@ -16379,7 +17723,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "skull_banner_pattern",
@@ -16388,7 +17733,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "mojang_banner_pattern",
@@ -16397,7 +17743,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "globe_banner_pattern",
@@ -16406,7 +17753,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "piglin_banner_pattern",
@@ -16415,7 +17763,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "flow_banner_pattern",
@@ -16424,7 +17773,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "guster_banner_pattern",
@@ -16433,7 +17783,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "field_masoned_banner_pattern",
@@ -16442,7 +17793,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "bordure_indented_banner_pattern",
@@ -16451,7 +17803,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "goat_horn",
@@ -16460,7 +17813,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "composter",
@@ -16469,7 +17823,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "barrel",
@@ -16478,7 +17833,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "smoker",
@@ -16487,7 +17843,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "blast_furnace",
@@ -16496,7 +17853,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "cartography_table",
@@ -16505,7 +17863,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "fletching_table",
@@ -16514,7 +17873,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "grindstone",
@@ -16523,7 +17883,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "smithing_table",
@@ -16532,7 +17893,8 @@ true
 "",
 300,
 "",
-true
+true,
+0
 ],
 [
 "stonecutter",
@@ -16541,7 +17903,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "bell",
@@ -16550,7 +17913,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "lantern",
@@ -16559,7 +17923,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "soul_lantern",
@@ -16568,7 +17933,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "copper_lantern",
@@ -16577,7 +17943,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "exposed_copper_lantern",
@@ -16586,7 +17953,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "weathered_copper_lantern",
@@ -16595,7 +17963,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "oxidized_copper_lantern",
@@ -16604,7 +17973,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "waxed_copper_lantern",
@@ -16613,7 +17983,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "waxed_exposed_copper_lantern",
@@ -16622,7 +17993,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "waxed_weathered_copper_lantern",
@@ -16631,7 +18003,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "waxed_oxidized_copper_lantern",
@@ -16640,7 +18013,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "sweet_berries",
@@ -16649,7 +18023,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "glow_berries",
@@ -16658,7 +18033,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "campfire",
@@ -16667,7 +18043,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "soul_campfire",
@@ -16676,7 +18053,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "shroomlight",
@@ -16685,7 +18063,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "honeycomb",
@@ -16694,7 +18073,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "bee_nest",
@@ -16703,7 +18083,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "beehive",
@@ -16712,7 +18093,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "honey_bottle",
@@ -16721,7 +18103,8 @@ true
 "",
 0,
 "glass_bottle",
-true
+true,
+0
 ],
 [
 "honeycomb_block",
@@ -16730,7 +18113,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "lodestone",
@@ -16739,7 +18123,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "crying_obsidian",
@@ -16748,7 +18133,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "blackstone",
@@ -16757,7 +18143,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "blackstone_slab",
@@ -16766,7 +18153,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "blackstone_stairs",
@@ -16775,7 +18163,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "gilded_blackstone",
@@ -16784,7 +18173,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "polished_blackstone",
@@ -16793,7 +18183,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "polished_blackstone_slab",
@@ -16802,7 +18193,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "polished_blackstone_stairs",
@@ -16811,7 +18203,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "chiseled_polished_blackstone",
@@ -16820,7 +18213,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "polished_blackstone_bricks",
@@ -16829,7 +18223,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "polished_blackstone_brick_slab",
@@ -16838,7 +18233,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "polished_blackstone_brick_stairs",
@@ -16847,7 +18243,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "cracked_polished_blackstone_bricks",
@@ -16856,7 +18253,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "respawn_anchor",
@@ -16865,7 +18263,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "candle",
@@ -16874,7 +18273,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "white_candle",
@@ -16883,7 +18283,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "orange_candle",
@@ -16892,7 +18293,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "magenta_candle",
@@ -16901,7 +18303,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "light_blue_candle",
@@ -16910,7 +18313,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "yellow_candle",
@@ -16919,7 +18323,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "lime_candle",
@@ -16928,7 +18333,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "pink_candle",
@@ -16937,7 +18343,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "gray_candle",
@@ -16946,7 +18353,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "light_gray_candle",
@@ -16955,7 +18363,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "cyan_candle",
@@ -16964,7 +18373,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "purple_candle",
@@ -16973,7 +18383,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "blue_candle",
@@ -16982,7 +18393,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "brown_candle",
@@ -16991,7 +18403,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "green_candle",
@@ -17000,7 +18413,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "red_candle",
@@ -17009,7 +18423,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "black_candle",
@@ -17018,7 +18433,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "small_amethyst_bud",
@@ -17027,7 +18443,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "medium_amethyst_bud",
@@ -17036,7 +18453,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "large_amethyst_bud",
@@ -17045,7 +18463,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "amethyst_cluster",
@@ -17054,7 +18473,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "pointed_dripstone",
@@ -17063,7 +18483,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "ochre_froglight",
@@ -17072,7 +18493,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "verdant_froglight",
@@ -17081,7 +18503,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "pearlescent_froglight",
@@ -17090,7 +18513,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "frogspawn",
@@ -17099,7 +18523,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "echo_shard",
@@ -17108,7 +18533,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "brush",
@@ -17117,7 +18543,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "netherite_upgrade_smithing_template",
@@ -17126,7 +18553,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "sentry_armor_trim_smithing_template",
@@ -17135,7 +18563,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "dune_armor_trim_smithing_template",
@@ -17144,7 +18573,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "coast_armor_trim_smithing_template",
@@ -17153,7 +18583,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "wild_armor_trim_smithing_template",
@@ -17162,7 +18593,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "ward_armor_trim_smithing_template",
@@ -17171,7 +18603,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "eye_armor_trim_smithing_template",
@@ -17180,7 +18613,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "vex_armor_trim_smithing_template",
@@ -17189,7 +18623,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "tide_armor_trim_smithing_template",
@@ -17198,7 +18633,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "snout_armor_trim_smithing_template",
@@ -17207,7 +18643,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "rib_armor_trim_smithing_template",
@@ -17216,7 +18653,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "spire_armor_trim_smithing_template",
@@ -17225,7 +18663,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "wayfinder_armor_trim_smithing_template",
@@ -17234,7 +18673,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "shaper_armor_trim_smithing_template",
@@ -17243,7 +18683,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "silence_armor_trim_smithing_template",
@@ -17252,7 +18693,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "raiser_armor_trim_smithing_template",
@@ -17261,7 +18703,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "host_armor_trim_smithing_template",
@@ -17270,7 +18713,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "flow_armor_trim_smithing_template",
@@ -17279,7 +18723,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "bolt_armor_trim_smithing_template",
@@ -17288,7 +18733,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "angler_pottery_sherd",
@@ -17297,7 +18743,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "archer_pottery_sherd",
@@ -17306,7 +18753,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "arms_up_pottery_sherd",
@@ -17315,7 +18763,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "blade_pottery_sherd",
@@ -17324,7 +18773,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "brewer_pottery_sherd",
@@ -17333,7 +18783,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "burn_pottery_sherd",
@@ -17342,7 +18793,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "danger_pottery_sherd",
@@ -17351,7 +18803,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "explorer_pottery_sherd",
@@ -17360,7 +18813,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "flow_pottery_sherd",
@@ -17369,7 +18823,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "friend_pottery_sherd",
@@ -17378,7 +18833,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "guster_pottery_sherd",
@@ -17387,7 +18843,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "heart_pottery_sherd",
@@ -17396,7 +18853,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "heartbreak_pottery_sherd",
@@ -17405,7 +18863,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "howl_pottery_sherd",
@@ -17414,7 +18873,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "miner_pottery_sherd",
@@ -17423,7 +18883,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "mourner_pottery_sherd",
@@ -17432,7 +18893,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "plenty_pottery_sherd",
@@ -17441,7 +18903,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "prize_pottery_sherd",
@@ -17450,7 +18913,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "scrape_pottery_sherd",
@@ -17459,7 +18923,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "sheaf_pottery_sherd",
@@ -17468,7 +18933,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "shelter_pottery_sherd",
@@ -17477,7 +18943,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "skull_pottery_sherd",
@@ -17486,7 +18953,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "snort_pottery_sherd",
@@ -17495,7 +18963,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "copper_grate",
@@ -17504,7 +18973,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "exposed_copper_grate",
@@ -17513,7 +18983,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "weathered_copper_grate",
@@ -17522,7 +18993,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "oxidized_copper_grate",
@@ -17531,7 +19003,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "waxed_copper_grate",
@@ -17540,7 +19013,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "waxed_exposed_copper_grate",
@@ -17549,7 +19023,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "waxed_weathered_copper_grate",
@@ -17558,7 +19033,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "waxed_oxidized_copper_grate",
@@ -17567,7 +19043,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "copper_bulb",
@@ -17576,7 +19053,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "exposed_copper_bulb",
@@ -17585,7 +19063,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "weathered_copper_bulb",
@@ -17594,7 +19073,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "oxidized_copper_bulb",
@@ -17603,7 +19083,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "waxed_copper_bulb",
@@ -17612,7 +19093,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "waxed_exposed_copper_bulb",
@@ -17621,7 +19103,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "waxed_weathered_copper_bulb",
@@ -17630,7 +19113,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "waxed_oxidized_copper_bulb",
@@ -17639,7 +19123,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "copper_chest",
@@ -17648,7 +19133,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "exposed_copper_chest",
@@ -17657,7 +19143,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "weathered_copper_chest",
@@ -17666,7 +19153,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "oxidized_copper_chest",
@@ -17675,7 +19163,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "waxed_copper_chest",
@@ -17684,7 +19173,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "waxed_exposed_copper_chest",
@@ -17693,7 +19183,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "waxed_weathered_copper_chest",
@@ -17702,7 +19193,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "waxed_oxidized_copper_chest",
@@ -17711,7 +19203,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "copper_golem_statue",
@@ -17720,7 +19213,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "exposed_copper_golem_statue",
@@ -17729,7 +19223,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "weathered_copper_golem_statue",
@@ -17738,7 +19233,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "oxidized_copper_golem_statue",
@@ -17747,7 +19243,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "waxed_copper_golem_statue",
@@ -17756,7 +19253,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "waxed_exposed_copper_golem_statue",
@@ -17765,7 +19263,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "waxed_weathered_copper_golem_statue",
@@ -17774,7 +19273,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "waxed_oxidized_copper_golem_statue",
@@ -17783,7 +19283,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "trial_spawner",
@@ -17792,7 +19293,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "trial_key",
@@ -17801,7 +19303,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "ominous_trial_key",
@@ -17810,7 +19313,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "vault",
@@ -17819,7 +19323,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ],
 [
 "ominous_bottle",
@@ -17828,7 +19333,8 @@ true
 "",
 0,
 "",
-true
+true,
+0
 ]
 ],
 "menus":[
