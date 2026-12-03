@@ -7,7 +7,8 @@ of RAM per bot. See [MASTER_PLAN.md](MASTER_PLAN.md) for the full roadmap.
 
 **Status:** F1 (protocol core + connection lifecycle) is done and tested
 against real vanilla servers for all 11 protocol versions (767–777).
-300 bots in one process use ~31 MiB RSS.
+300 bots in one process use ~31 MiB RSS (~96 KiB per bot).
+Full numbers: [STATS.md](STATS.md).
 
 ## Quick start
 

@@ -216,6 +216,7 @@ excluding shared world data.
 
 Measured so far (F1, 26.3 server, flat world, view distance 2):
 1 bot ≈ 2.7 MiB process RSS. 300 bots ≈ 30.6 MiB process RSS (~96 KiB per bot).
+Detailed, reproducible numbers are in [STATS.md](STATS.md).
 
 Further knobs: small view distance by default, `--profile small` build,
 optional mimalloc/jemalloc with tuned arenas, and optional light/biome storage.
