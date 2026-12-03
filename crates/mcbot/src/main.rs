@@ -1,21 +1,31 @@
 //! `mcbot` — deliberately simple CLI around mc-client.
 //!
 //!   mcbot ping <host[:port]>
-//!   mcbot run  <host[:port]> [--name Bot] [--count 1] [--version 26.3]
+//!   mcbot run  <host[:port]> [--name Bot] [--count 1] [--account a[,b,..]] [--version 26.3]
 //!              [--view-distance 2] [--join-delay-ms 250] [--on-spawn "say hi"]
 //!              [--stay-secs N] [--quiet] [--stats-secs 10]
+//!   mcbot login <account> [--azure-client-id ID]
+//!   mcbot accounts
+//!   mcbot logout <account>
+//!
+//! Accounts are cached in ~/.config/rustminecraft/accounts.json (override with
+//! RUSTMINECRAFT_ACCOUNTS). RUSTMINECRAFT_AUTH_BASE=http://host:port sends
+//! every auth request to one test server (see mc-auth's auth_stub example).
 
+use mc_auth::{AccountStore, Endpoints, MsaConfig, MsaFlow};
 use mc_client::protocol::ProtocolVersion;
 use mc_client::{Bot, BotConfig, Event, Handler};
 use std::cell::Cell;
 use std::rc::Rc;
+use std::sync::Arc;
 use std::time::Duration;
 
 fn usage() -> ! {
     eprintln!(
-        "usage:\n  mcbot ping <host[:port]>\n  mcbot run <host[:port]> [--name Bot] [--count 1] [--version 26.3]\n             \
+        "usage:\n  mcbot ping <host[:port]>\n  mcbot run <host[:port]> [--name Bot] [--count 1] [--account a[,b,..]] [--version 26.3]\n             \
          [--view-distance 2] [--join-delay-ms 250] [--on-spawn \"say hi\"] [--stay-secs N]\n             \
-         [--quiet] [--stats-secs 10]\n\nsupported versions: {}",
+         [--quiet] [--stats-secs 10]\n  mcbot login <account> [--azure-client-id ID]\n  mcbot accounts\n  mcbot logout <account>\n\n\
+         supported versions: {}",
         ProtocolVersion::ALL.iter().map(|v| v.name()).collect::<Vec<_>>().join(", ")
     );
     std::process::exit(2)
@@ -38,6 +48,8 @@ fn rss_kib() -> Option<u64> {
 struct Opts {
     name: String,
     count: usize,
+    /// Online accounts (labels in the account cache); one bot each.
+    accounts: Vec<String>,
     version: Option<ProtocolVersion>,
     view_distance: i8,
     join_delay: Duration,
@@ -125,14 +137,100 @@ fn main() {
             let local = tokio::task::LocalSet::new();
             local.block_on(&rt, run_bots(host, port, opts));
         }
+        "login" => {
+            let label = rest.first().unwrap_or_else(|| usage());
+            let mut msa = MsaConfig::default();
+            match rest.get(1..).unwrap_or_default() {
+                [] => {}
+                [f, id] if f == "--azure-client-id" => {
+                    msa = MsaConfig {
+                        flow: MsaFlow::Azure,
+                        client_id: id.clone(),
+                    }
+                }
+                _ => usage(),
+            }
+            let mut store = open_store();
+            let r = rt.block_on(store.login(label, msa, |code| {
+                match &code.message {
+                    Some(m) => println!("{m}"),
+                    None => println!(
+                        "To sign in, open {} and enter the code {}",
+                        code.verification_uri, code.user_code
+                    ),
+                }
+                println!("waiting for sign-in ...");
+            }));
+            match r {
+                Ok(s) => println!(
+                    "logged in as {} ({}), saved as account {label:?}{}",
+                    s.name,
+                    mc_client::protocol::codec::uuid_to_string(s.uuid),
+                    if s.keys.is_some() {
+                        ""
+                    } else {
+                        " (no chat signing keys)"
+                    }
+                ),
+                Err(e) => {
+                    eprintln!("login failed: {e}");
+                    std::process::exit(1)
+                }
+            }
+        }
+        "accounts" => {
+            let store = open_store();
+            if let Some(p) = store.path() {
+                println!("account cache: {}", p.display());
+            }
+            for (label, a) in store.accounts() {
+                let left = a.mc_expires_at.saturating_sub(mc_auth::time::now_secs());
+                println!(
+                    "{label}: {} ({}), {} login, game token valid {}h{:02}m{}",
+                    a.name,
+                    mc_client::protocol::codec::uuid_to_string(a.uuid),
+                    a.flow.name(),
+                    left / 3600,
+                    left % 3600 / 60,
+                    if a.keys.is_some() { ", chat keys" } else { "" }
+                );
+            }
+        }
+        "logout" => {
+            let label = rest.first().unwrap_or_else(|| usage());
+            match open_store().remove(label) {
+                Ok(true) => println!("removed {label}"),
+                Ok(false) => println!("no account {label}"),
+                Err(e) => {
+                    eprintln!("{e}");
+                    std::process::exit(1)
+                }
+            }
+        }
         _ => usage(),
     }
+}
+
+fn open_store() -> AccountStore {
+    let endpoints = match std::env::var("RUSTMINECRAFT_AUTH_BASE") {
+        Ok(base) if !base.is_empty() => Endpoints::with_base(&base),
+        _ => Endpoints::production(),
+    };
+    let Some(path) = AccountStore::default_path() else {
+        eprintln!("cannot find a config directory; set RUSTMINECRAFT_ACCOUNTS");
+        std::process::exit(1)
+    };
+    AccountStore::open(path, endpoints).unwrap_or_else(|e| {
+        eprintln!("{e}");
+        std::process::exit(1)
+    })
 }
 
 fn parse_opts(flags: &[String]) -> Opts {
     let mut o = Opts {
         name: "Bot".into(),
         count: 1,
+        accounts: Vec::new(),
         version: None,
         view_distance: 2,
         join_delay: Duration::from_millis(250),
@@ -147,6 +245,10 @@ fn parse_opts(flags: &[String]) -> Opts {
         match f.as_str() {
             "--name" => o.name = val(),
             "--count" => o.count = val().parse().unwrap_or_else(|_| usage()),
+            "--account" => {
+                o.accounts = val().split(',').map(str::to_owned).collect();
+                o.count = o.accounts.len();
+            }
             "--version" => {
                 let v = val();
                 o.version = Some(ProtocolVersion::from_name(&v).unwrap_or_else(|| {
@@ -197,18 +299,32 @@ async fn run_bots(host: String, port: u16, o: Opts) {
         version.name(),
         version.protocol()
     );
+    // Online accounts: get (refreshed) sessions before connecting anything.
+    let mut sessions = Vec::new();
+    if !o.accounts.is_empty() {
+        let mut store = open_store();
+        for label in &o.accounts {
+            match store.session(label).await {
+                Ok(s) => sessions.push(Arc::new(s)),
+                Err(e) => {
+                    eprintln!("account {label}: {e}");
+                    std::process::exit(1)
+                }
+            }
+        }
+    }
     let baseline = rss_kib().unwrap_or(0);
     let spawned = Rc::new(Cell::new(0usize));
     let alive = Rc::new(Cell::new(0usize));
 
     let mut tasks = Vec::new();
     for i in 0..o.count {
-        let name = if o.count == 1 {
-            o.name.clone()
-        } else {
-            format!("{}{}", o.name, i + 1)
+        let mut cfg = match sessions.get(i) {
+            Some(s) => BotConfig::online(host.clone(), port, s.clone()),
+            None if o.count == 1 => BotConfig::new(host.clone(), port, o.name.clone()),
+            None => BotConfig::new(host.clone(), port, format!("{}{}", o.name, i + 1)),
         };
-        let mut cfg = BotConfig::new(host.clone(), port, name.clone());
+        let name = cfg.username.clone();
         cfg.version = Some(version);
         cfg.client_info.view_distance = o.view_distance;
         let mut h = Logger {

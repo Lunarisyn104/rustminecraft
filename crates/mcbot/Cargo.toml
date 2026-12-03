@@ -7,4 +7,5 @@ license.workspace = true
 
 [dependencies]
 mc-client.workspace = true
+mc-auth.workspace = true
 tokio = { workspace = true, features = ["rt", "macros", "time", "sync"] }

@@ -70,7 +70,10 @@ pub async fn run<H: Handler + ?Sized>(
         .encode(w)
     })?;
     bot.state = State::Login;
-    let uuid = mc_protocol::codec::offline_uuid(&name);
+    let uuid = match &bot.cfg.session {
+        Some(s) => s.uuid,
+        None => mc_protocol::codec::offline_uuid(&name),
+    };
     bot.out.send(version, LoginSb::Hello, |w| {
         p::LoginHello { name: &name, uuid }.encode(w)
     })?;
@@ -91,6 +94,13 @@ pub async fn run<H: Handler + ?Sized>(
                     handle_packet(&mut bot, handler, body)?;
                     if let Some(t) = bot.pending_compression.take() {
                         dec.set_compression(t);
+                    }
+                    if let Some(req) = bot.pending_encryption.take() {
+                        // Everything the server sends after its request is
+                        // encrypted, so switch before reading on.
+                        let secret = answer_encryption(&mut bot, handler, req).await?;
+                        flush(&mut stream, &mut bot).await?;
+                        dec.enable_encryption(&secret);
                     }
                 }
             }
@@ -190,7 +200,19 @@ fn login<H: Handler + ?Sized>(bot: &mut Bot, h: &mut H, k: LoginCb, r: &mut Read
     let v = bot.version;
     match k {
         LoginCb::LoginDisconnect => Err(ClientError::Kicked(text::json_to_plain(r.str()?))),
-        LoginCb::Hello => Err(ClientError::OnlineMode),
+        LoginCb::Hello => {
+            let req = p::EncryptionRequest::decode(r, v)?;
+            if req.should_authenticate && bot.cfg.session.is_none() {
+                return Err(ClientError::OnlineMode);
+            }
+            bot.pending_encryption = Some(crate::bot::EncryptionRequest {
+                server_id: req.server_id.to_owned(),
+                public_key: req.public_key.to_vec(),
+                challenge: req.challenge.to_vec(),
+                should_authenticate: req.should_authenticate,
+            });
+            Ok(())
+        }
         LoginCb::LoginCompression => {
             let t = r.var_i32()?;
             bot.out.enc.set_compression(t);
@@ -227,6 +249,66 @@ fn login<H: Handler + ?Sized>(bot: &mut Bot, h: &mut H, k: LoginCb, r: &mut Read
             Ok(())
         }
     }
+}
+
+/// Client side of the key exchange, like vanilla
+/// `ClientHandshakePacketListenerImpl.handleHello`: pick a shared secret, tell
+/// the session server (online mode), send `key`, then encrypt. Returns the
+/// secret for the decoder.
+async fn answer_encryption<H: Handler + ?Sized>(
+    bot: &mut Bot,
+    h: &mut H,
+    req: crate::bot::EncryptionRequest,
+) -> Res<[u8; 16]> {
+    let v = bot.version;
+    let kx = mc_auth::key_exchange(&req.public_key, &req.challenge)?;
+    if req.should_authenticate {
+        let session = bot.cfg.session.clone().ok_or(ClientError::OnlineMode)?;
+        let hash =
+            mc_protocol::crypt::server_hash(&req.server_id, &kx.shared_secret, &req.public_key);
+        session.join_server(&hash).await?;
+    }
+    bot.out.send(v, LoginSb::Key, |w| {
+        p::EncryptionResponse {
+            shared_secret: &kx.encrypted_secret,
+            challenge: &kx.encrypted_challenge,
+        }
+        .encode(w)
+    })?;
+    bot.out.enc.enable_encryption(&kx.shared_secret);
+    h.on_event(
+        bot,
+        &Event::EncryptionEnabled {
+            authenticated: req.should_authenticate,
+        },
+    );
+    Ok(kx.shared_secret)
+}
+
+/// Announce the profile key (vanilla `ClientPacketListener.setKeyPair`, run
+/// once the play `login` arrived and the key pair is ready).
+fn send_chat_session(bot: &mut Bot) -> Res<()> {
+    if bot.chat_session.is_some() {
+        return Ok(());
+    }
+    let Some(keys) = bot.cfg.session.as_ref().and_then(|s| s.keys.clone()) else {
+        return Ok(());
+    };
+    if keys.expired(0) {
+        return Ok(());
+    }
+    let session_id = mc_auth::random_uuid();
+    bot.out.send(bot.version, PlaySb::ChatSessionUpdate, |w| {
+        p::ChatSessionUpdate {
+            session_id,
+            expires_at: keys.expires_at,
+            public_key: &keys.public_key_der,
+            key_signature: &keys.signature_v2,
+        }
+        .encode(w)
+    })?;
+    bot.chat_session = Some(session_id);
+    Ok(())
 }
 
 /// What a vanilla client sends on entering configuration.
@@ -350,6 +432,7 @@ fn play<H: Handler + ?Sized>(bot: &mut Bot, h: &mut H, k: PlayCb, r: &mut Reader
             let j = p::JoinGame::decode(r, v)?;
             bot.player.entity_id = j.entity_id;
             apply_spawn(bot, &j.spawn);
+            send_chat_session(bot)?;
             h.on_event(
                 bot,
                 &Event::Joined {
@@ -545,7 +628,7 @@ pub async fn status(host: &str, port: u16, connect_timeout: Duration) -> Res<Ser
     let mut stream = timeout(connect_timeout, TcpStream::connect((host, port)))
         .await
         .map_err(|_| ClientError::Timeout)??;
-    let enc = FrameEncoder::new();
+    let mut enc = FrameEncoder::new();
     let (mut body, mut wire) = (Vec::new(), Vec::new());
     write_body(&mut body, v, HandshakeSb::Intention, |w| {
         p::Intention {

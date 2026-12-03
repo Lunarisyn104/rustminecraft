@@ -67,6 +67,19 @@ impl<'a> EncryptionRequest<'a> {
     }
 }
 
+/// `minecraft:key` (serverbound) — Encryption Response. Both fields are
+/// RSA-encrypted (PKCS#1 v1.5) with the server's public key.
+pub struct EncryptionResponse<'a> {
+    pub shared_secret: &'a [u8],
+    pub challenge: &'a [u8],
+}
+
+impl EncryptionResponse<'_> {
+    pub fn encode(&self, w: &mut Writer) {
+        w.byte_array(self.shared_secret).byte_array(self.challenge);
+    }
+}
+
 #[derive(Debug, Clone)]
 pub struct ProfileProperty {
     pub name: String,
@@ -591,6 +604,27 @@ impl SystemChat {
 /// Serverbound `minecraft:client_command` actions.
 pub const CLIENT_COMMAND_PERFORM_RESPAWN: i32 = 0;
 pub const CLIENT_COMMAND_REQUEST_STATS: i32 = 1;
+
+/// `minecraft:chat_session_update` (play, serverbound): the bot's chat session
+/// (`RemoteChatSession.Data`): session id + Mojang-signed profile public key.
+pub struct ChatSessionUpdate<'a> {
+    pub session_id: u128,
+    /// Key expiry, epoch milliseconds (`ByteBufCodecs.INSTANT`).
+    pub expires_at: i64,
+    /// X.509 `SubjectPublicKeyInfo` DER (`PublicKey.getEncoded()`).
+    pub public_key: &'a [u8],
+    /// Mojang's signature over `uuid || expires_at || public_key`.
+    pub key_signature: &'a [u8],
+}
+
+impl ChatSessionUpdate<'_> {
+    pub fn encode(&self, w: &mut Writer) {
+        w.uuid(self.session_id)
+            .i64(self.expires_at)
+            .byte_array(self.public_key)
+            .byte_array(self.key_signature);
+    }
+}
 
 #[cfg(test)]
 mod tests {

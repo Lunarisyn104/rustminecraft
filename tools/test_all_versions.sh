@@ -5,6 +5,12 @@
 #   cargo build --release && tools/test_all_versions.sh [versions...]
 #
 # Env: JAVA21 / JAVA25 (see test_server.sh), PARALLEL (default 4).
+#
+# Online mode (F2): run the mc-auth auth_stub example, log in once with
+#   RUSTMINECRAFT_AUTH_BASE=http://127.0.0.1:8650 mcbot login <account>
+# then set AUTH_BASE=http://127.0.0.1:8650 ACCOUNT=<account> (plus the same
+# RUSTMINECRAFT_* variables). Servers then run online-mode with
+# enforce-secure-profile, and the bot must also finish the key exchange.
 set -uo pipefail
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 VERSIONS=("$@")
@@ -15,14 +21,18 @@ mkdir -p "$LOGS"
 
 test_one() {
   local v=$1 port=$2 log=$LOGS/$1
-  "$ROOT/tools/test_server.sh" "$v" "$port" > "$log.server.log" 2>&1 &
+  AUTH_BASE=${AUTH_BASE:-} "$ROOT/tools/test_server.sh" "$v" "$port" > "$log.server.log" 2>&1 &
   local spid=$!
   for _ in $(seq 1 120); do grep -aq 'Done (' "$log.server.log" && break; sleep 1; done
-  timeout 60 "$ROOT/target/release/mcbot" run "127.0.0.1:$port" --name "T${v//./_}" \
+  local who=(--name "T${v//./_}")
+  [ -n "${ACCOUNT:-}" ] && who=(--account "$ACCOUNT")
+  timeout 60 "$ROOT/target/release/mcbot" run "127.0.0.1:$port" "${who[@]}" \
     --on-spawn "help" --stay-secs 10 > "$log.bot.log" 2>&1
   pkill -P $spid 2>/dev/null; kill $spid 2>/dev/null; wait $spid 2>/dev/null
   if grep -q ' spawned in ' "$log.bot.log" && grep -q '] disconnected$' "$log.bot.log" \
-     && grep -q 'SystemChat' "$log.bot.log"; then
+     && grep -q 'SystemChat' "$log.bot.log" \
+     && { [ -z "${ACCOUNT:-}" ] || grep -q 'EncryptionEnabled { authenticated: true }' "$log.bot.log"; } \
+     && ! grep -aqiE 'moved too quickly|signature|was kicked' "$log.server.log"; then
     echo "PASS $v"
   else
     echo "FAIL $v (see $log.bot.log)"; tail -5 "$log.bot.log" | sed 's/^/    /'

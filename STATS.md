@@ -31,6 +31,44 @@ warnings or kicks.
 cargo build --release && tools/test_all_versions.sh
 ```
 
+## Online mode: authentication + encryption (F2)
+
+The same matrix with `online-mode=true` and `enforce-secure-profile=true`.
+The servers' authlib is pointed at `auth_stub` (mc-auth example), which plays
+Microsoft OAuth, Xbox Live, Minecraft services, the session server and the
+26.2+ discovery service. To pass, the bot must also finish the RSA/AES key
+exchange with a session-server join (`EncryptionEnabled { authenticated: true }`),
+and its `chat_session_update` must be accepted (no kick).
+
+| Minecraft | Protocol | authlib | Encrypted join | Chat key accepted | Result |
+|---|---|---|---|---|---|
+| 1.21 / 1.21.1 | 767 | 6.0.54 | ✅ | ✅ | PASS |
+| 1.21.2 / 1.21.3 | 768 | 6.0.55 | ✅ | ✅ | PASS |
+| 1.21.4 | 769 | 6.0.57 | ✅ | ✅ | PASS |
+| 1.21.5 | 770 | 6.0.58 | ✅ | ✅ | PASS |
+| 1.21.6 | 771 | 6.0.58 | ✅ | ✅ | PASS |
+| 1.21.7 / 1.21.8 | 772 | 6.0.58 | ✅ | ✅ | PASS |
+| 1.21.9 / 1.21.10 | 773 | 7.0.61 | ✅ | ✅ | PASS |
+| 1.21.11 | 774 | 7.0.61 | ✅ | ✅ | PASS |
+| 26.1 – 26.1.2 | 775 | 7.0.63 | ✅ | ✅ | PASS |
+| 26.2 | 776 | 9.0.75 (discovery) | ✅ | ✅ | PASS |
+| 26.3 | 777 | 10.0.77 (discovery) | ✅ | ✅ | PASS |
+
+**11 / 11 protocols pass** (~1.6 min). Negative check: with
+`auth_stub --corrupt-key-signatures`, 1.21.1 and 26.3 kick the bot with
+"Invalid signature for profile public key", so the key really is validated.
+
+```sh
+cargo build --release --all-targets
+./target/release/examples/auth_stub --port 8650 --name Stubby &
+export RUSTMINECRAFT_AUTH_BASE=http://127.0.0.1:8650 RUSTMINECRAFT_ACCOUNTS=$PWD/target/accounts.json
+./target/release/mcbot login main
+AUTH_BASE=http://127.0.0.1:8650 ACCOUNT=main tools/test_all_versions.sh
+```
+
+Not covered: the real Microsoft, Xbox and Mojang hosts, which the test
+container cannot reach. Run `mcbot login` with a real account to check them.
+
 ## Memory (RSS of the whole bot process)
 
 All bots run on one OS thread (tokio current-thread runtime) and connect to a
@@ -41,6 +79,18 @@ All bots run on one OS thread (tokio current-thread runtime) and connect to a
 | 1 | 2.7 MiB | ~200 KiB | idle in world, 15 s |
 | 200 | 21.3 MiB | ~93 KiB | 30 s, all spawned |
 | 300 | 30.6 MiB | ~96 KiB | 30 s, all 300 joined, zero server warnings |
+
+Online mode (F2): encryption on, one Microsoft account per bot (stub accounts).
+
+| Bots | Process RSS | Per bot | Notes |
+|---|---|---|---|
+| 1 offline (for comparison) | 3.3 MiB | ~200 KiB | same binary, 26.3 |
+| 1 online | 4.4 MiB | ~170 KiB | baseline includes the parsed 100-account cache |
+| 100 online | 13.4 MiB | ~93 KiB | 30 s, all 100 joined with encryption + session join |
+
+Encryption costs two AES-128 key schedules per bot and decrypts in place in
+the existing read buffer, so per-bot memory is unchanged. The process baseline
+grew by ~0.6 MiB (rustls, ring, RSA code in the binary).
 
 **Target: < 10 MB per bot. Current: ~0.1 MB per bot (~100× under budget).**
 The world, entities and inventory are not stored yet (F3/F4/F7). The plan is to
@@ -57,12 +107,12 @@ tools/test_server.sh 26.3 25565 &
 
 | Metric | Value |
 |---|---|
-| `mcbot` release binary | 1.0 MB |
-| Hand-written Rust | ~3,300 lines |
+| `mcbot` release binary | 3.0 MB (1.0 MB before F2: TLS + RSA) |
+| Hand-written Rust | ~5,500 lines (+ ~500-line auth stub) |
 | Generated packet tables | ~1,400 lines (11 versions, 9 state/direction tables) |
-| Unit tests | 10 (+ the 11-version real-server matrix) |
-| Crates in the dependency tree | 35 |
-| Runtime dependencies (direct) | tokio, flate2 (pure-Rust backend), md-5, serde_json |
+| Unit tests | 22 (+ the 11-version real-server matrix, offline and online) |
+| Crates in the dependency tree | 72 |
+| Runtime dependencies (direct) | tokio, flate2 (pure-Rust backend), md-5, serde_json, aes, sha1, sha2, rsa, rand_core, base64, rustls + tokio-rustls (ring), webpki-roots |
 
 ## Protocol details verified against Mojang source
 
@@ -71,6 +121,15 @@ Found by decompiling the 26.x jars and diffing them between versions:
 - 26.2: `login_finished` gains a session UUID; play `login` gains `online_mode`.
 - 26.3: `accept_teleportation` carries the resulting position and rotation,
   and the client no longer sends a separate `move_player_pos_rot`.
+- Encryption response (`minecraft:key`): two byte arrays, RSA-encrypted
+  shared secret and challenge (`ServerboundKeyPacket`).
+- `chat_session_update` = session UUID + `ProfilePublicKey.Data` (expiry as
+  epoch-ms long, X.509 key bytes, signature ≤ 4096 bytes). Mojang signs
+  `uuid || expiry || key` (SHA1withRSA, `playerCertificateKeys`).
+- authlib moved from fixed hosts (`minecraft.api.session.host` etc., ≤ 26.1.2)
+  to a discovery document (`minecraft.api.discovery.host`, 26.2+) that maps
+  `session/join`, `session/verify` (hasJoined) and
+  `authentication/getPublicKeys`.
 - 26.3 server race: if a teleport is accepted before the connection's first
   server tick, the server warns "moved too quickly". The bot waits for the first
   chunk batch after a spawn, which removes it (0 warnings with 300 bots).

@@ -2,13 +2,15 @@
 //! (protocol 767–777).
 //!
 //! * [`codec`]: primitive wire types (VarInt, strings, positions, UUIDs).
-//! * [`frame`]: length framing and zlib compression.
+//! * [`frame`]: length framing, zlib compression and encryption.
+//! * [`crypt`]: AES-128-CFB8 stream cipher and the session-server hash.
 //! * [`generated`]: per-version packet id tables, generated from Mojang's own
 //!   data-generator reports by `tools/gen_packets.py`.
 //! * [`packets`]: typed, version-aware packet layouts.
 //! * [`nbt`], [`text`]: network NBT and text components.
 
 pub mod codec;
+pub mod crypt;
 pub mod frame;
 #[rustfmt::skip]
 pub mod generated;

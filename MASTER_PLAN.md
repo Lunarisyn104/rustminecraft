@@ -39,7 +39,8 @@ crates/
   mc-client     connection lifecycle, Bot state + control API, Handler hooks
   mc-physics    (F5) vanilla player physics port
   mc-path       (F6) pathfinding
-  mc-auth       (F2) Microsoft → Xbox → Minecraft auth, token cache
+  mc-auth       Microsoft → Xbox → Minecraft auth, token cache, session join,
+                profile keys, tiny rustls HTTP client, auth_stub test server
   mc-plugins    (F10) plugin host: event bus, tick scheduler, async tasks
   mc-swarm      (F11) multi-bot orchestration, shared stores, reconnects
   mcbot         CLI (deliberately bare-bones for now)
@@ -98,13 +99,29 @@ Each feature ends with: unit tests, a run of `tools/test_all_versions.sh`
 - `Handler` hooks (`on_event`, `on_packet`, `on_tick`) and the `Bot` control API.
 - **Measured:** 300 bots in one process = 30.6 MiB RSS (~96 KiB/bot).
 
-### F2 — Authentication & encryption
-- Microsoft device-code OAuth → Xbox Live → XSTS → Minecraft services token →
-  profile; refresh-token cache on disk.
-- Encryption request/response (RSA), AES-128-CFB8 stream cipher in the framer,
-  session-server `join`.
-- Profile key pairs for signed chat (`chat_session_update`).
-- Test: online-mode server via a local session-server stub + real account (manual).
+### F2 — Authentication & encryption ✅ (done)
+- `mc-auth`: Microsoft device-code OAuth (`login.live.com` with the launcher
+  client id by default, or your own Azure app) → Xbox Live user token → XSTS →
+  `login_with_xbox` → profile; refresh tokens, game tokens and profile keys
+  cached in `~/.config/rustminecraft/accounts.json` (0600) and refreshed on
+  demand. Every URL is configurable (`Endpoints`), HTTPS_PROXY is supported.
+- Encryption: RSA (PKCS#1 v1.5) key exchange, AES-128-CFB8 below framing and
+  compression (in place, no extra buffers), session-server `join` with the
+  signed SHA-1 server hash. `should_authenticate = false` servers get
+  encryption without a join, like vanilla.
+- Profile keys (`/player/certificates`), sent as `chat_session_update` after
+  the play `login`; `ProfileKeys::sign` (SHA256withRSA) is ready for F9.
+- `mcbot login <account>`, `mcbot accounts`, `mcbot logout`, `run --account a,b`.
+- **Tested:** all 11 protocols in online mode with `enforce-secure-profile`,
+  against real vanilla servers pointed at `auth_stub` (a local stand-in for
+  Microsoft, Xbox, Minecraft services, the session server and the 26.2+
+  authlib discovery). A negative test (bad key signature) gets the vanilla
+  kick on 1.21.1 and 26.3, so the key is really validated.
+- **Measured:** 100 online, encrypted bots = 13.4 MiB RSS (~93 KiB per bot,
+  same as offline).
+- **Not tested here:** the real Microsoft/Xbox/Mojang hosts (not reachable
+  from the build container). That needs a manual run with a real account:
+  `mcbot login main`, then `mcbot run <online server> --account main`.
 
 ### F3 — World: shared chunk store (the big RAM feature)
 - `mc-data`: per-version block-state table (state id → block + properties),
@@ -214,8 +231,10 @@ excluding shared world data.
 | Static data (blocks, items, shapes) | generated `static` tables in `.rodata` | shared by the process |
 | Plugins | trait objects / shared WASM engine | plugin-defined |
 
-Measured so far (F1, 26.3 server, flat world, view distance 2):
-1 bot ≈ 2.7 MiB process RSS. 300 bots ≈ 30.6 MiB process RSS (~96 KiB per bot).
+Measured so far (26.3 server, flat world, view distance 2):
+1 bot ≈ 3.3 MiB process RSS. 300 bots ≈ 30.6 MiB process RSS (~96 KiB per bot).
+100 online-mode (encrypted) bots ≈ 13.4 MiB (~93 KiB per bot): encryption
+costs two AES key schedules per bot.
 Detailed, reproducible numbers are in [STATS.md](STATS.md).
 
 Further knobs: small view distance by default, `--profile small` build,
@@ -226,7 +245,9 @@ optional mimalloc/jemalloc with tuned arenas, and optional light/biome storage.
 - Unit tests in every crate (codecs, framing, NBT, version-gated layouts).
 - `tools/test_all_versions.sh`: boots real vanilla servers (all 11 protocols),
   joins a bot, requires spawn + command feedback + a clean disconnect, and
-  reports server-side warnings (`moved too quickly`, kicks).
+  reports server-side warnings (`moved too quickly`, kicks). With
+  `AUTH_BASE`/`ACCOUNT` it runs the same matrix in online mode against
+  `auth_stub` (the servers get `-Dminecraft.api.*.host` overrides).
 - Load test: `mcbot run … --count 300 --quiet` with RSS stats.
 - F13 golden-packet harness for byte-exact layouts.
 

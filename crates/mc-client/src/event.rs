@@ -5,6 +5,12 @@ use mc_protocol::{ProtocolVersion, State};
 /// inline on the bot's task: no channels, no allocation for most events.
 #[derive(Debug, Clone)]
 pub enum Event<'a> {
+    /// The login key exchange finished; traffic is encrypted from here on.
+    /// `authenticated`: the session server was told about the join
+    /// (online-mode server).
+    EncryptionEnabled {
+        authenticated: bool,
+    },
     /// Login finished; the server accepted us.
     LoggedIn {
         version: ProtocolVersion,

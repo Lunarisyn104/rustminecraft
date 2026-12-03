@@ -1,7 +1,12 @@
 #!/usr/bin/env bash
-# Start a vanilla offline-mode test server for one version (foreground).
+# Start a vanilla test server for one version (foreground).
 #
 #   tools/test_server.sh 26.3 25565
+#   AUTH_BASE=http://127.0.0.1:8650 tools/test_server.sh 26.3 25565   # online mode
+#
+# With AUTH_BASE the server runs online-mode=true with enforce-secure-profile,
+# and authlib talks to that URL (the mc-auth auth_stub example) instead of
+# Mojang: session join/hasJoined, services public keys, discovery (26.2+).
 #
 # Uses the server jar fetched by tools/fetch_reports.sh (or downloads it),
 # a flat world and online-mode=false. Server files live in run/<version>/.
@@ -23,9 +28,17 @@ if [ ! -f server.jar ]; then
   fi
 fi
 
+AUTH_BASE=${AUTH_BASE:-}
+ONLINE=false SECURE=false AUTH_FLAGS=()
+if [ -n "$AUTH_BASE" ]; then
+  ONLINE=true SECURE=true
+  AUTH_FLAGS=(-Dminecraft.api.session.host="$AUTH_BASE" -Dminecraft.api.services.host="$AUTH_BASE"
+    -Dminecraft.api.profiles.host="$AUTH_BASE" -Dminecraft.api.discovery.host="$AUTH_BASE/discovery")
+fi
+
 echo "eula=true" > eula.txt
 cat > server.properties <<EOF
-online-mode=false
+online-mode=$ONLINE
 server-port=$PORT
 level-type=minecraft\:flat
 generate-structures=false
@@ -34,7 +47,7 @@ difficulty=peaceful
 view-distance=4
 simulation-distance=4
 max-players=500
-enforce-secure-profile=false
+enforce-secure-profile=$SECURE
 white-list=false
 enforce-whitelist=false
 network-compression-threshold=256
@@ -46,4 +59,4 @@ case $V in
   26.*) JAVA=${JAVA25:-java} ;;
   *) JAVA=${JAVA21:-java} ;;
 esac
-exec "$JAVA" -Xms256M -Xmx${XMX:-1G} -jar server.jar --nogui
+exec "$JAVA" "${AUTH_FLAGS[@]}" -Xms256M -Xmx${XMX:-1G} -jar server.jar --nogui

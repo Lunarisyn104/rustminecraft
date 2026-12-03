@@ -1,5 +1,7 @@
+use mc_auth::Session;
 use mc_protocol::packets::ClientInformation;
 use mc_protocol::ProtocolVersion;
+use std::sync::Arc;
 use std::time::Duration;
 
 /// How to answer server resource packs. Bots never download them.
@@ -17,6 +19,9 @@ pub struct BotConfig {
     pub host: String,
     pub port: u16,
     pub username: String,
+    /// Authenticated Microsoft/Minecraft session for online-mode servers.
+    /// `None` = offline account (offline-mode servers only).
+    pub session: Option<Arc<Session>>,
     /// `None` = detect from the server's status response.
     pub version: Option<ProtocolVersion>,
     /// Sent during configuration. A small view distance keeps RAM low.
@@ -39,6 +44,7 @@ impl BotConfig {
             host: host.into(),
             port,
             username: username.into(),
+            session: None,
             version: None,
             client_info: ClientInformation::default(),
             brand: Some("vanilla".into()),
@@ -48,5 +54,13 @@ impl BotConfig {
             read_timeout: Duration::from_secs(30),
             connect_timeout: Duration::from_secs(10),
         }
+    }
+
+    /// A bot that logs in with an authenticated account (username and UUID
+    /// come from the Minecraft profile).
+    pub fn online(host: impl Into<String>, port: u16, session: Arc<Session>) -> Self {
+        let mut c = Self::new(host, port, session.name.clone());
+        c.session = Some(session);
+        c
     }
 }

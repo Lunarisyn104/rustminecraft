@@ -98,6 +98,18 @@ pub struct Bot {
     pub(crate) tick_count: u64,
     pub(crate) quit: bool,
     pub(crate) pending_compression: Option<i32>,
+    /// Encryption request waiting for the (async) key exchange.
+    pub(crate) pending_encryption: Option<EncryptionRequest>,
+    /// Chat session announced with `chat_session_update` (F9 signs with it).
+    pub(crate) chat_session: Option<u128>,
+}
+
+/// Owned copy of the server's encryption request.
+pub(crate) struct EncryptionRequest {
+    pub server_id: String,
+    pub public_key: Vec<u8>,
+    pub challenge: Vec<u8>,
+    pub should_authenticate: bool,
 }
 
 impl Bot {
@@ -119,6 +131,8 @@ impl Bot {
             tick_count: 0,
             quit: false,
             pending_compression: None,
+            pending_encryption: None,
+            chat_session: None,
         }
     }
 
@@ -132,6 +146,15 @@ impl Bot {
     }
     pub fn config(&self) -> &BotConfig {
         &self.cfg
+    }
+    /// The authenticated session, if the bot uses an online account.
+    pub fn session(&self) -> Option<&mc_auth::Session> {
+        self.cfg.session.as_deref()
+    }
+    /// Id of the chat session announced to the server (online accounts with
+    /// profile keys only).
+    pub fn chat_session_id(&self) -> Option<u128> {
+        self.chat_session
     }
     pub fn state(&self) -> State {
         self.state
